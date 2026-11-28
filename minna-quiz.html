@@ -1076,10 +1076,12 @@ function renderNav() {
 }
 function renderSub() {
   let items = null, cur = "";
-  if (ui.tab === "qg") {
+  if (LESSON_TABS.includes(ui.tab)) {
     const ls = lessonsOf(ui.week);
-    items = [{ id: "", label: ui.week === "all" ? "Trộn 20 câu" : "Cả tuần", sm: "20 câu ngẫu nhiên" }]
-      .concat(ls.map(l => ({ id: String(l), label: "Bài " + l, sm: GALL.filter(q => q.l === l).length + " câu" })));
+    const quiz = ui.tab === "qg" || ui.tab === "qv";
+    const count = l => ui.tab === "qg" ? GALL.filter(q => q.l === l).length + " câu" : ui.tab === "theory" ? "" : VOCAB[l].length + " từ";
+    items = [{ id: "", label: ui.week === "all" ? "Tất cả 36 bài" : "Cả tuần", sm: quiz ? "20 câu ngẫu nhiên" : "" }]
+      .concat(ls.map(l => ({ id: String(l), label: "Bài " + l, sm: count(l) })));
     cur = ui.lesson;
   } else if (ui.tab === "ref") {
     items = [{ id: "p", label: "Trợ từ" }, { id: "f", label: "Các thể động từ" }, { id: "t", label: "Bảng chia & so sánh" }];
@@ -1090,7 +1092,10 @@ function renderSub() {
 }
 $weeks.addEventListener("click", e => { const b = e.target.closest("[data-week]"); if (!b) return; ui.week = b.dataset.week; ui.lesson = ""; go(); });
 $tabs.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; ui.tab = b.dataset.tab; go(); });
-$sub.addEventListener("click", e => { const b = e.target.closest("[data-sub]"); if (!b) return; if (ui.tab === "qg") ui.lesson = b.dataset.sub; else ui.ref = b.dataset.sub; go(); });
+$sub.addEventListener("click", e => { const b = e.target.closest("[data-sub]"); if (!b) return; if (LESSON_TABS.includes(ui.tab)) ui.lesson = b.dataset.sub; else ui.ref = b.dataset.sub; go(); });
+const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
+// các bài đang chọn: một bài, hoặc cả tuần
+const selLessons = () => ui.lesson ? [+ui.lesson] : lessonsOf(ui.week);
 
 // ---------- trợ từ & thể ----------
 const lb = l => l ? `<span class="lb">Bài ${l}</span>` : "";
@@ -1174,7 +1179,7 @@ function noteHTML(key) {
   return `<div class="note"><b>${title}</b><div class="scroll"><table class="rt">${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div></div>`;
 }
 function renderTheory() {
-  $view.innerHTML = `<div class="sheet">` + lessonsOf(ui.week).map(l => {
+  $view.innerHTML = `<div class="sheet">` + selLessons().map(l => {
     const [title, note, pats] = THEORY[l];
     return `<section class="lesson" id="lesson-${l}"><h3><span class="ln">Bài ${l}</span>${title}</h3>
       ${note ? noteHTML(note) : ""}
@@ -1190,7 +1195,7 @@ function renderVocab() {
   const cls = (ui.hideJp ? " hide-jp" : "") + (ui.hideVi ? " hide-vi" : "");
   const qn = norm(vSearch.trim());
   const match = v => !qn || norm(v.w).includes(qn) || norm(v.r).includes(qn) || norm(v.m).includes(qn);
-  const ls = (qn ? lessonsOf("all") : lessonsOf(ui.week)).map(l => [l, VOCAB[l].filter(match)]).filter(([, vs]) => vs.length);
+  const ls = (qn ? lessonsOf("all") : selLessons()).map(l => [l, VOCAB[l].filter(match)]).filter(([, vs]) => vs.length);
   const n = ls.reduce((s, [, vs]) => s + vs.length, 0);
   $view.innerHTML = `<div class="sheet">
     <div class="vbar">
@@ -1220,8 +1225,9 @@ function buildList() {
     if (ui.lesson) return shuffle(GALL.filter(q => q.l === +ui.lesson));
     return (ui.week === "all" ? shuffle(GALL) : shuffle(WEEKS[ui.week].qs)).slice(0, 20);
   }
-  const words = lessonsOf(ui.week).flatMap(l => VOCAB[l]);
-  return shuffle(words).slice(0, 20).map(v => vocabQ(v));
+  const words = selLessons().flatMap(l => VOCAB[l]);
+  // một bài: hỏi hết các từ của bài; cả tuần / tất cả: 20 từ ngẫu nhiên
+  return (ui.lesson ? shuffle(words) : shuffle(words).slice(0, 20)).map(v => vocabQ(v));
 }
 function startQuiz() {
   S = { list: buildList(), i: 0, score: 0, done: false, misses: [] };
@@ -1246,7 +1252,7 @@ function next() { S.i++; if (S.i >= S.list.length) S.done = true; else prep(); r
 function quizTitle() {
   if (ui.tab === "wrong") return "Ôn câu sai";
   const kind = ui.tab === "qg" ? "Ngữ pháp" : "Từ vựng";
-  if (ui.tab === "qg" && ui.lesson) return `${kind} · Bài ${ui.lesson}`;
+  if (ui.lesson) return `${kind} · Bài ${ui.lesson}`;
   return ui.week === "all" ? `${kind} · bài 1–36` : `${kind} · Tuần ${ui.week}`;
 }
 function render() {
