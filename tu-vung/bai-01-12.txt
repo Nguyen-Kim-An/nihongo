@@ -1,0 +1,595 @@
+# 1
+私|わたし|tôi
+私たち|わたしたち|chúng tôi
+あなた||anh, chị, bạn
+あの人|あのひと|người kia
+あの方|あのかた|vị kia (lịch sự)
+皆さん|みなさん|mọi người
+～さん||anh, chị ～
+～ちゃん||bé ～ (gọi trẻ con)
+～人|～じん|người nước ～
+先生|せんせい|thầy, cô giáo
+教師|きょうし|giáo viên (nghề nghiệp)
+学生|がくせい|học sinh, sinh viên
+会社員|かいしゃいん|nhân viên công ty
+社員|しゃいん|nhân viên (của công ty …)
+銀行員|ぎんこういん|nhân viên ngân hàng
+医者|いしゃ|bác sĩ
+研究者|けんきゅうしゃ|nhà nghiên cứu
+エンジニア||kỹ sư
+大学|だいがく|trường đại học
+病院|びょういん|bệnh viện
+電気|でんき|điện, đèn điện
+誰|だれ|ai
+どなた||vị nào (lịch sự của だれ)
+～歳|～さい|～ tuổi
+何歳|なんさい|mấy tuổi
+おいくつ||bao nhiêu tuổi (lịch sự)
+はい||vâng
+いいえ||không
+失礼ですが|しつれいですが|xin lỗi, (cho tôi hỏi)
+お名前は？|おなまえは？|tên anh/chị là gì?
+初めまして|はじめまして|rất hân hạnh được gặp
+どうぞよろしくお願いします|どうぞよろしくおねがいします|rất mong được giúp đỡ
+こちらは～さんです||đây là anh/chị ～
+～から来ました|～からきました|tôi đến từ ～
+アメリカ||Mỹ
+イギリス||Anh
+韓国|かんこく|Hàn Quốc
+中国|ちゅうごく|Trung Quốc
+ドイツ||Đức
+日本|にほん|Nhật Bản
+# 2
+これ||cái này
+それ||cái đó
+あれ||cái kia
+この～||～ này
+その～||～ đó
+あの～||～ kia
+本|ほん|sách
+辞書|じしょ|từ điển
+雑誌|ざっし|tạp chí
+新聞|しんぶん|báo
+ノート||vở
+手帳|てちょう|sổ tay
+名刺|めいし|danh thiếp
+カード||thẻ
+鉛筆|えんぴつ|bút chì
+ボールペン||bút bi
+シャープペンシル||bút chì kim
+鍵|かぎ|chìa khoá
+時計|とけい|đồng hồ
+傘|かさ|ô, dù
+鞄|かばん|cặp, túi xách
+テレビ||ti vi
+ラジオ||đài, radio
+カメラ||máy ảnh
+コンピューター||máy vi tính
+車|くるま|ô tô
+机|つくえ|cái bàn
+椅子|いす|cái ghế
+チョコレート||sô-cô-la
+コーヒー||cà phê
+お土産|おみやげ|quà (đi xa mang về)
+英語|えいご|tiếng Anh
+日本語|にほんご|tiếng Nhật
+～語|～ご|tiếng ～
+何|なん|cái gì
+そう||đúng, vậy
+あのう||à, ờ… (ngập ngừng)
+えっ||hả? (ngạc nhiên)
+どうぞ||xin mời
+どうもありがとうございます||xin cảm ơn nhiều
+そうですか||thế à
+違います|ちがいます|không phải, sai
+これからお世話になります|これからおせわになります|từ nay mong được giúp đỡ
+こちらこそよろしく||chính tôi mới mong được giúp đỡ
+# 3
+ここ||chỗ này, đây
+そこ||chỗ đó, đó
+あそこ||chỗ kia, kia
+どこ||ở đâu
+こちら||phía này, đây (lịch sự)
+そちら||phía đó (lịch sự)
+あちら||phía kia (lịch sự)
+どちら||phía nào, ở đâu (lịch sự)
+教室|きょうしつ|phòng học
+食堂|しょくどう|nhà ăn
+事務所|じむしょ|văn phòng
+会議室|かいぎしつ|phòng họp
+受付|うけつけ|quầy lễ tân
+ロビー||sảnh
+部屋|へや|căn phòng
+トイレ||nhà vệ sinh
+お手洗い|おてあらい|nhà vệ sinh (lịch sự)
+階段|かいだん|cầu thang
+エレベーター||thang máy
+エスカレーター||thang cuốn
+自動販売機|じどうはんばいき|máy bán hàng tự động
+電話|でんわ|điện thoại
+お国|おくに|đất nước (của anh/chị)
+会社|かいしゃ|công ty
+うち||nhà
+靴|くつ|giày
+ネクタイ||cà vạt
+ワイン||rượu vang
+売り場|うりば|quầy bán hàng
+地下|ちか|tầng hầm
+～階|～かい|tầng ～
+何階|なんがい|tầng mấy
+～円|～えん|～ yên
+いくら||bao nhiêu tiền
+百|ひゃく|trăm
+千|せん|nghìn
+万|まん|vạn (mười nghìn)
+すみません||xin lỗi
+～でございます||là ～ (lịch sự của です)
+見せてください|みせてください|cho tôi xem
+じゃ||thế thì
+ください||cho tôi
+# 4
+起きます|おきます|thức dậy
+寝ます|ねます|ngủ
+働きます|はたらきます|làm việc
+休みます|やすみます|nghỉ
+勉強します|べんきょうします|học
+終わります|おわります|kết thúc
+デパート||bách hoá tổng hợp
+銀行|ぎんこう|ngân hàng
+郵便局|ゆうびんきょく|bưu điện
+図書館|としょかん|thư viện
+美術館|びじゅつかん|bảo tàng mỹ thuật
+今|いま|bây giờ
+～時|～じ|～ giờ
+～分|～ふん|～ phút
+半|はん|rưỡi
+何時|なんじ|mấy giờ
+何分|なんぷん|mấy phút
+午前|ごぜん|buổi sáng (AM)
+午後|ごご|buổi chiều (PM)
+朝|あさ|buổi sáng
+昼|ひる|buổi trưa
+晩|ばん|buổi tối
+夜|よる|ban đêm, buổi tối
+おととい||hôm kia
+昨日|きのう|hôm qua
+今日|きょう|hôm nay
+明日|あした|ngày mai
+あさって||ngày kia
+今朝|けさ|sáng nay
+今晩|こんばん|tối nay
+休み|やすみ|nghỉ, ngày nghỉ
+昼休み|ひるやすみ|nghỉ trưa
+試験|しけん|kỳ thi
+会議|かいぎ|cuộc họp
+映画|えいが|phim
+毎朝|まいあさ|mỗi sáng
+毎晩|まいばん|mỗi tối
+毎日|まいにち|mỗi ngày
+月曜日|げつようび|thứ hai
+火曜日|かようび|thứ ba
+水曜日|すいようび|thứ tư
+木曜日|もくようび|thứ năm
+金曜日|きんようび|thứ sáu
+土曜日|どようび|thứ bảy
+日曜日|にちようび|chủ nhật
+何曜日|なんようび|thứ mấy
+番号|ばんごう|số
+何番|なんばん|số mấy
+～から||từ ～
+～まで||đến ～
+～と～||～ và ～
+大変ですね|たいへんですね|vất vả nhỉ
+# 5
+行きます|いきます|đi
+来ます|きます|đến
+帰ります|かえります|về
+学校|がっこう|trường học
+スーパー||siêu thị
+駅|えき|nhà ga
+飛行機|ひこうき|máy bay
+船|ふね|tàu thuỷ
+電車|でんしゃ|tàu điện
+地下鉄|ちかてつ|tàu điện ngầm
+新幹線|しんかんせん|tàu Shinkansen
+バス||xe buýt
+タクシー||taxi
+自転車|じてんしゃ|xe đạp
+歩いて|あるいて|đi bộ
+人|ひと|người
+友達|ともだち|bạn bè
+彼|かれ|anh ấy, bạn trai
+彼女|かのじょ|cô ấy, bạn gái
+家族|かぞく|gia đình
+一人で|ひとりで|một mình
+先週|せんしゅう|tuần trước
+今週|こんしゅう|tuần này
+来週|らいしゅう|tuần sau
+先月|せんげつ|tháng trước
+今月|こんげつ|tháng này
+来月|らいげつ|tháng sau
+去年|きょねん|năm ngoái
+今年|ことし|năm nay
+来年|らいねん|năm sau
+～年|～ねん|năm ～
+～月|～がつ|tháng ～
+1日|ついたち|ngày mùng 1
+2日|ふつか|ngày mùng 2
+3日|みっか|ngày mùng 3
+4日|よっか|ngày mùng 4
+5日|いつか|ngày mùng 5
+6日|むいか|ngày mùng 6
+7日|なのか|ngày mùng 7
+8日|ようか|ngày mùng 8
+9日|ここのか|ngày mùng 9
+10日|とおか|ngày mùng 10
+14日|じゅうよっか|ngày 14
+20日|はつか|ngày 20
+24日|にじゅうよっか|ngày 24
+何日|なんにち|ngày mấy
+いつ||khi nào
+誕生日|たんじょうび|sinh nhật
+普通|ふつう|tàu thường
+急行|きゅうこう|tàu nhanh
+特急|とっきゅう|tàu tốc hành
+次の|つぎの|tiếp theo
+どういたしまして||không có gì
+～番線|～ばんせん|sân ga số ～
+# 6
+食べます|たべます|ăn
+飲みます|のみます|uống
+吸います|すいます|hút (thuốc)
+見ます|みます|xem, nhìn
+聞きます|ききます|nghe
+読みます|よみます|đọc
+書きます|かきます|viết, vẽ
+買います|かいます|mua
+撮ります|とります|chụp (ảnh)
+します||làm
+会います|あいます|gặp (bạn)
+ご飯|ごはん|cơm, bữa ăn
+朝ご飯|あさごはん|bữa sáng
+昼ご飯|ひるごはん|bữa trưa
+晩ご飯|ばんごはん|bữa tối
+パン||bánh mì
+卵|たまご|trứng
+肉|にく|thịt
+魚|さかな|cá
+野菜|やさい|rau
+果物|くだもの|hoa quả
+水|みず|nước
+お茶|おちゃ|trà
+紅茶|こうちゃ|hồng trà
+牛乳|ぎゅうにゅう|sữa bò
+ジュース||nước hoa quả
+ビール||bia
+お酒|おさけ|rượu
+たばこ||thuốc lá
+手紙|てがみ|thư
+レポート||báo cáo
+写真|しゃしん|ảnh
+ビデオ||video
+店|みせ|cửa hàng
+庭|にわ|vườn
+宿題|しゅくだい|bài tập về nhà
+テニス||quần vợt
+サッカー||bóng đá
+お花見|おはなみ|ngắm hoa anh đào
+何|なに|cái gì
+一緒に|いっしょに|cùng nhau
+ちょっと||một chút
+いつも||luôn luôn
+時々|ときどき|thỉnh thoảng
+それから||sau đó
+ええ||vâng
+いいですね||hay đấy nhỉ
+分かりました|わかりました|tôi hiểu rồi
+何ですか|なんですか|có chuyện gì vậy?
+じゃ、また明日|じゃ、またあした|hẹn mai gặp lại
+# 7
+切ります|きります|cắt
+送ります|おくります|gửi
+あげます||cho, tặng
+もらいます||nhận
+貸します|かします|cho mượn
+借ります|かります|mượn
+教えます|おしえます|dạy
+習います|ならいます|học (từ ai)
+掛けます|かけます|gọi (điện thoại)
+手|て|tay
+箸|はし|đũa
+スプーン||thìa
+ナイフ||dao
+フォーク||dĩa, nĩa
+はさみ||kéo
+パソコン||máy tính cá nhân
+携帯|けいたい|điện thoại di động
+メール||thư điện tử
+年賀状|ねんがじょう|thiệp chúc năm mới
+パンチ||cái đục lỗ
+ホッチキス||cái dập ghim
+セロテープ||băng dính
+消しゴム|けしゴム|cục tẩy
+紙|かみ|giấy
+花|はな|hoa
+シャツ||áo sơ mi
+プレゼント||quà tặng
+荷物|にもつ|hành lý, đồ đạc
+お金|おかね|tiền
+切符|きっぷ|vé
+クリスマス||Giáng sinh
+父|ちち|bố (của mình)
+母|はは|mẹ (của mình)
+お父さん|おとうさん|bố (người khác)
+お母さん|おかあさん|mẹ (người khác)
+もう||đã … rồi
+まだ||chưa
+これから||từ bây giờ
+すてきですね||đẹp quá nhỉ
+いらっしゃい||chào mừng
+どうぞお上がりください|どうぞおあがりください|mời anh/chị vào nhà
+失礼します|しつれいします|xin phép
+いかがですか||anh/chị dùng … nhé?
+いただきます||mời mọi người (trước khi ăn)
+ごちそうさまでした||cảm ơn vì bữa ăn
+# 8
+ハンサム||đẹp trai
+綺麗|きれい|đẹp, sạch
+静か|しずか|yên tĩnh
+賑やか|にぎやか|náo nhiệt
+有名|ゆうめい|nổi tiếng
+親切|しんせつ|tốt bụng, tử tế
+元気|げんき|khoẻ
+暇|ひま|rảnh rỗi
+便利|べんり|tiện lợi
+すてき||đẹp, tuyệt
+大きい|おおきい|to, lớn
+小さい|ちいさい|nhỏ
+新しい|あたらしい|mới
+古い|ふるい|cũ
+いい||tốt
+悪い|わるい|xấu, tồi
+暑い|あつい|nóng (thời tiết)
+熱い|あつい|nóng (đồ vật)
+寒い|さむい|lạnh (thời tiết)
+冷たい|つめたい|lạnh, buốt (đồ vật)
+難しい|むずかしい|khó
+易しい|やさしい|dễ
+高い|たかい|cao, đắt
+安い|やすい|rẻ
+低い|ひくい|thấp
+面白い|おもしろい|thú vị
+美味しい|おいしい|ngon
+忙しい|いそがしい|bận
+楽しい|たのしい|vui
+白い|しろい|trắng
+黒い|くろい|đen
+赤い|あかい|đỏ
+青い|あおい|xanh da trời
+桜|さくら|hoa anh đào
+山|やま|núi
+町|まち|thị trấn, thành phố
+食べ物|たべもの|đồ ăn
+所|ところ|nơi, chỗ
+寮|りょう|ký túc xá
+レストラン||nhà hàng
+生活|せいかつ|cuộc sống
+仕事|しごと|công việc
+どう||thế nào
+どんな～||～ như thế nào
+とても||rất
+あまり||không … lắm
+そして||và, thêm nữa
+～が、～||～ nhưng ～
+お元気ですか|おげんきですか|anh/chị có khoẻ không?
+そうですね||để xem nào / đúng thế nhỉ
+もう一杯いかがですか|もういっぱいいかがですか|anh/chị dùng thêm cốc nữa nhé?
+いいえ、けっこうです||không, đủ rồi ạ
+そろそろ失礼します|そろそろしつれいします|sắp đến lúc tôi xin phép
+またいらっしゃってください||lần sau lại đến chơi nhé
+# 9
+分かります|わかります|hiểu
+あります||có
+好き|すき|thích
+嫌い|きらい|ghét
+上手|じょうず|giỏi
+下手|へた|kém
+飲み物|のみもの|đồ uống
+料理|りょうり|món ăn, nấu ăn
+スポーツ||thể thao
+野球|やきゅう|bóng chày
+ダンス||nhảy, khiêu vũ
+旅行|りょこう|du lịch
+音楽|おんがく|âm nhạc
+歌|うた|bài hát
+クラシック||nhạc cổ điển
+ジャズ||nhạc jazz
+コンサート||buổi hoà nhạc
+カラオケ||karaoke
+歌舞伎|かぶき|kịch Kabuki
+絵|え|tranh
+字|じ|chữ
+漢字|かんじ|chữ Hán
+ひらがな||chữ Hiragana
+かたかな||chữ Katakana
+ローマ字|ローマじ|chữ La-tinh
+細かいお金|こまかいおかね|tiền lẻ
+チケット||vé
+時間|じかん|thời gian
+用事|ようじ|việc bận
+約束|やくそく|lời hẹn
+アルバイト||việc làm thêm
+ご主人|ごしゅじん|chồng (người khác)
+夫|おっと|chồng (mình)
+奥さん|おくさん|vợ (người khác)
+妻|つま|vợ (mình)
+子供|こども|trẻ con, con cái
+よく||rõ, nhiều, giỏi
+だいたい||đại khái
+たくさん||nhiều
+少し|すこし|một chút
+全然|ぜんぜん|hoàn toàn (không)
+早く|はやく|sớm, nhanh
+～から||vì ～
+どうして||tại sao
+残念ですね|ざんねんですね|tiếc quá nhỉ
+もしもし||a-lô
+一緒にいかがですか|いっしょにいかがですか|cùng đi với tôi nhé?
+～はちょっと…||～ thì hơi … (từ chối khéo)
+だめですか||không được à?
+また今度お願いします|またこんどおねがいします|hẹn lần sau nhé
+# 10
+います||có (người, động vật)
+いろいろ||nhiều loại, đa dạng
+男の人|おとこのひと|người đàn ông
+女の人|おんなのひと|người phụ nữ
+男の子|おとこのこ|bé trai
+女の子|おんなのこ|bé gái
+犬|いぬ|con chó
+猫|ねこ|con mèo
+パンダ||gấu trúc
+象|ぞう|con voi
+木|き|cây, gỗ
+物|もの|đồ vật
+電池|でんち|pin
+箱|はこ|cái hộp
+スイッチ||công tắc
+冷蔵庫|れいぞうこ|tủ lạnh
+テーブル||cái bàn
+ベッド||giường
+棚|たな|giá, kệ
+ドア||cửa
+窓|まど|cửa sổ
+ポスト||hòm thư
+ビル||toà nhà
+コンビニ||cửa hàng tiện lợi
+公園|こうえん|công viên
+喫茶店|きっさてん|quán cà phê
+～屋|～や|cửa hàng ～
+乗り場|のりば|bến, điểm đón
+県|けん|tỉnh
+上|うえ|trên
+下|した|dưới
+前|まえ|trước
+後ろ|うしろ|sau
+右|みぎ|bên phải
+左|ひだり|bên trái
+中|なか|trong
+外|そと|ngoài
+隣|となり|bên cạnh
+近く|ちかく|gần
+間|あいだ|ở giữa
+～や～など||～ và ～ v.v.
+どうもすみません||cảm ơn (xin lỗi đã làm phiền)
+コーナー||góc, khu vực
+一番下|いちばんした|dưới cùng
+# 11
+います||có (con cái), ở (Nhật)
+かかります||mất, tốn (thời gian, tiền)
+休みます|やすみます|nghỉ (làm)
+一つ|ひとつ|một cái
+二つ|ふたつ|hai cái
+三つ|みっつ|ba cái
+四つ|よっつ|bốn cái
+五つ|いつつ|năm cái
+六つ|むっつ|sáu cái
+七つ|ななつ|bảy cái
+八つ|やっつ|tám cái
+九つ|ここのつ|chín cái
+十|とお|mười cái
+いくつ||bao nhiêu cái
+一人|ひとり|một người
+二人|ふたり|hai người
+～人|～にん|～ người
+～台|～だい|～ chiếc (máy móc, xe)
+～枚|～まい|～ tờ, tấm (vật mỏng)
+～回|～かい|～ lần
+りんご||táo
+みかん||quýt
+サンドイッチ||bánh sandwich
+カレーライス||cơm cà ri
+アイスクリーム||kem
+切手|きって|tem
+はがき||bưu thiếp
+封筒|ふうとう|phong bì
+両親|りょうしん|bố mẹ
+兄弟|きょうだい|anh chị em
+兄|あに|anh trai (mình)
+お兄さん|おにいさん|anh trai (người khác)
+姉|あね|chị gái (mình)
+お姉さん|おねえさん|chị gái (người khác)
+弟|おとうと|em trai (mình)
+弟さん|おとうとさん|em trai (người khác)
+妹|いもうと|em gái (mình)
+妹さん|いもうとさん|em gái (người khác)
+外国|がいこく|nước ngoài
+留学生|りゅうがくせい|du học sinh
+クラス||lớp học
+～時間|～じかん|～ tiếng đồng hồ
+～週間|～しゅうかん|～ tuần
+～か月|～かげつ|～ tháng
+～年|～ねん|～ năm
+～ぐらい||khoảng ～
+どのくらい||bao lâu
+全部で|ぜんぶで|tổng cộng
+みんな||mọi người, tất cả
+～だけ||chỉ ～
+かしこまりました||tôi đã hiểu (lịch sự)
+いい天気ですね|いいてんきですね|trời đẹp nhỉ
+お出かけですか|おでかけですか|anh/chị đi ra ngoài à?
+ちょっと～まで||tôi đi ～ một chút
+行ってらっしゃい|いってらっしゃい|anh/chị đi nhé
+行ってきます|いってきます|tôi đi đây
+船便|ふなびん|gửi đường biển
+航空便|こうくうびん|gửi đường hàng không
+お願いします|おねがいします|làm ơn, nhờ anh/chị
+# 12
+簡単|かんたん|đơn giản, dễ
+近い|ちかい|gần
+遠い|とおい|xa
+速い|はやい|nhanh
+早い|はやい|sớm
+遅い|おそい|chậm, muộn
+多い|おおい|nhiều
+少ない|すくない|ít
+暖かい|あたたかい|ấm (thời tiết)
+温かい|あたたかい|ấm (đồ vật)
+涼しい|すずしい|mát
+甘い|あまい|ngọt
+辛い|からい|cay
+重い|おもい|nặng
+軽い|かるい|nhẹ
+季節|きせつ|mùa
+春|はる|mùa xuân
+夏|なつ|mùa hè
+秋|あき|mùa thu
+冬|ふゆ|mùa đông
+天気|てんき|thời tiết
+雨|あめ|mưa
+雪|ゆき|tuyết
+曇り|くもり|trời nhiều mây
+ホテル||khách sạn
+空港|くうこう|sân bay
+海|うみ|biển
+世界|せかい|thế giới
+パーティー||bữa tiệc
+お祭り|おまつり|lễ hội
+すき焼き|すきやき|món lẩu sukiyaki
+刺身|さしみ|gỏi cá sống
+すし||sushi
+天ぷら|てんぷら|món tempura
+豚肉|ぶたにく|thịt lợn
+鶏肉|とりにく|thịt gà
+牛肉|ぎゅうにく|thịt bò
+レモン||chanh
+生け花|いけばな|nghệ thuật cắm hoa
+紅葉|もみじ|lá đỏ (mùa thu)
+どちら||cái nào (giữa hai thứ)
+どちらも||cả hai
+一番|いちばん|nhất
+ずっと||hơn hẳn
+初めて|はじめて|lần đầu tiên
+ただいま||tôi đã về
+お帰りなさい|おかえりなさい|anh/chị đã về đấy à
+すごい人ですね|すごいひとですね|đông người quá nhỉ
+疲れました|つかれました|mệt rồi
