@@ -161,6 +161,15 @@ h2 { margin: 0; font-size: 1rem; }
 .search { font: inherit; flex: 1 1 240px; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 [hidden] { display: none !important; }
+.say { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 30px; height: 30px; padding: 0; margin-left: 4px; vertical-align: middle;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 600; }
+.say svg { width: 15px; height: 15px; flex: none; }
+.say:hover { border-color: var(--accent); }
+.say.on { background: var(--accent-soft); border-color: var(--accent); }
+.say.wide { width: auto; padding: 0 12px; margin-left: 0; }
+.say:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vt td.s { width: 44px; text-align: right; padding-right: 0; }
+.vt td.w { width: 30%; } .vt td.r { width: 26%; } .vt td.m { width: 38%; }
 .chip.sm { padding: 5px 11px; font-size: 0.82rem; }
 .sub { margin-top: -6px; }
 .pbig { font-family: var(--font-jp); font-size: 1.7rem; font-weight: 700; color: var(--accent); line-height: 1; }
@@ -1041,8 +1050,8 @@ function vocabQ(v, dir) {
   const pool = lessonsOf(String(weekOf(v.l))).flatMap(l => VOCAB[l]).filter(x => x.id !== v.id && x.m !== v.m && x.w !== v.w);
   const ds = shuffle(pool).slice(0, 3);
   const e = `${v.w}${v.r ? "（" + v.r + "）" : ""} = ${v.m}`;
-  if (dir === "jv") return { t: "mc", kind: "v", id: v.id, l: v.l, q: `<span class="big">${v.w}</span>${v.r ? `<span class="rd">${v.r}</span>` : ""}`, qt: "Nghĩa của từ này là gì?", ovi: true, o: [v.m, ...ds.map(d => d.m)], a: 0, e };
-  return { t: "mc", kind: "v", id: v.id, l: v.l, q: v.m, qvi: true, qt: "Từ tiếng Nhật nào có nghĩa này?", o: [jpWord(v), ...ds.map(jpWord)], a: 0, e };
+  if (dir === "jv") return { t: "mc", kind: "v", id: v.id, l: v.l, q: `<span class="big">${v.w}</span>${v.r ? `<span class="rd">${v.r}</span>` : ""}`, qt: "Nghĩa của từ này là gì?", ovi: true, say: v.r || v.w, o: [v.m, ...ds.map(d => d.m)], a: 0, e };
+  return { t: "mc", kind: "v", id: v.id, l: v.l, q: v.m, qvi: true, say: v.r || v.w, qt: "Từ tiếng Nhật nào có nghĩa này?", o: [jpWord(v), ...ds.map(jpWord)], a: 0, e };
 }
 const answerText = q => q.t === "mc" ? q.o[q.a] : q.tiles.join(" ");
 function qHTML(q, filled) {
@@ -1058,9 +1067,9 @@ function qHTML(q, filled) {
 }
 
 // =============== UI STATE ===============
-const ui = Object.assign({ week: "1", tab: "theory", hideJp: false, hideVi: false }, load(UIKEY, {}));
+const ui = Object.assign({ week: "1", tab: "theory", hideJp: false, hideVi: false, slow: false }, load(UIKEY, {}));
 if (!["1","2","3","4","5","6","all"].includes(ui.week)) ui.week = "1";
-const saveUI = () => save(UIKEY, { week: ui.week, tab: ui.tab, hideJp: ui.hideJp, hideVi: ui.hideVi });
+const saveUI = () => save(UIKEY, { week: ui.week, tab: ui.tab, hideJp: ui.hideJp, hideVi: ui.hideVi, slow: ui.slow });
 let S = null; // quiz session
 
 const $weeks = document.getElementById("weeks"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
@@ -1101,19 +1110,19 @@ function renderRef() {
   let html = "";
   if (ui.ref === "p") {
     html = PARTICLES.map(([p, desc, uses]) => `<section class="lesson"><h3><span class="pbig">${p}</span>${desc}</h3>
-      <div class="pats">${uses.map(u => `<div class="pat"><div class="pm">${u[0]}</div><div><div class="ex">${u[1]}</div><div class="exvi">${u[2]} ${lb(u[3])}</div></div></div>`).join("")}</div></section>`).join("")
-      + `<section class="lesson"><h3>Các cặp dễ nhầm</h3><div class="pats">${PAIRS.map(([t, ex, a, b]) => `<div class="pat"><div class="pp">${t}</div><div><div class="pm">${ex}</div><div class="ex">${a}</div><div class="ex">${b}</div></div></div>`).join("")}</div></section>`;
+      <div class="pats">${uses.map(u => `<div class="pat"><div class="pm">${u[0]}</div><div><div class="ex">${u[1]} ${spk(u[1])}</div><div class="exvi">${u[2]} ${lb(u[3])}</div></div></div>`).join("")}</div></section>`).join("")
+      + `<section class="lesson"><h3>Các cặp dễ nhầm</h3><div class="pats">${PAIRS.map(([t, ex, a, b]) => `<div class="pat"><div class="pp">${t}</div><div><div class="pm">${ex}</div><div class="ex">${a} ${spk(a)}</div><div class="ex">${b} ${spk(b)}</div></div></div>`).join("")}</div></section>`;
   } else if (ui.ref === "f") {
     html = FORMS.map(([name, l, note, uses]) => `<section class="lesson"><h3><span class="ln">Bài ${l}</span>${name}</h3>
       ${noteHTML(note)}
-      <div class="pats">${uses.map(u => `<div class="pat"><div class="pp">${u[0]}</div><div><div class="pm">${u[1]}</div><div class="ex">${u[2]}</div><div class="exvi">${u[3]} ${lb(u[4])}</div></div></div>`).join("")}</div></section>`).join("");
+      <div class="pats">${uses.map(u => `<div class="pat"><div class="pp">${u[0]}</div><div><div class="pm">${u[1]}</div><div class="ex">${u[2]} ${spk(u[2])}</div><div class="exvi">${u[3]} ${lb(u[4])}</div></div></div>`).join("")}</div></section>`).join("");
   } else {
     html = `<section class="lesson"><h3>Bảng chia động từ tổng hợp</h3>
         <p class="exvi">Che một cột rồi tự chia, sau đó so lại. (I), (II), (III) là nhóm động từ.</p>
         <div class="scroll"><table class="ct"><thead><tr>${CONJ_HEAD.map(h => `<th>${h}</th>`).join("")}</tr></thead>
         <tbody>${CONJ_VERBS.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div></section>
-      <section class="lesson"><h3>So sánh các mẫu điều kiện</h3><div class="pats">${CONDS.map(([p, m, ex, l]) => `<div class="pat"><div class="pp">${p}</div><div><div class="pm">${m}</div><div class="ex">${ex} ${lb(l)}</div></div></div>`).join("")}</div></section>
-      <section class="lesson"><h3>Các nghĩa của ～て います</h3><div class="pats">${TEIRU.map(([m, ex, l]) => `<div class="pat"><div class="pm">${m}</div><div class="ex">${ex} ${lb(l)}</div></div>`).join("")}</div></section>`;
+      <section class="lesson"><h3>So sánh các mẫu điều kiện</h3><div class="pats">${CONDS.map(([p, m, ex, l]) => `<div class="pat"><div class="pp">${p}</div><div><div class="pm">${m}</div><div class="ex">${ex} ${spk(ex)} ${lb(l)}</div></div></div>`).join("")}</div></section>
+      <section class="lesson"><h3>Các nghĩa của ～て います</h3><div class="pats">${TEIRU.map(([m, ex, l]) => `<div class="pat"><div class="pm">${m}</div><div class="ex">${ex} ${spk(ex)} ${lb(l)}</div></div>`).join("")}</div></section>`;
   }
   $view.innerHTML = `<div class="sheet">${html}</div>`;
 }
@@ -1126,8 +1135,49 @@ function go() {
   else startQuiz();
   $foot.innerHTML = ui.tab.startsWith("q") || ui.tab === "wrong"
     ? "Phím tắt: <b>1–4</b> chọn đáp án · <b>Enter</b> sang câu tiếp. Câu sai chỉ lưu trên trình duyệt này."
-    : ui.tab === "vocab" ? "Danh sách từ vựng theo từng bài của Minna no Nihongo. Có thể khác sách vài từ hoặc thứ tự; khi thấy khác, lấy sách làm chuẩn."
+    : ui.tab === "vocab" ? footText()
     : ui.tab === "ref" ? "Nhãn “Bài N” cho biết mẫu đó được học ở bài nào. Mở tab Lý thuyết của tuần tương ứng để xem thêm." : "Tóm tắt mẫu ngữ pháp chính; đọc thêm phần giải thích trong 翻訳・文法解説.";
+}
+
+// ---------- phát âm (Web Speech API; trên Chrome dùng giọng "Google 日本語") ----------
+const ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>`;
+const TTS = { ok: typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined", voice: null };
+function pickVoice() {
+  if (!TTS.ok) return;
+  const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+  TTS.voice = vs.find(v => /google/i.test(v.name)) || vs.find(v => /nanami|haruka|ayumi|kyoko|o-ren|sayaka/i.test(v.name)) || vs[0] || null;
+  if (ui.tab === "vocab") $foot.innerHTML = footText();
+}
+if (TTS.ok) { try { pickVoice(); speechSynthesis.addEventListener("voiceschanged", pickVoice); } catch (e) {} }
+function cleanSay(t) {
+  return String(t).replace(/<[^>]+>/g, "").replace(/\([^)]*\)/g, "").replace(/[～〜［］]/g, "")
+    .replace(/[／\/]|—/g, "。").replace(/\s+/g, "").trim();
+}
+function say(text, btn) {
+  if (!TTS.ok) { $foot.innerHTML = "Trình duyệt này không hỗ trợ đọc. Hãy dùng Chrome hoặc Edge bản mới."; return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(cleanSay(text));
+  u.lang = "ja-JP"; if (TTS.voice) u.voice = TTS.voice;
+  u.rate = ui.slow ? 0.65 : 0.95;
+  document.querySelectorAll(".say.on").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+  u.onend = u.onerror = () => btn && btn.classList.remove("on");
+  speechSynthesis.speak(u);
+}
+const spk = (t, label) => `<button class="say${label ? " wide" : ""}" type="button" data-say="${encodeURIComponent(t)}" aria-label="Nghe phát âm">${ICON}${label ? `<span>${label}</span>` : ""}</button>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (!b) return; e.stopPropagation(); say(decodeURIComponent(b.dataset.say), b); });
+function sayText(q) {
+  if (q.kind === "v") return q.say;
+  if (q.t === "od") return q.tiles.join("");
+  if (!q.q.includes("＿＿")) return q.o[q.a];
+  const parts = q.o[q.a].split("／"); let k = 0;
+  return q.q.replace(/＿＿/g, () => { const v = parts[k++] ?? ""; return v.startsWith("×") ? "" : v; });
+}
+function footText() {
+  const base = "Danh sách từ vựng theo từng bài của Minna no Nihongo. Có thể khác sách vài từ hoặc thứ tự; khi thấy khác, lấy sách làm chuẩn.";
+  if (!TTS.ok) return base + " Trình duyệt này không hỗ trợ đọc phát âm.";
+  if (!TTS.voice) return base + " Chưa tìm thấy giọng tiếng Nhật: dùng Chrome, hoặc cài gói giọng Japanese trong Windows (Settings → Time & language → Speech).";
+  return base + ` Giọng đọc: ${TTS.voice.name}.`;
 }
 
 // ---------- theory ----------
@@ -1140,7 +1190,7 @@ function renderTheory() {
     const [title, note, pats] = THEORY[l];
     return `<section class="lesson" id="lesson-${l}"><h3><span class="ln">Bài ${l}</span>${title}</h3>
       ${note ? noteHTML(note) : ""}
-      <div class="pats">${pats.map(p => `<div class="pat"><div class="pp">${p[0]}</div><div><div class="pm">${p[1]}</div>${p[2] ? `<div class="ex">${p[2]}</div>` : ""}${p[3] ? `<div class="exvi">${p[3]}</div>` : ""}</div></div>`).join("")}</div>
+      <div class="pats">${pats.map(p => `<div class="pat"><div class="pp">${p[0]}</div><div><div class="pm">${p[1]}</div>${p[2] ? `<div class="ex">${p[2]} ${spk(p[2])}</div>` : ""}${p[3] ? `<div class="exvi">${p[3]}</div>` : ""}</div></div>`).join("")}</div>
     </section>`;
   }).join("") + `</div>`;
 }
@@ -1158,15 +1208,17 @@ function renderVocab() {
     <div class="vbar">
       <input id="vsearch" class="search" type="search" placeholder="Tìm từ (tiếng Nhật hoặc tiếng Việt, cả 36 bài)" value="${vSearch.replace(/"/g, "&quot;")}" aria-label="Tìm từ vựng">
       <button class="btn ghost sm" id="hide-jp" aria-pressed="${ui.hideJp}">Che tiếng Nhật</button>
-      <button class="btn ghost sm" id="hide-vi" aria-pressed="${ui.hideVi}">Che nghĩa</button></div>
+      <button class="btn ghost sm" id="hide-vi" aria-pressed="${ui.hideVi}">Che nghĩa</button>
+      <button class="btn ghost sm" id="slow" aria-pressed="${ui.slow}">Đọc chậm</button></div>
     <p class="hint">${qn ? `${n} kết quả` : `${n} từ`} · Che một cột rồi tự nhớ, bấm vào ô để xem</p>
     <div id="vlist">${ls.map(([l, vs]) => `<section class="lesson"><h3><span class="ln">Bài ${l}</span>${THEORY[l][0]}<span class="cnt">${vs.length} từ</span></h3>
-      <div class="scroll"><table class="vt${cls}">${vs.map(v => `<tr><td class="w cell" tabindex="0"><span>${v.w}</span></td><td class="r cell" tabindex="0"><span>${v.r || ""}</span></td><td class="m cell" tabindex="0"><span>${v.m}</span></td></tr>`).join("")}</table></div>
+      <div class="scroll"><table class="vt${cls}">${vs.map(v => `<tr><td class="w cell" tabindex="0"><span>${v.w}</span></td><td class="r cell" tabindex="0"><span>${v.r || ""}</span></td><td class="m cell" tabindex="0"><span>${v.m}</span></td><td class="s">${spk(v.r || v.w)}</td></tr>`).join("")}</table></div>
     </section>`).join("") || `<p class="hint">Không tìm thấy từ nào.</p>`}</div></div>`;
   const inp = document.getElementById("vsearch");
   inp.oninput = () => { vSearch = inp.value; const pos = inp.selectionStart; renderVocab(); const i2 = document.getElementById("vsearch"); i2.focus(); i2.setSelectionRange(pos, pos); };
   document.getElementById("hide-jp").onclick = () => { ui.hideJp = !ui.hideJp; saveUI(); renderVocab(); };
   document.getElementById("hide-vi").onclick = () => { ui.hideVi = !ui.hideVi; saveUI(); renderVocab(); };
+  document.getElementById("slow").onclick = () => { ui.slow = !ui.slow; saveUI(); renderVocab(); };
   $view.querySelectorAll("td.cell").forEach(td => {
     const reveal = () => { const tr = td.parentElement; if (td.classList.contains("m")) td.classList.toggle("shown"); else tr.querySelectorAll(".w, .r").forEach(c => c.classList.toggle("shown")); };
     td.onclick = reveal; td.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } };
@@ -1230,7 +1282,7 @@ function render() {
       <div class="pool" id="pool">${S.pool.map((t, k) => `<button class="tile" data-pool="${k}" ${S.answered ? "disabled" : ""}>${t.text}</button>`).join("")}</div>`;
   }
   const fb = S.answered ? `<div class="feedback ${S.ok ? "right" : "wrong"}"><b>${S.ok ? "Đúng" : "Chưa đúng"}</b>
-      ${S.ok || q.kind === "v" ? "" : `<div class="ans">Đáp án: ${answerText(q)}</div>`}<p class="${q.kind === "v" ? "jpf" : ""}">${q.e}</p></div>` : "";
+      ${S.ok || q.kind === "v" ? "" : `<div class="ans">Đáp án: ${answerText(q)}</div>`}<p class="${q.kind === "v" ? "jpf" : ""}">${q.e}</p><div>${spk(sayText(q), q.kind === "v" ? "Nghe từ" : "Nghe câu đúng")}</div></div>` : "";
   const actions = S.answered
     ? `<span class="hint">Bài ${q.l}</span><button class="btn" id="next">${S.i + 1 < n ? "Câu tiếp" : "Xem kết quả"}</button>`
     : (q.t === "od"
@@ -1241,7 +1293,7 @@ function render() {
     <div class="meta"><span class="tag">${quizTitle()}</span><span>Câu ${S.i + 1}/${n} · Đúng ${S.score}</span></div>
     <div class="bar"><i style="width:${(S.i / n) * 100}%"></i></div>
     <p class="qtype">${qtype}</p>
-    <p class="q ${q.t === "od" || q.qvi ? "vi" : ""}">${qHTML(q, S.answered)}</p>
+    <p class="q ${q.t === "od" || q.qvi ? "vi" : ""}">${qHTML(q, S.answered)}${q.kind === "v" && q.ovi ? " " + spk(q.say) : ""}</p>
     ${body}${fb}
     <div class="actions">${actions}</div></div>`;
   $view.querySelectorAll(".opt").forEach(b => b.onclick = () => pickOpt(+b.dataset.k));
