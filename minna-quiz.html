@@ -456,19 +456,19 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lesson::after { opacity: 0.17; } }
 /* bốn mùa: màu trời và màu núi trên thẻ bài học */
 :root { --season-mt: var(--accent); }
-:root[data-season="spring"] { --sky-top: #F2DCE2; --sky-bot: #F5F1E8; --season-mt: #B0566F; }
-:root[data-season="summer"] { --sky-top: #CFE2EF; --sky-bot: #F2F0E8; --season-mt: #1F5F8F; }
-:root[data-season="autumn"] { --sky-top: #F1D9C0; --sky-bot: #F5F1E8; --season-mt: #B3432F; }
-:root[data-season="winter"] { --sky-top: #DCE4EB; --sky-bot: #F4F3EF; --season-mt: #5F7890; }
-:root[data-season="spring"][data-theme="dark"] { --sky-top: #24171B; --sky-bot: #161513; --season-mt: #E38FA6; }
-:root[data-season="summer"][data-theme="dark"] { --sky-top: #0B1825; --sky-bot: #151614; --season-mt: #8DB5DB; }
-:root[data-season="autumn"][data-theme="dark"] { --sky-top: #25170E; --sky-bot: #161513; --season-mt: #E8775E; }
-:root[data-season="winter"][data-theme="dark"] { --sky-top: #101822; --sky-bot: #151617; --season-mt: #A9BED2; }
+:root[data-season="spring"] { --bg: #F8F0EE; --surface: #FFFBFA; --line: #EBD9D8; --muted: #66575A; --accent-soft: #F1E3E7; --sky-top: #F2DCE2; --sky-bot: #F5F1E8; --season-mt: #B0566F; }
+:root[data-season="summer"] { --bg: #EFF4F3; --surface: #FAFDFC; --line: #D6E1E0; --muted: #53615E; --accent-soft: #DFEAF2; --sky-top: #CFE2EF; --sky-bot: #F2F0E8; --season-mt: #1F5F8F; }
+:root[data-season="autumn"] { --bg: #F6EEE2; --surface: #FFFAF1; --line: #E7D5BF; --muted: #65574A; --accent-soft: #EFE5D9; --sky-top: #F1D9C0; --sky-bot: #F5F1E8; --season-mt: #B3432F; }
+:root[data-season="winter"] { --bg: #EDF1F5; --surface: #F9FBFD; --line: #D4DDE6; --muted: #536170; --accent-soft: #E0E9F1; --sky-top: #DCE4EB; --sky-bot: #F4F3EF; --season-mt: #5F7890; }
+:root[data-season="spring"][data-theme="dark"] { --bg: #181415; --surface: #221C1E; --line: #3A3033; --muted: #A99A9D; --accent-soft: #2D2226; --sky-top: #24171B; --sky-bot: #161513; --season-mt: #E38FA6; }
+:root[data-season="summer"][data-theme="dark"] { --bg: #101716; --surface: #18211F; --line: #2B3836; --muted: #97A6A2; --accent-soft: #17303F; --sky-top: #0B1825; --sky-bot: #151614; --season-mt: #8DB5DB; }
+:root[data-season="autumn"][data-theme="dark"] { --bg: #18140F; --surface: #221C16; --line: #3A3027; --muted: #A99C8C; --accent-soft: #2E261D; --sky-top: #25170E; --sky-bot: #161513; --season-mt: #E8775E; }
+:root[data-season="winter"][data-theme="dark"] { --bg: #10151A; --surface: #182027; --line: #2C3640; --muted: #9BA7B4; --accent-soft: #1B2A38; --sky-top: #101822; --sky-bot: #151617; --season-mt: #A9BED2; }
 @media (prefers-color-scheme: dark) {
-  :root[data-season="spring"]:not([data-theme="light"]) { --sky-top: #24171B; --sky-bot: #161513; --season-mt: #E38FA6; }
-  :root[data-season="summer"]:not([data-theme="light"]) { --sky-top: #0B1825; --sky-bot: #151614; --season-mt: #8DB5DB; }
-  :root[data-season="autumn"]:not([data-theme="light"]) { --sky-top: #25170E; --sky-bot: #161513; --season-mt: #E8775E; }
-  :root[data-season="winter"]:not([data-theme="light"]) { --sky-top: #101822; --sky-bot: #151617; --season-mt: #A9BED2; }
+  :root[data-season="spring"]:not([data-theme="light"]) { --bg: #181415; --surface: #221C1E; --line: #3A3033; --muted: #A99A9D; --accent-soft: #2D2226; --sky-top: #24171B; --sky-bot: #161513; --season-mt: #E38FA6; }
+  :root[data-season="summer"]:not([data-theme="light"]) { --bg: #101716; --surface: #18211F; --line: #2B3836; --muted: #97A6A2; --accent-soft: #17303F; --sky-top: #0B1825; --sky-bot: #151614; --season-mt: #8DB5DB; }
+  :root[data-season="autumn"]:not([data-theme="light"]) { --bg: #18140F; --surface: #221C16; --line: #3A3027; --muted: #A99C8C; --accent-soft: #2E261D; --sky-top: #25170E; --sky-bot: #161513; --season-mt: #E8775E; }
+  :root[data-season="winter"]:not([data-theme="light"]) { --bg: #10151A; --surface: #182027; --line: #2C3640; --muted: #9BA7B4; --accent-soft: #1B2A38; --sky-top: #101822; --sky-bot: #151617; --season-mt: #A9BED2; }
 }
 .lesson::after { background: var(--season-mt); }
 /* con dấu kết quả: 合格 khi đạt từ 70%, 再挑戦 (thử lại) khi chưa đạt */
@@ -480,6 +480,36 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 .hanko.retry { color: var(--muted); }
 @keyframes stamp { 0% { transform: scale(2.3) rotate(-18deg); opacity: 0; } 60% { transform: scale(0.94) rotate(-9deg); opacity: 0.95; } 100% { transform: scale(1) rotate(-10deg); opacity: 0.92; } }
 .result-score { padding-right: 100px; }
+/* đợt hoa / lá / tuyết bay qua cả trang */
+.fx-page { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 15; pointer-events: none; }
+/* tra nhóm động từ */
+.vg-label { color: var(--muted); font-size: 0.9rem; }
+.vg-input { width: 100%; flex: none; font-size: 1.05rem; padding: 11px 14px; min-height: 46px; }
+.vg-ex { display: flex; flex-wrap: wrap; gap: 6px; }
+.vg-ex .chip { font-family: var(--font-jp); }
+.vg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vg-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.vg-row:first-child { border-top: 0; }
+.vg-badge { display: inline-flex; align-items: center; justify-content: center; align-self: start; min-width: 76px; padding: 4px 10px; border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
+.vg-badge.g1 { background: var(--accent-soft); color: var(--accent); }
+.vg-badge.g2 { background: var(--ok-soft); color: var(--ok); }
+.vg-badge.g3 { background: var(--bad-soft); color: var(--shu); }
+.vg-word { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.vg-word b { font-family: var(--font-jp); font-size: 1.2rem; }
+.vg-word > span[lang] { font-family: var(--font-jp); color: var(--muted); }
+.vg-word .say { margin-left: 0; }
+.vg-mean { font-weight: 500; }
+.vg-why { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+.vg-forms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.vg-f { display: inline-flex; flex-direction: column; gap: 1px; padding: 6px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); min-width: 96px; }
+.vg-f small { font-size: 0.8125rem; color: var(--muted); }
+.vg-f b { font-family: var(--font-jp); font-weight: 700; }
+.vg-f i { font-family: var(--font-jp); font-style: normal; font-size: 0.85rem; color: var(--muted); }
+.vg-rule { display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; background: var(--accent-soft); margin-bottom: 8px; line-height: 1.6; }
+.vg-rule b { font-family: var(--font-jp); }
+.vg-note { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) { .vg-row { grid-template-columns: 1fr; } }
 </style>
 
 <div class="wrap">
@@ -536,6 +566,7 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
     </figure>
     <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   </header>
+  <canvas class="fx-page" id="fx-page" aria-hidden="true"></canvas>
   <script>
   // chế độ màu: sáng / tối / theo thiết bị — lưu lại cho lần sau
   (function () {
@@ -567,15 +598,16 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
     const byMonth = () => { const m = new Date().getMonth() + 1; return m >= 3 && m <= 5 ? "spring" : m >= 6 && m <= 8 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter"; };
 
     // hiệu ứng hạt trên canvas: dừng khi tab ẩn, khi cuộn khỏi đầu trang hoặc khi máy bật giảm chuyển động
-    const fx = (function () {
-      const cv = document.getElementById("fx"), ctx = cv.getContext("2d"), hero = cv.parentElement;
+    function makeFx(cv, host, gust) {
+      const ctx = cv.getContext("2d");
       const reduce = matchMedia("(prefers-reduced-motion: reduce)"), darkMq = matchMedia("(prefers-color-scheme: dark)");
       const COUNT = { spring: 22, summer: 16, autumn: 16, winter: 46 };
       const PETAL = ["#F6C3CE", "#F2ABBD", "#FBDDE4"], LEAF = ["#C8402E", "#D9822B", "#B5522B", "#E2A03A"];
-      let W = 0, H = 0, kind = "", parts = [], raf = 0, last = 0, onScreen = true;
+      const GUST = { spring: 26, summer: 14, autumn: 18, winter: 60 };
+      let W = 0, H = 0, kind = "", parts = [], raf = 0, last = 0, onScreen = true, timer = 0;
       const isDark = () => root.dataset.theme === "dark" || (!root.dataset.theme && darkMq.matches);
       function size() {
-        const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+        const r = gust ? { width: innerWidth, height: innerHeight } : cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
         W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
       }
       function spawn(p, init) {
@@ -610,7 +642,9 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
           p.ph += 0.03 * dt; p.rot += p.vr * dt;
           if (kind === "summer") { p.x += (p.vx + Math.cos(p.ph * 0.7) * 0.35) * dt; p.y += (p.vy + Math.sin(p.ph) * 0.25) * dt; }
           else { const sway = kind === "winter" ? 0.3 : kind === "autumn" ? 0.9 : 0.6; p.x += (p.vx + Math.sin(p.ph) * sway) * dt; p.y += p.vy * dt; }
-          if (p.y > H + 20 || p.y < -30 || p.x > W + 30 || p.x < -30) spawn(p, false);
+          if (gust) { p.age = (p.age || 0) + dt; if (kind === "summer" && p.age > 520) p.dead = true; }
+          if (p.y > H + 20 || p.y < -H || p.x > W + 30 || p.x < -30) { if (gust) p.dead = true; else spawn(p, false); }
+          if (p.dead || (gust && p.y < -20)) continue;
           if (kind === "spring") petal(p);
           else if (kind === "autumn") leaf(p);
           else if (kind === "winter") dot(p, dark ? "rgba(235,240,248,0.85)" : "rgba(255,255,255,0.95)", dark ? "transparent" : "rgba(70,90,115,0.45)", dark ? 0 : 3);
@@ -619,26 +653,50 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
             dot(p, dark ? "rgba(240,232,130," + a + ")" : "rgba(255,255,255," + (0.5 + a * 0.4) + ")", dark ? "rgba(240,232,130,0.9)" : "rgba(40,90,130,0.35)", dark ? 8 : 3);
           }
         }
+        if (gust) { parts = parts.filter(p => !p.dead); if (!parts.length) { ctx.clearRect(0, 0, W, H); last = 0; return; } }
         loop();
       }
-      function loop() { if (!raf && kind && onScreen && !document.hidden && !reduce.matches) raf = requestAnimationFrame(frame); }
-      function set(k) {
-        kind = k; size(); parts = Array.from({ length: COUNT[k] || 0 }, () => spawn({}, true)); last = 0;
+      function loop() { if (!raf && kind && onScreen && !document.hidden && !reduce.matches && (!gust || parts.length)) raf = requestAnimationFrame(frame); }
+      // cả trang: thỉnh thoảng một đợt hoa / lá / tuyết bay qua rồi thôi (mỗi 35–70 giây)
+      function burst() {
+        if (!kind || document.hidden || reduce.matches) return;
+        if (kind === "summer" && !isDark()) return;   // mùa hạ ban ngày: không có gì bay
+        size();
+        parts = parts.concat(Array.from({ length: GUST[kind] || 0 }, () => {
+          const p = spawn({}, false);
+          if (kind === "summer") { p.y = H * (0.2 + Math.random() * 0.75); p.age = -Math.random() * 120; }
+          else p.y = -10 - Math.random() * H * 0.35;   // vào màn hình rải rác trong vài giây
+          return p;
+        }));
+        last = 0; loop();
+      }
+      function schedule(delay) { clearTimeout(timer); timer = setTimeout(() => { burst(); schedule(35000 + Math.random() * 35000); }, delay); }
+      function set(k, now) {
+        kind = k; size(); last = 0;
+        if (gust) { parts = []; ctx.clearRect(0, 0, W, H); if (now) burst(); schedule(now ? 40000 : 6000); return; }
+        parts = Array.from({ length: COUNT[k] || 0 }, () => spawn({}, true));
         if (reduce.matches) ctx.clearRect(0, 0, W, H); else loop();
       }
-      new ResizeObserver(() => { if (kind) size(); }).observe(hero);
-      new IntersectionObserver(es => { onScreen = es[0].isIntersecting; loop(); }).observe(hero);
+      if (gust) addEventListener("resize", () => { if (kind) size(); });
+      else {
+        new ResizeObserver(() => { if (kind) size(); }).observe(host);
+        new IntersectionObserver(es => { onScreen = es[0].isIntersecting; loop(); }).observe(host);
+      }
       document.addEventListener("visibilitychange", loop);
       if (reduce.addEventListener) reduce.addEventListener("change", () => set(kind));
-      return { set };
-    })();
+      return { set, burst };
+    }
+    const fxCanvas = document.getElementById("fx");
+    const fx = makeFx(fxCanvas, fxCanvas.parentElement, false);
+    const pageFx = makeFx(document.getElementById("fx-page"), null, true);
 
     const img = document.getElementById("print-img"), cap = document.getElementById("print-cap");
     let current = "";
+    let manual = false;
     function apply(choice) {
       const valid = !!SEASONS[choice], key = valid ? choice : byMonth(), S = SEASONS[key];
       document.querySelectorAll("[data-season-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.seasonSet === (valid ? choice : "auto"))));
-      if (key === current) return;
+      if (key === current) { if (manual) pageFx.burst(); return; }
       const first = !current; current = key; root.dataset.season = key;
       document.getElementById("season-kanji").textContent = S.k;
       document.getElementById("season-k").textContent = S.k;
@@ -647,13 +705,13 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
       const src = "art/hokusai-" + key + ".jpg", alt = "Tranh khắc gỗ của Katsushika Hokusai: " + S.vi;
       if (first) { img.src = src; img.alt = alt; }
       else { img.classList.add("swap"); setTimeout(() => { img.onload = () => img.classList.remove("swap"); img.src = src; img.alt = alt; }, 350); }
-      fx.set(key);
+      fx.set(key); pageFx.set(key, !first && manual);
     }
     let saved = "auto"; try { saved = localStorage.getItem(KEY) || "auto"; } catch (e) {}
     apply(saved);
     document.querySelector(".season-seg").addEventListener("click", e => {
       const b = e.target.closest("[data-season-set]"); if (!b) return;
-      apply(b.dataset.seasonSet); try { localStorage.setItem(KEY, b.dataset.seasonSet); } catch (e) {}
+      manual = true; apply(b.dataset.seasonSet); manual = false; try { localStorage.setItem(KEY, b.dataset.seasonSet); } catch (e) {}
     });
   })();
   </script>
@@ -1787,7 +1845,7 @@ const $bar = document.getElementById("toolbar"), $tabs = document.getElementById
 const TABS = [["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"], ["notes", "Ghi chú buổi học"]];
 // giữ lại bài đang học từ lần trước (mở lại trang là về đúng chỗ); bài không thuộc tuần đang chọn thì bỏ
 if (!ui.lesson || !lessonsOf(ui.week).includes(+ui.lesson)) ui.lesson = "";
-if (!["p", "f", "t"].includes(ui.ref)) ui.ref = "p";
+if (!["p", "f", "t", "g"].includes(ui.ref)) ui.ref = "p";
 const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
 
 function renderNav() {
@@ -1815,7 +1873,7 @@ function renderToolbar() {
       + (ui.km === "quiz" ? tSel("t-kqt", "Dạng câu", KQT_LABEL, ui.kqt) : "");
     right = tSeg("km", "Chế độ", [["list", "Bảng chữ"], ["rad", "Bộ thủ"], ["quiz", "Quiz"], ["write", "Luyện viết"]], ui.km);
   } else if (ui.tab === "ref") {
-    left = tSeg("ref", "Mục", [["p", "Trợ từ"], ["f", "Các thể động từ"], ["t", "Bảng chia & so sánh"]], ui.ref);
+    left = tSeg("ref", "Mục", [["p", "Trợ từ"], ["f", "Các thể động từ"], ["t", "Bảng chia & so sánh"], ["g", "Tra nhóm động từ"]], ui.ref);
   } else if (ui.tab === "wrong") {
     left = `<span class="tnote">${wrongSet.size ? `${wrongSet.size} câu sai từ ngữ pháp, từ vựng và kanji. Trả lời đúng thì câu tự rời danh sách.` : "Chưa có câu sai nào."}</span>`;
   }
@@ -1856,7 +1914,144 @@ const selLessons = () => ui.lesson ? [+ui.lesson] : lessonsOf(ui.week);
 
 // ---------- trợ từ & thể ----------
 const lb = l => l ? `<span class="lb">Bài ${l}</span>` : "";
+// =============== TRA NHÓM ĐỘNG TỪ ===============
+// Nhóm suy ra từ thể ます: trước ます là âm hàng え → II; hàng い → I (trừ các ngoại lệ nhóm II); します / 来ます → III.
+const VG_I_ROW = "いきぎしちにびみり", VG_E_ROW = "えけげせてねべめれ";
+const VG_I2U = { い: "う", き: "く", ぎ: "ぐ", し: "す", ち: "つ", に: "ぬ", び: "ぶ", み: "む", り: "る" };
+const VG_U2A = { う: "わ", く: "か", ぐ: "が", す: "さ", つ: "た", ぬ: "な", ぶ: "ば", む: "ま", る: "ら" };
+const VG_U2I = Object.fromEntries(Object.entries(VG_I2U).map(([i, u]) => [u, i]));
+// nhóm II dù trước ます là âm hàng い: [chữ viết, cách đọc]
+const VG_II_EX = [["見ます", "みます"], ["起きます", "おきます"], ["借ります", "かります"], ["浴びます", "あびます"], ["降ります", "おります"],
+  ["足ります", "たります"], ["着ます", "きます"], ["出来ます", "できます"], ["できます", "できます"], ["似ます", "にます"], ["落ちます", "おちます"],
+  ["過ぎます", "すぎます"], ["閉じます", "とじます"], ["信じます", "しんじます"], ["感じます", "かんじます"], ["伸びます", "のびます"],
+  ["生きます", "いきます"], ["飽きます", "あきます"], ["煮ます", "にます"], ["居ます", "います"], ["います", "います"], ["延びます", "のびます"], ["診ます", "みます"]];
+// viết toàn hiragana mà có thể là hai động từ khác nhóm
+const VG_AMBIG = { きます: "来ます (くる, nhóm III) hoặc 着ます (mặc, nhóm II)", いきます: "行きます (đi, nhóm I) hoặc 生きます (sống, nhóm II)",
+  おきます: "起きます (thức dậy, nhóm II) hoặc 置きます (đặt, nhóm I)", おります: "降ります (xuống xe, nhóm II) hoặc 折ります (gấp, nhóm I)",
+  かります: "借ります (mượn, nhóm II) hoặc 刈ります (cắt cỏ, nhóm I)", にます: "似ます / 煮ます (nhóm II)" };
+// động từ nhóm I kết thúc bằng します (viết toàn hiragana)
+const VG_SU_I = ["はなします", "かします", "かえします", "だします", "けします", "おします", "なおします", "さします", "さがします", "わたします",
+  "おとします", "なくします", "ひっこします", "おこします", "うごかします", "もどします", "ひやします", "よごします", "ふやします", "へらします",
+  "たおします", "のこします", "こわします", "うつします", "まわします", "ならします", "とばします", "ちらかします", "おろします", "かわかします",
+  "わかします", "いたします", "てらします", "ころします", "ゆるします", "すごします", "あらわします", "まわします", "かくします", "のばします", "ぬらします"];
+// thể từ điển kết thúc bằng -iru / -eru nhưng là nhóm I
+const VG_RU_I = ["かえる", "はいる", "はしる", "しる", "いる", "きる", "へる", "かぎる", "しゃべる", "すべる", "にぎる", "まいる", "ちる", "てる", "ける", "しげる", "まじる", "あせる", "ける"];
+const VG_LABEL = { 1: "Nhóm I", 2: "Nhóm II", 3: "Nhóm III" };
+const isKana = t => /^[\u3040-\u309f\u30a0-\u30ffー～]+$/.test(t);
+const toHira = t => t.replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const VERBS = VALL.filter(v => (v.r || v.w).endsWith("ます") && !(v.r || v.w).startsWith("～") && !/ございます|お願いします|しています|^そろそろ|^お先に|^また今度/.test(v.w));
+// danh từ có okurigana + します vẫn là nhóm III
+const VG_SURU_NOUN = ["買い物", "長生き", "仲良く", "早起き", "お祝い", "お辞儀", "お邪魔", "お世話", "お見舞い", "お願い"];
+// kính ngữ nhóm I đặc biệt: thể ます là ～います nhưng thể từ điển là ～る
+const VG_HON = { くださいます: "くださ", いらっしゃいます: "いらっしゃ", おっしゃいます: "おっしゃ", なさいます: "なさ" };
+
+function verbGroup(w, kana) {   // w: chữ viết (có thể là kana), kana: cách đọc thể ます
+  if (w.endsWith("来ます")) return { g: 3, why: "来ます (くる) là động từ bất quy tắc." };
+  if (kana.endsWith("てきます") && w.endsWith("きます")) return { g: 3, why: "Vて + きます (くる): phần きます là động từ bất quy tắc." };
+  if (VG_HON[kana]) return { g: 1, why: "Kính ngữ đặc biệt nhóm I: thể ます là ～います nhưng thể từ điển là " + VG_HON[kana] + "る." };
+  if (kana.endsWith("します")) {
+    if (kana === "します") return { g: 3, why: "します (する) là động từ bất quy tắc." };
+    if (w.endsWith("します") && w !== kana) {
+      const pre = w.slice(0, -3);
+      if (/[\u30a0-\u30ff]$/.test(pre)) return { g: 3, why: "Từ ngoại lai + します → nhóm III." };
+      if (/[をに]$/.test(pre) || VG_SURU_NOUN.some(n => pre.endsWith(n))) return { g: 3, why: "Danh từ / cụm từ + します → nhóm III." };
+      if (/^[\u4e00-\u9fff々]{2,}$/.test(pre)) return { g: 3, why: "Danh từ Hán ghép (" + pre + ") + します → nhóm III." };
+      return { g: 1, why: "し ở đây là một phần của động từ (" + kana.slice(0, -2) + "→" + kana.slice(0, -3) + "す), không phải します: nhóm I." };
+    }
+    if (VG_SU_I.includes(kana)) return { g: 1, why: "Đuôi す (" + kana.slice(0, -3) + "す) → nhóm I." };
+    return { g: 3, why: "Danh từ + します → nhóm III. (Một số từ như はなします, かします là nhóm I.)" };
+  }
+  const stem = kana.slice(0, -2), last = stem.slice(-1);
+  if (VG_E_ROW.includes(last)) return { g: 2, why: "Trước ます là âm hàng え (" + last + ") → nhóm II." };
+  const ex = VG_II_EX.find(([a, b]) => isKana(a) ? w === a && kana === b : w.endsWith(a) && kana.endsWith(b));
+  if (ex) return { g: 2, why: "Trước ます là âm hàng い (" + last + ") nhưng đây là ngoại lệ thuộc nhóm II — nên học thuộc." };
+  if (VG_I_ROW.includes(last)) return { g: 1, why: "Trước ます là âm hàng い (" + last + ") → nhóm I." };
+  return { g: 2, why: "Trước ます là âm " + last + " → nhóm II." };
+}
+// chia thể từ điển / て / ない trên một chuỗi kết thúc bằng ます (chữ Hán hoặc kana)
+function vgForms(str, kana, g) {
+  const s = str.slice(0, -2);
+  if (g === 3) {
+    if (str.endsWith("来ます")) { const b = str.slice(0, -3); return [b + "来る", b + "来て", b + "来ない"]; }
+    if (str.endsWith("きます")) { const b = s.slice(0, -1); return [b + "くる", b + "きて", b + "こない"]; }
+    const b = s.slice(0, -1); return [b + "する", b + "して", b + "しない"];
+  }
+  if (g === 2) return [s + "る", s + "て", s + "ない"];
+  if (Object.keys(VG_HON).some(h => kana.endsWith(h)) && str.endsWith("います")) { const b = str.slice(0, -3); return [b + "る", b + "って", b + "らない"]; }
+  const last = s.slice(-1), u = VG_I2U[last], b = s.slice(0, -1);
+  if (!u) return null;
+  const iku = kana.endsWith("いきます") && (str.includes("行") || str === kana);
+  const te = iku ? b + "って" : "うつる".includes(u) ? b + "って" : "むぶぬ".includes(u) ? b + "んで" : u === "く" ? b + "いて" : u === "ぐ" ? b + "いで" : b + "して";
+  return [b + u, te, b + VG_U2A[u] + "ない"];
+}
+// biến chữ người dùng gõ thành các dạng ます để tìm
+function vgCandidates(q) {
+  if (q.endsWith("ます")) return [q];
+  if (q === "する") return ["します"];
+  if (q.endsWith("する")) return [q.slice(0, -2) + "します"];
+  if (q === "くる" || q.endsWith("来る")) return [q.slice(0, -2) + (q === "くる" ? "きます" : "来ます"), q.slice(0, -1) + "ます"];
+  const last = q.slice(-1), b = q.slice(0, -1), out = [];
+  if (last === "る") out.push(b + "ます");
+  if (VG_U2I[last]) out.push(b + VG_U2I[last] + "ます");
+  return out;
+}
+function vgRuleForDict(q) {   // thể từ điển viết bằng hiragana, không có trong từ vựng
+  if (q === "する" || q === "くる") return { g: 3, why: q + " là động từ bất quy tắc." };
+  if (q.endsWith("する")) return { g: 3, why: "Danh từ + する → nhóm III (trừ vài từ như はなす vốn đuôi す)." };
+  const last = q.slice(-1);
+  if (last !== "る") return VG_U2I[last] ? { g: 1, why: "Thể từ điển không kết thúc bằng る → nhóm I." } : null;
+  const prev = q.slice(-2, -1);
+  if (VG_RU_I.some(x => q.endsWith(x) && (q === x || x.length >= 3))) return { g: 1, why: "Đuôi る sau âm hàng い/え nhưng đây là ngoại lệ thuộc nhóm I." };
+  if ((VG_I_ROW + VG_E_ROW).includes(prev)) return { g: 2, why: "Đuôi る, trước đó là âm hàng い/え (" + prev + ") → thường là nhóm II. Cẩn thận ngoại lệ như かえる, はいる, はしる (nhóm I)." };
+  return { g: 1, why: "Đuôi る, trước đó là âm hàng あ/う/お (" + prev + ") → nhóm I." };
+}
+let vgQuery = "";
+function vgRow(v) {
+  const kana = v.r || v.w, G = verbGroup(v.w, kana), fk = vgForms(v.w, kana, G.g), fr = v.r ? vgForms(kana, kana, G.g) : null;
+  const forms = fk ? ["Từ điển", "Thể て", "Thể ない"].map((n, i) => `<span class="vg-f"><small>${n}</small><b lang="ja">${fk[i]}</b>${fr ? `<i lang="ja">${fr[i]}</i>` : ""}</span>`).join("") : "";
+  return `<li class="vg-row"><span class="vg-badge g${G.g}">${VG_LABEL[G.g]}</span>
+    <div class="vg-main"><div class="vg-word"><b lang="ja">${v.w}</b>${v.r ? `<span lang="ja">${v.r}</span>` : ""}${spk(kana)}<span class="vg-mean">${v.m}</span>${lb(v.l)}</div>
+    <div class="vg-why">${G.why}</div><div class="vg-forms">${forms}</div></div></li>`;
+}
+function vgResults() {
+  const q = toHira(vgQuery.replace(/[\s。、.,!?！？「」]+/g, ""));
+  if (!q) return "";
+  const cands = vgCandidates(q);
+  const exact = VERBS.filter(v => cands.includes(v.w) || cands.includes(v.r));
+  const part = VERBS.filter(v => !exact.includes(v) && (v.w.includes(q) || (v.r || "").includes(q))).slice(0, 24);
+  let html = "";
+  if (exact.length || part.length) html += `<ul class="vg-list">${exact.concat(part).map(vgRow).join("")}</ul>`;
+  if (!exact.length) {
+    let rule = null, word = q;
+    if (q.endsWith("ます") && isKana(q)) rule = verbGroup(q, q);
+    else if (isKana(q)) rule = vgRuleForDict(q);
+    const amb = VG_AMBIG[q] || (q.endsWith("る") && VG_AMBIG[(vgCandidates(q)[0] || "")]);
+    if (rule) html = `<div class="vg-rule"><span class="vg-badge g${rule.g}">${VG_LABEL[rule.g]}</span><div><b lang="ja">${word}</b> — ${rule.why}${amb ? `<br>Lưu ý: “${q}” có thể là ${amb}.` : ""}<br><span class="vg-note">Từ này không có trong danh sách Minna 1–50, kết quả theo quy tắc.</span></div></div>` + html;
+    else if (!html) html = `<p class="hint">Không tìm thấy “${vgQuery}”. Hãy gõ động từ ở thể ます hoặc thể từ điển, ví dụ 書きます, かく, 食べる.</p>`;
+  } else if (VG_AMBIG[q] && exact.length > 1) html = `<p class="hint">“${q}” có thể là ${VG_AMBIG[q]}.</p>` + html;
+  return html;
+}
+function renderVerbGroups() {
+  const counts = { 1: 0, 2: 0, 3: 0 }; VERBS.forEach(v => counts[verbGroup(v.w, v.r || v.w).g]++);
+  $view.innerHTML = `<div class="sheet">
+    <section class="lesson vg-box"><h3>Tra nhóm động từ</h3>
+      <label class="vg-label" for="vg-q">Gõ động từ ở thể ます hoặc thể từ điển, bằng chữ Hán hoặc hiragana.</label>
+      <input class="search vg-input" id="vg-q" type="search" lang="ja" autocomplete="off" spellcheck="false" placeholder="Ví dụ: 書きます, たべる, 起きます, べんきょうします" value="${vgQuery.replace(/"/g, "&quot;")}">
+      <div class="vg-ex">${["かきます", "たべる", "おきます", "かえる", "はなします", "べんきょうします", "きます"].map(x => `<button type="button" class="chip sm" data-vg="${x}" lang="ja">${x}</button>`).join("")}</div>
+      <div id="vg-out" aria-live="polite">${vgResults()}</div>
+    </section>
+    <section class="lesson"><h3>Cách nhận biết nhóm</h3><div class="pats">
+      <div class="pat"><div class="pp"><span class="vg-badge g1">Nhóm I</span></div><div><div class="pm">Trước ます là âm hàng い: か<b>き</b>ます, の<b>み</b>ます, か<b>い</b>ます, はな<b>し</b>ます</div><div class="exvi">Thể từ điển kết thúc bằng âm hàng う: かく, のむ, かう, はなす. Có ${counts[1]} động từ trong Minna 1–50.</div></div></div>
+      <div class="pat"><div class="pp"><span class="vg-badge g2">Nhóm II</span></div><div><div class="pm">Trước ます là âm hàng え: た<b>べ</b>ます, ね<b>ま</b>す → ねます, おし<b>え</b>ます</div><div class="exvi">Ngoại lệ hàng い cần thuộc: みます, おきます, かります, あびます, おります, たります, きます (着), できます, います… Có ${counts[2]} động từ.</div></div></div>
+      <div class="pat"><div class="pp"><span class="vg-badge g3">Nhóm III</span></div><div><div class="pm">します, きます (来) và danh từ + します: べんきょうします, コピーします</div><div class="exvi">Cẩn thận: はなします, かします, だします là nhóm I vì し thuộc thân động từ. Có ${counts[3]} động từ.</div></div></div>
+    </div></section></div>`;
+  const inp = document.getElementById("vg-q"), out = document.getElementById("vg-out");
+  const run = () => { vgQuery = inp.value; out.innerHTML = vgResults(); };
+  inp.addEventListener("input", run);
+  $view.querySelectorAll("[data-vg]").forEach(b => b.onclick = () => { inp.value = b.dataset.vg; run(); inp.focus(); });
+}
 function renderRef() {
+  if (ui.ref === "g") return renderVerbGroups();
   let html = "";
   if (ui.ref === "p") {
     html = PARTICLES.map(([p, desc, uses]) => `<section class="lesson"><h3><span class="pbig">${p}</span>${desc}</h3>
@@ -2522,7 +2717,7 @@ function scopeLabel(tab = ui.tab, st = ui) {
     const g = st.kg ? KGROUPS.find(x => x.lv === st.kl && x.n === st.kg) : null;
     return `Kanji ${st.kl} · ${g ? `${kgLabel(st.kl, st.kg)} ${g.name}` : "Tất cả"} · ${mode}`;
   }
-  if (tab === "ref") return `Trợ từ & Thể · ${{ p: "Trợ từ", f: "Các thể động từ", t: "Bảng chia & so sánh" }[st.ref]}`;
+  if (tab === "ref") return `Trợ từ & Thể · ${{ p: "Trợ từ", f: "Các thể động từ", t: "Bảng chia & so sánh", g: "Tra nhóm động từ" }[st.ref]}`;
   return tabName(tab);
 }
 const canBookmark = () => LESSON_TABS.includes(ui.tab) || ui.tab === "kanji" || ui.tab === "ref";
