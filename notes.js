@@ -666,20 +666,20 @@ function injectStyle() {
 .nb-add { width: 100%; }
 .nb-ssel { display: none; }
 .nb-list { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; padding-right: 2px; }
-.nb-month { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 8px 0 2px; }
+.nb-month { font-size: 0.8125rem; font-weight: 600; color: var(--muted); margin: 8px 0 2px; }
 .nb-item { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; text-align: left; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid transparent; background: none; color: var(--fg); cursor: pointer; }
 .nb-item:hover { background: var(--surface); border-color: var(--line); }
 .nb-item.on { background: var(--surface); border-color: var(--accent); }
 .nb-num { font-weight: 600; }
 .nb-date { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .nb-item .nb-date { grid-column: 1; }
-.nb-cnt { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 0.75rem; color: var(--muted); }
+.nb-cnt { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 0.8125rem; color: var(--muted); }
 .nb-main { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.nb-kicker { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.nb-kicker { font-size: 0.8125rem; font-weight: 600; color: var(--accent); }
 .nb-title { margin: 2px 0 0; font-size: 1.35rem; }
 .nb-stopic { margin: 4px 0 0; color: var(--muted); }
 .nb-srow, .nb-nrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; }
-.nb-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; color: var(--muted); }
+.nb-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8125rem; color: var(--muted); }
 .nb-field input { font: inherit; font-size: 0.92rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
 .nb-field input:focus-visible, .nb-search:focus-visible, .nb-tsel:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .nb-grow { flex: 1 1 220px; }
@@ -692,13 +692,13 @@ function injectStyle() {
 .nb-tab-add { color: var(--accent); }
 .nb-toolbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--nav-h, 0px)); z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .nb-toolbar.read { justify-content: flex-end; border: 0; padding: 0; position: static; }
-.nb-tb { font: inherit; font-size: 0.9rem; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid transparent; background: none; color: var(--fg); cursor: pointer; }
+.nb-tb { font: inherit; font-size: 0.9rem; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 8px; border: 1px solid transparent; background: none; color: var(--fg); cursor: pointer; }
 .nb-tb:hover:not(:disabled) { background: var(--accent-soft); }
 .nb-tb[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .nb-tb:disabled { opacity: 0.35; cursor: default; }
 .nb-tb-wide { border-color: var(--line); }
 .nb-tsel:disabled { opacity: 0.45; }
-.nb-tsel { font: inherit; font-size: 0.88rem; height: 34px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 0 6px; max-width: 150px; }
+.nb-tsel { font: inherit; font-size: 0.88rem; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 0 6px; max-width: 150px; }
 .nb-sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
 /* trang giấy: khổ chữ lớn, đủ rộng để đọc và soạn thoải mái */
 .nb-paper { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
