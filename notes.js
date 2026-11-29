@@ -661,7 +661,7 @@ function injectStyle() {
 .nb-loading { padding: 40px 0; text-align: center; color: var(--muted); }
 .nb-demo { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; font-size: 0.86rem; margin-bottom: 14px; }
 .nb { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; }
-.nb-side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 40px); }
+.nb-side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--nav-h, 0px) + 12px); display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - var(--nav-h, 0px) - 40px); }
 .nb-search { font: inherit; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .nb-add { width: 100%; }
 .nb-ssel { display: none; }
@@ -690,7 +690,7 @@ function injectStyle() {
 .nb-tab:hover { color: var(--fg); }
 .nb-tab.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 .nb-tab-add { color: var(--accent); }
-.nb-toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.nb-toolbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--nav-h, 0px)); z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .nb-toolbar.read { justify-content: flex-end; border: 0; padding: 0; position: static; }
 .nb-tb { font: inherit; font-size: 0.9rem; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid transparent; background: none; color: var(--fg); cursor: pointer; }
 .nb-tb:hover:not(:disabled) { background: var(--accent-soft); }
