@@ -1,30 +1,42 @@
 // Ghép dữ liệu kanji trong thư mục kanji/ vào minna-quiz.html.
 // Sửa file kanji/*.txt xong thì chạy:  node build-kanji.mjs  rồi  node build-index.mjs
-// Mỗi dòng: chữ|Hán Việt|nghĩa|On|Kun|từ:cách đọc:nghĩa;từ:cách đọc:nghĩa
-// Dòng nhóm: # N5 1 Tên nhóm
+// kanji-n5.txt, kanji-n4.txt — mỗi dòng: chữ|Hán Việt|nghĩa|On|Kun|từ:cách đọc:nghĩa;…   Dòng nhóm: # N5 1 Tên
+// bo-thu.txt — mỗi dòng: chữ|bộ thủ|giải nghĩa
 import fs from "fs";
 
-const files = ["kanji/kanji-n5.txt", "kanji/kanji-n4.txt"];
-const lines = [], problems = [], seen = new Map();
+const read = f => fs.readFileSync(new URL("./" + f, import.meta.url), "utf8").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+const problems = [];
+
+const bo = new Map();
+for (const t of read("kanji/bo-thu.txt")) {
+  if (t.startsWith("#")) continue;
+  const p = t.split("|");
+  if (p.length !== 3 || !p[1]) problems.push(`bo-thu.txt cần 3 cột: ${t}`);
+  else if (bo.has(p[0])) problems.push(`bo-thu.txt trùng chữ ${p[0]}`);
+  else bo.set(p[0], p.slice(1));
+}
+
+const lines = [], seen = new Map();
 let group = null, count = 0;
-for (const f of files) {
-  for (const raw of fs.readFileSync(new URL("./" + f, import.meta.url), "utf8").split(/\r?\n/)) {
-    const t = raw.trim(); if (!t) continue;
+for (const f of ["kanji/kanji-n5.txt", "kanji/kanji-n4.txt"]) {
+  for (const t of read(f)) {
     if (t.startsWith("#")) {
       if (!/^# N[45] [\d-]+ .+$/.test(t)) problems.push(`Dòng nhóm sai: ${t}`);
       group = t; lines.push(t); continue;
     }
     const p = t.split("|");
-    if (p.length !== 6) problems.push(`Cần 6 cột: ${t}`);
-    else {
-      if (seen.has(p[0])) problems.push(`Chữ ${p[0]} bị trùng (${seen.get(p[0])} và ${group})`);
-      seen.set(p[0], group);
-      for (const ex of p[5].split(";").filter(Boolean)) if (ex.split(":").length !== 3) problems.push(`Ví dụ sai ở ${p[0]}: ${ex}`);
-    }
     if (!group) problems.push(`Chữ trước dòng nhóm: ${t}`);
-    lines.push(t); count++;
+    if (p.length !== 6) { problems.push(`Cần 6 cột: ${t}`); continue; }
+    if (seen.has(p[0])) problems.push(`Chữ ${p[0]} bị trùng (${seen.get(p[0])} và ${group})`);
+    seen.set(p[0], group);
+    for (const ex of p[5].split(";").filter(Boolean)) if (ex.split(":").length !== 3) problems.push(`Ví dụ sai ở ${p[0]}: ${ex}`);
+    const b = bo.get(p[0]);
+    if (!b) problems.push(`Thiếu bộ thủ cho chữ ${p[0]} trong bo-thu.txt`);
+    lines.push(b ? `${t}|${b[0]}|${b[1]}` : t);
+    count++;
   }
 }
+for (const k of bo.keys()) if (!seen.has(k)) problems.push(`bo-thu.txt có chữ ${k} không nằm trong danh sách kanji`);
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 
 const page = new URL("./minna-quiz.html", import.meta.url);
@@ -32,4 +44,4 @@ const src = fs.readFileSync(page, "utf8");
 const re = /^const KRAW = .*;$/m;
 if (!re.test(src)) throw new Error("Không tìm thấy dòng const KRAW trong minna-quiz.html");
 fs.writeFileSync(page, src.replace(re, () => "const KRAW = " + JSON.stringify(lines.join("\n")) + ";"));
-console.log(`Đã ghép ${count} chữ kanji vào minna-quiz.html`);
+console.log(`Đã ghép ${count} chữ kanji (có bộ thủ) vào minna-quiz.html`);

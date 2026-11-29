@@ -1,0 +1,313 @@
+# Bộ thủ và giải nghĩa cho từng chữ. Mỗi dòng: chữ|bộ|giải nghĩa
+# Bộ phải có trong bảng RAD ở minna-quiz.html (邑 = 阝 bên phải, 阜 = 阝 bên trái)
+一|一|Chữ chỉ sự: một nét ngang là số một
+二|二|Hai nét ngang là số hai
+三|一|Ba nét ngang là số ba
+四|囗|Khung vuông (囗) có nét chia bên trong: số bốn
+五|二|Chữ chỉ sự: số năm
+六|八|Chữ mượn âm: số sáu
+七|一|Chữ mượn âm: số bảy
+八|八|Hai nét tách sang hai bên: chia ra, số tám
+九|乙|Chữ mượn âm: số chín
+十|十|Một ngang một dọc: số mười, đủ đầy
+百|白|一 (một) đặt trên 白: một trăm
+千|十|Một nét phẩy trên chữ 十: một nghìn
+万|一|Dạng giản lược của 萬 (con bọ cạp, nhiều vô kể): một vạn
+円|冂|Dạng giản lược của 圓 (tròn): hình tròn, đồng yên
+月|月|Tượng hình mặt trăng khuyết
+火|火|Tượng hình ngọn lửa bốc lên
+水|水|Tượng hình dòng nước chảy
+木|木|Tượng hình cái cây có cành và rễ
+金|金|Quặng kim loại vùi trong đất: vàng, tiền
+土|土|Tượng hình mầm cây nhô lên khỏi mặt đất
+日|日|Tượng hình mặt trời
+年|干|Người gánh lúa sau vụ gặt: một năm
+人|人|Tượng hình người đứng nghiêng
+口|口|Tượng hình cái miệng
+目|目|Tượng hình con mắt dựng đứng
+耳|耳|Tượng hình cái tai
+手|手|Tượng hình bàn tay năm ngón
+足|足|Đầu gối (口) và bàn chân: cái chân
+力|力|Tượng hình cánh tay gồng cơ: sức lực
+山|山|Tượng hình ba ngọn núi
+川|川|Tượng hình dòng sông chảy
+田|田|Tượng hình thửa ruộng chia ô
+石|石|Hòn đá (口) dưới vách núi (厂)
+花|艹|Cỏ cây (艹) biến hoá (化) thành hoa
+竹|竹|Tượng hình hai cành tre
+雨|雨|Tượng hình giọt mưa rơi từ mây
+上|一|Nét chỉ nằm trên đường ngang: phía trên
+下|一|Nét chỉ nằm dưới đường ngang: phía dưới
+左|工|Tay trái cầm thước thợ (工)
+右|口|Tay phải đưa thức ăn lên miệng (口)
+外|夕|夕 (chiều tối) + 卜 (bói): bói ban đêm là việc ngoài lệ, bên ngoài
+内|入|Đi vào (入) trong khung (冂): bên trong
+中|丨|Nét sổ xuyên qua chính giữa ô: ở giữa
+学|子|Đứa trẻ (子) học dưới mái nhà: học
+校|木|Gỗ (木) + 交 (giao nhau): ngôi trường, nơi mọi người gặp nhau
+先|儿|Bàn chân người (儿) bước lên trước: trước, tiên
+生|生|Mầm cây mọc lên từ đất: sống, sinh ra
+名|口|夕 (tối) + 口 (miệng): tối không nhìn thấy nhau nên phải gọi tên
+字|子|Đứa trẻ (子) học dưới mái nhà (宀): chữ
+本|木|Nét ngang đánh dấu gốc cây (木): gốc, quyển sách
+体|亻|Người (亻) + 本 (gốc): thân thể
+大|大|Người dang rộng tay chân: to lớn
+小|小|Ba chấm nhỏ: nhỏ bé
+高|高|Tượng hình toà lầu cao
+友|又|Hai bàn tay (又) nắm lấy nhau: bạn bè
+入|入|Hình mũi tên chỉ vào: đi vào
+出|凵|Mầm cây vươn ra khỏi hố (凵): đi ra
+門|門|Tượng hình hai cánh cổng
+父|父|Bàn tay cầm rìu, cầm gậy: người cha
+母|毋|Người phụ nữ có hai chấm là bầu sữa: mẹ
+子|子|Tượng hình em bé dang tay
+男|田|Dùng sức (力) làm ruộng (田): đàn ông
+女|女|Tượng hình người phụ nữ ngồi quỳ
+犬|犬|Tượng hình con chó (大 thêm một chấm)
+鳥|鳥|Tượng hình con chim có mỏ, cánh, chân
+立|立|Người đứng trên mặt đất
+休|亻|Người (亻) dựa vào gốc cây (木) để nghỉ
+見|見|Con mắt (目) trên đôi chân (儿): nhìn
+聞|耳|Áp tai (耳) vào cửa (門) để nghe
+行|行|Tượng hình ngã tư đường: đi
+来|木|Tượng hình cây lúa mì (lúa từ nơi khác mang đến): đến
+帰|巾|Cầm chổi (巾) quét dọn khi trở về nhà: về
+米|米|Tượng hình hạt gạo trên bông lúa
+茶|艹|Người (人) hái lá cây (艹, 木): trà
+牛|牛|Tượng hình đầu con bò có sừng
+肉|肉|Tượng hình miếng thịt có thớ
+魚|魚|Tượng hình con cá: đầu, mình có vảy, đuôi (灬)
+貝|貝|Tượng hình con sò, ngày xưa dùng làm tiền
+好|女|Người mẹ (女) ôm con (子): thích, yêu
+物|牛|Con bò (牛) + 勿: con vật, đồ vật
+林|木|Hai cây (木木): rừng thưa
+森|木|Ba cây (木): rừng rậm
+畑|田|Lửa (火) đốt cỏ trên ruộng (田): nương, ruộng khô
+岩|山|Đá (石) trên núi (山): tảng đá
+音|音|立 (đứng) + 日: tiếng phát ra, âm thanh
+明|日|Mặt trời (日) và mặt trăng (月): sáng
+暗|日|Mặt trời (日) + 音: chỉ nghe tiếng mà không thấy, tối
+言|言|Lời nói phát ra từ miệng (口)
+書|曰|Tay cầm bút (聿) ghi lời (曰): viết
+読|言|Lời (言) + 売: đọc thành tiếng
+話|言|Lời (言) + lưỡi (舌): nói chuyện
+食|食|Cái nắp đậy trên bát cơm: ăn
+飲|食|Ăn (飠) + há miệng (欠): uống
+買|貝|Lưới (罒) gom tiền (貝): mua
+町|田|Ruộng (田) + 丁 (lối đi): thị trấn
+寺|寸|土 + 寸 (tấc, phép tắc): ngôi chùa
+電|雨|Mưa (雨) + tia chớp: điện
+車|車|Tượng hình cỗ xe nhìn từ trên xuống
+東|木|Mặt trời (日) mọc sau rặng cây (木): phía đông
+西|襾|Tượng hình tổ chim, chim về tổ khi mặt trời lặn: phía tây
+南|十|Chữ mượn: phía nam
+北|匕|Hai người quay lưng vào nhau: phía bắc
+時|日|Mặt trời (日) + 寺: thời gian
+間|門|Ánh mặt trời (日) lọt qua khe cửa (門): khoảng giữa
+半|十|Con bò (牛) bị chia đôi (八): một nửa
+分|刀|Dao (刀) chia đôi (八): phần, phút, hiểu
+今|人|Mọi người tụ lại (人) ngay lúc này: bây giờ
+何|亻|Người (亻) + 可: cái gì
+夕|夕|Tượng hình trăng non lúc chiều tối
+方|方|Tượng hình cái cày hai lưỡi: phương hướng, cách
+新|斤|Cây (木) đứng (立) vừa bị rìu (斤) chặt: mới
+古|口|Mười (十) đời miệng (口) truyền lại: cũ, xưa
+長|長|Người già tóc dài: dài, đứng đầu
+安|宀|Người phụ nữ (女) ở trong nhà (宀): yên ổn
+多|夕|Hai chữ 夕 chồng lên nhau: nhiều
+少|小|Nhỏ (小) thêm nét phẩy: ít
+元|儿|Cái đầu (二) trên thân người (儿): gốc, nguồn
+気|气|Hơi nước bốc lên: khí, tinh thần
+家|宀|Con lợn (豕) nuôi dưới mái nhà (宀): nhà, gia đình
+族|方|Người tụ dưới lá cờ (方) với mũi tên (矢): dòng họ
+兄|儿|Cái miệng (口) trên đôi chân (儿): người anh lên tiếng thay em
+弟|弓|Dây quấn quanh cây cung (弓) theo thứ tự: em trai
+姉|女|Nữ (女) + 市: chị gái
+妹|女|Nữ (女) + 未 (chưa lớn): em gái
+私|禾|Lúa (禾) + 厶 (riêng): của riêng, tôi
+育|月|Đứa trẻ mới sinh + thân thể (月 = thịt): nuôi lớn
+店|广|Mái hiên (广) + 占 (chiếm chỗ): cửa hàng
+客|宀|Người từ nơi khác (各) đến dưới mái nhà (宀): khách
+親|見|Đứng (立) trên cây (木) nhìn (見) con về: cha mẹ, thân thiết
+切|刀|Dao (刀) + 七: cắt
+売|士|Dạng giản lược của 賣: bán
+当|小|Đúng, trúng, thích đáng
+品|口|Ba cái miệng, ba món đồ (口): hàng hoá
+便|亻|Người (亻) + 更 (sửa đổi): tiện lợi
+利|刂|Lúa (禾) + dao (刂): gặt lúa có lợi
+使|亻|Người (亻) + 吏 (quan lại): sai khiến, sử dụng
+銀|金|Kim loại (金) + 艮: bạc
+白|白|Ánh sáng mặt trời trắng sáng: màu trắng
+黒|黒|Ống khói ám muội trên ngọn lửa (灬): màu đen
+紙|糸|Sợi (糸) + 氏: giấy làm từ sợi
+朝|月|Mặt trời mọc giữa cỏ khi trăng (月) còn trên trời: buổi sáng
+晩|日|Mặt trời (日) + 免 (rời đi): mặt trời lặn, buổi tối
+昼|日|Mặt trời (日) lên cao: buổi trưa
+夜|夕|Người dưới mái nhà khi trăng (夕) lên: ban đêm
+前|刂|Phía trước
+後|彳|Bước chân (彳) đi chậm theo sau: sau
+午|十|Hình cái chày giã: giờ Ngọ, buổi trưa
+早|日|Mặt trời (日) vừa lên trên ngọn cỏ (十): sớm
+荷|艹|Cỏ (艹) + 何: gánh hàng, hành lý
+送|辶|Bước đi (辶) mang đồ cho người: gửi, tiễn
+宅|宀|Mái nhà (宀) + 乇: nhà ở
+急|心|Lòng (心) bị dồn đuổi: gấp gáp
+速|辶|Bước đi (辶) + 束 (bó gọn): nhanh
+遅|辶|Bước đi (辶) chậm chạp: muộn, chậm
+重|里|Người vác bao hàng nặng: nặng
+軽|車|Xe (車) + 圣: nhẹ
+住|亻|Người (亻) ở yên một chỗ như chủ (主): ở, sống
+所|戸|Cánh cửa (戸) + rìu (斤): nơi chốn
+様|木|Cây (木) + 羕: dáng vẻ, ngài
+主|丶|Ngọn lửa (丶) trên cây đèn: người chủ
+番|田|Dấu chân thú (釆) trên ruộng (田): lượt, số thứ tự
+地|土|Đất (土) + 也: mặt đất
+号|口|Miệng (口) kêu to: số hiệu
+京|亠|Hình toà nhà cao trên gò: kinh đô
+都|邑|Người (者) tụ về thành (阝): thủ đô
+道|辶|Cái đầu (首) dẫn bước đi (辶): con đường
+府|广|Mái nhà (广) nơi nộp (付) tiền thuế: phủ
+県|目|Huyện, tỉnh
+市|巾|Chợ, thành phố
+区|匚|Khung (匚) chia thành khu: khu, quận
+村|木|Cây (木) + tấc (寸): làng
+毎|毋|Mỗi
+週|辶|Đi (辶) một vòng (周): tuần
+映|日|Mặt trời (日) + 央 (chính giữa): chiếu
+画|田|Vạch ranh giới ruộng (田): vẽ, tranh
+図|囗|Bản vẽ trong khung (囗): bản đồ, sơ đồ
+館|食|Ăn (飠) + 官: toà nhà lớn để tiếp khách
+公|八|Chia (八) cái riêng (厶) cho mọi người: công cộng
+園|囗|Khu đất có rào (囗): vườn
+夫|大|Người (大) đội trâm cài tóc: người chồng
+妻|女|Tay cài tóc cho người phụ nữ (女): vợ
+特|牛|Con bò (牛) + 寺: đặc biệt
+思|心|Cái đầu (田) và tấm lòng (心): suy nghĩ
+料|斗|Gạo (米) đong bằng đấu (斗): nguyên liệu, phí
+理|王|Ngọc (王) + 里: vân ngọc, lý lẽ
+有|月|Tay cầm miếng thịt (月): có
+洋|氵|Nước (氵) + dê (羊): đại dương
+服|月|Quần áo
+衣|衣|Tượng hình cái áo có cổ
+短|矢|Mũi tên (矢) + hạt đậu (豆): ngắn
+毛|毛|Tượng hình sợi lông
+糸|糸|Tượng hình cuộn tơ
+玉|玉|Chuỗi ngọc (王) thêm một chấm
+光|儿|Ngọn lửa trên đầu người (儿): ánh sáng
+駅|馬|Ngựa (馬): trạm đổi ngựa xưa, nay là nhà ga
+鉄|金|Kim loại (金) + 失: sắt
+乗|丿|Người đứng trên cây: leo lên, đi xe
+降|阜|Bước chân đi xuống đồi (阝): xuống, rơi
+開|門|Hai tay mở then cửa (門): mở
+閉|門|Then cài (才) trong cửa (門): đóng
+発|癶|Hai bàn chân (癶) bước ra: phát, xuất phát
+着|目|Mặc, đến nơi
+交|亠|Người bắt chéo chân: giao nhau
+通|辶|Đi (辶) xuyên qua: thông qua
+台|口|Bệ, đài
+止|止|Tượng hình bàn chân dừng lại
+色|色|Màu sắc
+赤|赤|Ngọn lửa lớn: màu đỏ
+黄|黄|Màu vàng
+青|青|Mầm cây (生) + giếng nước: màu xanh
+病|疒|Người nằm trên giường bệnh (疒): bệnh
+院|阜|Toà nhà có tường bao (阝 + 完): viện
+医|匚|Mũi tên (矢) cất trong hộp (匚): chữa bệnh
+科|禾|Lúa (禾) đong bằng đấu (斗): phân loại, khoa
+薬|艹|Cây cỏ (艹) làm người khoẻ vui (楽): thuốc
+待|彳|Bước chân (彳) + 寺: đợi
+合|口|Cái nắp đậy khít miệng hộp (口): hợp
+計|言|Lời (言) + mười (十): đếm, tính
+研|石|Đá (石) để mài: mài giũa, nghiên cứu
+究|穴|Vào tận cùng hang (穴): nghiên cứu kỹ
+語|言|Lời (言) + 吾 (ta): ngôn ngữ
+文|文|Người có hình vẽ trên ngực: văn, câu chữ
+英|艹|Hoa (艹) nở ở giữa (央): tinh hoa, nước Anh
+化|匕|Người đứng (亻) và người ngã (匕): biến đổi
+数|攵|Đếm
+心|心|Tượng hình trái tim
+若|艹|Trẻ
+集|隹|Chim (隹) đậu trên cây (木): tập hợp
+知|矢|Mũi tên (矢) + miệng (口): nói trúng, biết
+酒|酉|Nước (氵) + bình rượu (酉): rượu
+歌|欠|Há miệng (欠) mà hát: bài hát
+声|士|Giọng, tiếng
+楽|木|Cái trống trên giá gỗ (木): âm nhạc, vui
+味|口|Miệng (口) + 未: vị
+油|氵|Chất lỏng (氵) + 由: dầu
+太|大|To (大) thêm một chấm: béo, to
+細|糸|Sợi tơ (糸) + 田: mảnh, nhỏ
+皿|皿|Tượng hình cái đĩa, cái bát
+飯|食|Ăn (飠) + 反: cơm
+麦|麦|Lúa mì
+春|日|Mặt trời (日) làm cây cỏ nảy mầm: mùa xuân
+夏|夂|Mùa hè
+秋|禾|Lúa (禾) chín vàng như lửa (火): mùa thu
+冬|冫|Băng giá (冫): mùa đông
+空|穴|Hang (穴) trống rỗng: bầu trời, trống
+星|日|Ánh sáng (日) sinh ra (生): ngôi sao
+雲|雨|Hơi nước (雨) bốc lên: mây
+去|厶|Rời đi, qua đi
+天|大|Nét ngang trên đầu người (大): trời
+晴|日|Mặt trời (日) + trời xanh (青): nắng
+雪|雨|Mưa (雨) đông lại, quét được bằng tay: tuyết
+風|風|Gió
+強|弓|Cây cung (弓) căng mạnh: mạnh
+弱|弓|Hai cây cung (弓) cong mềm: yếu
+暑|日|Mặt trời (日) + 者: nóng
+寒|宀|Nhà (宀) chất cỏ, băng (冫) bên dưới: lạnh
+旅|方|Người đi theo lá cờ (方): du lịch
+持|扌|Tay (扌) + 寺: cầm, giữ
+世|一|Ba chữ 十 nối nhau (30 năm): đời, thế hệ
+界|田|Ruộng (田) + 介 (ở giữa): ranh giới
+写|冖|Chép, chụp
+真|目|Thật
+船|舟|Thuyền (舟) chở người: con thuyền
+勉|力|Gắng sức (力): cố gắng
+漢|氵|Sông Hán (氵): nhà Hán, chữ Hán
+宿|宀|Người (亻) nằm nghỉ dưới mái nhà (宀): trọ
+題|頁|Cái đầu (頁) + 是: đề mục
+質|貝|Hai cái rìu (斤) và tiền (貝): chất, hỏi
+問|口|Miệng (口) ở cửa (門): hỏi
+教|攵|Tay cầm roi (攵) dạy đứa trẻ (子): dạy
+室|宀|Mái nhà (宀) + 至 (đến): căn phòng
+試|言|Lời (言) + 式 (phép tắc): thử
+験|馬|Ngựa (馬) + 㑒: thử nghiệm
+答|竹|Thẻ tre (竹) khớp (合) với nhau: trả lời
+考|老|Người già (耂) suy nghĩ
+正|止|Dừng (止) đúng vạch (一): đúng
+丸|丶|Tròn
+不|一|Không
+同|口|Cùng một miệng (口) trong khung: giống nhau
+政|攵|Chính (正) + 攵: việc cai trị, chính trị
+治|氵|Trị thuỷ (氵): cai trị, chữa
+経|糸|Sợi dọc (糸) trên khung dệt: trải qua
+済|氵|Nước (氵) + 斉 (đều): qua sông, xong
+歴|止|Bước chân (止) đi qua: trải qua, lịch sử
+史|口|Tay cầm sổ ghi chép: sử
+国|囗|Ngọc (玉) trong biên giới (囗): đất nước
+王|王|Nét sổ nối trời, người, đất (三): vua
+運|辶|Đoàn quân (軍) di chuyển (辶): vận chuyển
+動|力|Sức (力) + nặng (重): chuyển động
+練|糸|Sợi (糸) luyện cho mềm: luyện tập
+習|羽|Chim con tập vỗ cánh (羽): học, luyện
+走|走|Người vung tay chạy bằng đôi chân: chạy
+歩|止|Hai bàn chân (止) bước đi: đi bộ
+泳|氵|Nước (氵) + 永 (dài): bơi
+才|扌|Tài năng
+自|自|Tượng hình cái mũi, chỉ vào mũi là chỉ bản thân
+然|灬|Thịt (月) chó (犬) nướng trên lửa (灬): như vậy, tự nhiên
+草|艹|Cỏ (艹) + 早: cỏ
+原|厂|Nguồn nước (泉) dưới vách núi (厂): gốc, cánh đồng
+湖|氵|Nước (氵) + 胡: hồ
+谷|谷|Nước chảy ra từ khe núi: thung lũng
+海|氵|Nước (氵) + 毎: biển
+辺|辶|Đi (辶) + 刀: vùng ven, bờ
+里|里|Ruộng (田) + đất (土): làng quê
+野|里|Làng (里) + 予: cánh đồng
+奥|大|Phía trong, sâu
+池|氵|Nước (氵) + 也: cái ao
+虫|虫|Tượng hình con sâu, con rắn: côn trùng
+羽|羽|Tượng hình đôi cánh chim
+鳴|鳥|Miệng (口) con chim (鳥): hót, kêu
+馬|馬|Tượng hình con ngựa có bờm và chân
