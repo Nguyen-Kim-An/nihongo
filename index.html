@@ -13,7 +13,7 @@ img { max-width: 100%; }
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Klee+One:wght@600&display=swap">
 <style>
 /* Layout: one centred study column — week chips, section tabs, then the active view (theory sheet, vocab table or quiz card). Indigo (藍) ink on cool paper. */
 :root {
@@ -161,6 +161,39 @@ h2 { margin: 0; font-size: 1rem; }
 .search { font: inherit; flex: 1 1 240px; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 [hidden] { display: none !important; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+/* kanji */
+.kfont { font-family: "Klee One", var(--font-jp); font-weight: 600; }
+.ktool { display: flex; flex-direction: column; gap: 8px; }
+.kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px; }
+.kcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.khide .kcard { cursor: pointer; }
+.khide .kcard:not(.shown) .kreveal { visibility: hidden; }
+.kcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.khead { display: flex; gap: 14px; align-items: flex-start; }
+.kbig { font-size: 3.6rem; line-height: 1; color: var(--fg); flex: none; }
+.khv { font-weight: 700; letter-spacing: 0.06em; color: var(--accent); }
+.km { font-weight: 500; }
+.kread { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 4px 0 0; font-size: 0.88rem; }
+.kread dt { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 2px; }
+.kread dd { margin: 0; font-family: var(--font-jp); }
+.kex { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.kex li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 0.9rem; }
+.kw { font-family: var(--font-jp); font-weight: 700; }
+.kr { font-family: var(--font-jp); color: var(--muted); }
+.kmn { min-width: 0; }
+.klink { font-size: 0.8rem; color: var(--accent); text-decoration: none; align-self: flex-start; }
+.klink:hover { text-decoration: underline; }
+.kw-row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 620px) { .kw-row { grid-template-columns: 1fr; } }
+.kw-pad { position: relative; width: 100%; max-width: 300px; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); }
+.kw-pad::before, .kw-pad::after { content: ""; position: absolute; pointer-events: none; border: 0 dashed var(--line); }
+.kw-pad::before { left: 50%; top: 0; bottom: 0; border-left-width: 1px; }
+.kw-pad::after { top: 50%; left: 0; right: 0; border-top-width: 1px; }
+.kw-guide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: min(230px, 62vw); line-height: 1; color: var(--line); user-select: none; pointer-events: none; }
+.kw-pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; z-index: 1; }
+.kw-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.kw-info .kbig { font-size: 2.6rem; }
 .say { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 30px; height: 30px; padding: 0; margin-left: 4px; vertical-align: middle;
   border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 600; }
 .say svg { width: 15px; height: 15px; flex: none; }
@@ -1032,6 +1065,23 @@ for (const l of Object.keys(VRAW)) {
   });
 }
 const V_BY_ID = Object.fromEntries(VALL.map(v => [v.id, v]));
+
+// =============== KANJI N5 / N4 ===============
+// mỗi dòng: chữ|Hán Việt|nghĩa|On|Kun|từ:cách đọc:nghĩa;… — dữ liệu ghép từ thư mục kanji/ bằng build-kanji.mjs
+const KRAW = "# N5 1 すうじ · Số đếm\n一|NHẤT|một|イチ・イツ|ひと・ひと(つ)|一つ:ひとつ:một cái;一人:ひとり:một người;一月:いちがつ:tháng một\n二|NHỊ|hai|ニ|ふた・ふた(つ)|二つ:ふたつ:hai cái;二人:ふたり:hai người;二日:ふつか:ngày mùng 2\n三|TAM|ba|サン|み・み(つ)|三つ:みっつ:ba cái;三月:さんがつ:tháng ba;三日:みっか:ngày mùng 3\n四|TỨ|bốn|シ|よ・よ(つ)・よん|四つ:よっつ:bốn cái;四月:しがつ:tháng tư;四日:よっか:ngày mùng 4\n五|NGŨ|năm|ゴ|いつ・いつ(つ)|五つ:いつつ:năm cái;五月:ごがつ:tháng năm;五日:いつか:ngày mùng 5\n六|LỤC|sáu|ロク|む・む(つ)|六つ:むっつ:sáu cái;六月:ろくがつ:tháng sáu;六百:ろっぴゃく:sáu trăm\n七|THẤT|bảy|シチ|なな・なな(つ)・なの|七つ:ななつ:bảy cái;七月:しちがつ:tháng bảy;七日:なのか:ngày mùng 7\n八|BÁT|tám|ハチ|や・や(つ)・よう|八つ:やっつ:tám cái;八月:はちがつ:tháng tám;八日:ようか:ngày mùng 8\n九|CỬU|chín|キュウ・ク|ここの・ここの(つ)|九つ:ここのつ:chín cái;九月:くがつ:tháng chín;九時:くじ:9 giờ\n十|THẬP|mười|ジュウ|とお・と|十:とお:mười cái;十月:じゅうがつ:tháng mười;十日:とおか:ngày mùng 10\n百|BÁCH|trăm|ヒャク||百:ひゃく:một trăm;三百:さんびゃく:ba trăm\n千|THIÊN|nghìn|セン|ち|千:せん:một nghìn;三千:さんぜん:ba nghìn;千円:せんえん:một nghìn yên\n万|VẠN|vạn, mười nghìn|マン・バン||一万:いちまん:mười nghìn;万年筆:まんねんひつ:bút máy\n円|VIÊN|yên (tiền), tròn|エン|まる(い)|百円:ひゃくえん:một trăm yên;円い:まるい:tròn\n# N5 2 カレンダー · Lịch\n月|NGUYỆT|tháng, mặt trăng|ゲツ・ガツ|つき|月曜日:げつようび:thứ hai;一月:いちがつ:tháng một;月:つき:mặt trăng\n火|HOẢ|lửa|カ|ひ|火曜日:かようび:thứ ba;火:ひ:lửa;花火:はなび:pháo hoa\n水|THUỶ|nước|スイ|みず|水曜日:すいようび:thứ tư;水:みず:nước;水道:すいどう:nước máy\n木|MỘC|cây, gỗ|モク・ボク|き|木曜日:もくようび:thứ năm;木:き:cây\n金|KIM|vàng, tiền|キン・コン|かね|金曜日:きんようび:thứ sáu;お金:おかね:tiền\n土|THỔ|đất|ド・ト|つち|土曜日:どようび:thứ bảy;土:つち:đất\n日|NHẬT|ngày, mặt trời|ニチ・ジツ|ひ・か|日本:にほん:Nhật Bản;毎日:まいにち:mỗi ngày;日曜日:にちようび:chủ nhật\n年|NIÊN|năm|ネン|とし|今年:ことし:năm nay;来年:らいねん:năm sau;毎年:まいとし:hằng năm\n# N5 3 人 · Con người\n人|NHÂN|người|ジン・ニン|ひと|人:ひと:người;日本人:にほんじん:người Nhật;三人:さんにん:ba người\n口|KHẨU|miệng|コウ|くち|口:くち:miệng;入口:いりぐち:lối vào;人口:じんこう:dân số\n目|MỤC|mắt|モク|め|目:め:mắt;一つ目:ひとつめ:cái thứ nhất\n耳|NHĨ|tai|ジ|みみ|耳:みみ:tai\n手|THỦ|tay|シュ|て|手:て:tay;上手:じょうず:giỏi;切手:きって:tem\n足|TÚC|chân, đủ|ソク|あし・た(りる)|足:あし:chân;足りる:たりる:đủ\n力|LỰC|sức mạnh|リョク・リキ|ちから|力:ちから:sức lực;協力:きょうりょく:hợp tác\n# N5 4 しぜん1 · Thiên nhiên 1\n山|SƠN|núi|サン|やま|山:やま:núi;富士山:ふじさん:núi Phú Sĩ\n川|XUYÊN|sông|セン|かわ|川:かわ:sông\n田|ĐIỀN|ruộng|デン|た|田んぼ:たんぼ:ruộng lúa;田中:たなか:Tanaka (họ)\n石|THẠCH|đá|セキ|いし|石:いし:hòn đá;石油:せきゆ:dầu mỏ\n花|HOA|hoa|カ|はな|花:はな:hoa;花火:はなび:pháo hoa;花見:はなみ:ngắm hoa\n竹|TRÚC|tre|チク|たけ|竹:たけ:cây tre;竹林:ちくりん:rừng tre\n雨|VŨ|mưa|ウ|あめ|雨:あめ:mưa;大雨:おおあめ:mưa to\n# N5 5 ばしょ · Vị trí\n上|THƯỢNG|trên|ジョウ|うえ・あ(げる)・のぼ(る)|上:うえ:trên;上手:じょうず:giỏi;上げる:あげる:nâng lên\n下|HẠ|dưới|カ・ゲ|した・さ(げる)・お(りる)|下:した:dưới;地下鉄:ちかてつ:tàu điện ngầm;下手:へた:kém\n左|TẢ|bên trái|サ|ひだり|左:ひだり:bên trái;左手:ひだりて:tay trái\n右|HỮU|bên phải|ウ・ユウ|みぎ|右:みぎ:bên phải;右手:みぎて:tay phải\n外|NGOẠI|bên ngoài|ガイ・ゲ|そと・ほか|外:そと:bên ngoài;外国:がいこく:nước ngoài;外国人:がいこくじん:người nước ngoài\n内|NỘI|bên trong|ナイ|うち|案内:あんない:hướng dẫn;家内:かない:vợ (mình);国内:こくない:trong nước\n中|TRUNG|giữa, trong|チュウ|なか|中:なか:bên trong;中国:ちゅうごく:Trung Quốc;一日中:いちにちじゅう:suốt cả ngày\n# N5 6 学校1 · Trường học 1\n学|HỌC|học|ガク|まな(ぶ)|学生:がくせい:sinh viên;大学:だいがく:đại học;学校:がっこう:trường học\n校|HIỆU|trường học|コウ||学校:がっこう:trường học;高校:こうこう:trường cấp 3\n先|TIÊN|trước|セン|さき|先生:せんせい:giáo viên;先週:せんしゅう:tuần trước;先に:さきに:trước\n生|SINH|sống, sinh ra|セイ・ショウ|い(きる)・う(まれる)・なま|学生:がくせい:sinh viên;生まれる:うまれる:được sinh ra;一生:いっしょう:cả đời\n名|DANH|tên|メイ・ミョウ|な|名前:なまえ:tên;有名:ゆうめい:nổi tiếng\n字|TỰ|chữ|ジ||字:じ:chữ;漢字:かんじ:chữ Hán;名字:みょうじ:họ\n本|BẢN|sách, gốc|ホン|もと|本:ほん:sách;日本:にほん:Nhật Bản;本当:ほんとう:thật sự\n体|THỂ|cơ thể|タイ|からだ|体:からだ:cơ thể;体育:たいいく:thể dục;大体:だいたい:đại khái\n# N5 7 学校2 · Trường học 2\n大|ĐẠI|to, lớn|ダイ・タイ|おお(きい)|大きい:おおきい:to;大学:だいがく:đại học;大切:たいせつ:quan trọng\n小|TIỂU|nhỏ|ショウ|ちい(さい)・こ|小さい:ちいさい:nhỏ;小学校:しょうがっこう:trường tiểu học\n高|CAO|cao, đắt|コウ|たか(い)|高い:たかい:cao, đắt;高校:こうこう:trường cấp 3\n友|HỮU|bạn|ユウ|とも|友達:ともだち:bạn bè;友人:ゆうじん:bạn\n入|NHẬP|vào|ニュウ|はい(る)・い(れる)|入る:はいる:vào;入れる:いれる:cho vào;入口:いりぐち:lối vào\n出|XUẤT|ra|シュツ|で(る)・だ(す)|出る:でる:ra;出す:だす:lấy ra, gửi;出口:でぐち:lối ra\n門|MÔN|cổng|モン|かど|門:もん:cổng;校門:こうもん:cổng trường;専門:せんもん:chuyên môn\n# N5 8 かぞく · Gia đình\n父|PHỤ|bố|フ|ちち|父:ちち:bố (mình);お父さん:おとうさん:bố (người khác)\n母|MẪU|mẹ|ボ|はは|母:はは:mẹ (mình);お母さん:おかあさん:mẹ (người khác)\n子|TỬ|con|シ・ス|こ|子ども:こども:trẻ con;女の子:おんなのこ:bé gái;様子:ようす:tình hình\n男|NAM|nam, đàn ông|ダン・ナン|おとこ|男の人:おとこのひと:người đàn ông;男性:だんせい:nam giới\n女|NỮ|nữ, đàn bà|ジョ・ニョ|おんな|女の人:おんなのひと:người phụ nữ;女性:じょせい:nữ giới\n犬|KHUYỂN|chó|ケン|いぬ|犬:いぬ:con chó;子犬:こいぬ:chó con\n鳥|ĐIỂU|chim|チョウ|とり|鳥:とり:chim;小鳥:ことり:chim nhỏ;焼き鳥:やきとり:gà nướng xiên\n# N5 9 どうし1 · Động từ 1\n立|LẬP|đứng|リツ|た(つ)|立つ:たつ:đứng;役に立つ:やくにたつ:có ích\n休|HƯU|nghỉ|キュウ|やす(む)|休む:やすむ:nghỉ;休み:やすみ:ngày nghỉ;連休:れんきゅう:kỳ nghỉ dài\n見|KIẾN|nhìn, xem|ケン|み(る)・み(せる)|見る:みる:xem;見せる:みせる:cho xem;見学:けんがく:tham quan học tập\n聞|VĂN|nghe|ブン|き(く)・き(こえる)|聞く:きく:nghe, hỏi;新聞:しんぶん:báo\n行|HÀNH|đi|コウ・ギョウ|い(く)・おこな(う)|行く:いく:đi;銀行:ぎんこう:ngân hàng;旅行:りょこう:du lịch\n来|LAI|đến|ライ|く(る)|来る:くる:đến;来年:らいねん:năm sau;来週:らいしゅう:tuần sau\n帰|QUY|về|キ|かえ(る)|帰る:かえる:về;帰国:きこく:về nước\n# N5 10 たべもの · Đồ ăn\n米|MỄ|gạo, nước Mỹ|ベイ・マイ|こめ|米:こめ:gạo;新米:しんまい:gạo mới;米国:べいこく:nước Mỹ\n茶|TRÀ|trà|チャ・サ||お茶:おちゃ:trà;茶色:ちゃいろ:màu nâu;喫茶店:きっさてん:quán cà phê\n牛|NGƯU|bò|ギュウ|うし|牛:うし:con bò;牛乳:ぎゅうにゅう:sữa bò\n肉|NHỤC|thịt|ニク||肉:にく:thịt;牛肉:ぎゅうにく:thịt bò\n魚|NGƯ|cá|ギョ|さかな・うお|魚:さかな:cá;金魚:きんぎょ:cá vàng;人魚:にんぎょ:người cá\n貝|BỐI|con sò|バイ|かい|貝:かい:con sò;貝がら:かいがら:vỏ sò\n好|HẢO|thích|コウ|す(き)・この(む)|好き:すき:thích;大好き:だいすき:rất thích;好物:こうぶつ:món ưa thích\n物|VẬT|đồ vật|ブツ・モツ|もの|物:もの:đồ vật;動物:どうぶつ:động vật;荷物:にもつ:hành lý\n# N5 11 しぜん2 · Thiên nhiên 2\n林|LÂM|rừng thưa|リン|はやし|林:はやし:rừng thưa;森林:しんりん:rừng\n森|SÂM|rừng rậm|シン|もり|森:もり:rừng\n畑|ĐIỀN|nương, ruộng khô (chữ Nhật tạo)||はたけ・はた|畑:はたけ:ruộng khô, nương;田畑:たはた:ruộng vườn\n岩|NHAM|đá tảng|ガン|いわ|岩:いわ:tảng đá;岩石:がんせき:nham thạch\n音|ÂM|âm thanh|オン|おと・ね|音:おと:âm thanh;音楽:おんがく:âm nhạc;発音:はつおん:phát âm\n明|MINH|sáng|メイ|あか(るい)・あ(ける)|明るい:あかるい:sáng;説明:せつめい:giải thích;明日:あした:ngày mai\n暗|ÁM|tối|アン|くら(い)|暗い:くらい:tối;暗記:あんき:học thuộc lòng\n# N5 12 どうし2 · Động từ 2\n言|NGÔN|nói|ゲン・ゴン|い(う)・こと|言う:いう:nói;言葉:ことば:từ ngữ\n書|THƯ|viết|ショ|か(く)|書く:かく:viết;辞書:じしょ:từ điển;図書館:としょかん:thư viện\n読|ĐỘC|đọc|ドク|よ(む)|読む:よむ:đọc;読書:どくしょ:đọc sách\n話|THOẠI|nói chuyện|ワ|はな(す)・はなし|話す:はなす:nói chuyện;電話:でんわ:điện thoại;話:はなし:câu chuyện\n食|THỰC|ăn|ショク|た(べる)|食べる:たべる:ăn;食堂:しょくどう:nhà ăn;食事:しょくじ:bữa ăn\n飲|ẨM|uống|イン|の(む)|飲む:のむ:uống;飲み物:のみもの:đồ uống\n買|MÃI|mua|バイ|か(う)|買う:かう:mua;買い物:かいもの:mua sắm\n# N5 13 町 · Thành phố\n町|ĐINH|thị trấn, phố|チョウ|まち|町:まち:thị trấn;町長:ちょうちょう:thị trưởng\n寺|TỰ|chùa|ジ|てら|お寺:おてら:ngôi chùa;金閣寺:きんかくじ:chùa Kinkaku\n電|ĐIỆN|điện|デン||電気:でんき:điện;電話:でんわ:điện thoại;電車:でんしゃ:tàu điện\n車|XA|xe|シャ|くるま|車:くるま:ô tô;電車:でんしゃ:tàu điện;自転車:じてんしゃ:xe đạp\n東|ĐÔNG|phía đông|トウ|ひがし|東:ひがし:phía đông;東京:とうきょう:Tokyo\n西|TÂY|phía tây|セイ・サイ|にし|西:にし:phía tây;関西:かんさい:vùng Kansai\n南|NAM|phía nam|ナン|みなみ|南:みなみ:phía nam;南口:みなみぐち:cửa nam\n北|BẮC|phía bắc|ホク|きた|北:きた:phía bắc;北海道:ほっかいどう:Hokkaido\n# N5 14 時間 · Thời gian\n時|THỜI|giờ, thời gian|ジ|とき|時間:じかん:thời gian;何時:なんじ:mấy giờ;時:とき:khi\n間|GIAN|khoảng, giữa|カン・ケン|あいだ・ま|間:あいだ:ở giữa;人間:にんげん:con người;一週間:いっしゅうかん:một tuần\n半|BÁN|một nửa|ハン|なか(ば)|半分:はんぶん:một nửa;三時半:さんじはん:3 giờ rưỡi\n分|PHÂN|phút, chia, hiểu|フン・ブン|わ(かる)・わ(ける)|五分:ごふん:5 phút;分かる:わかる:hiểu;自分:じぶん:bản thân\n今|KIM|bây giờ|コン・キン|いま|今:いま:bây giờ;今日:きょう:hôm nay;今週:こんしゅう:tuần này\n何|HÀ|cái gì|カ|なに・なん|何:なに:cái gì;何人:なんにん:mấy người;何時:なんじ:mấy giờ\n夕|TỊCH|chiều tối|セキ|ゆう|夕方:ゆうがた:chiều tối;夕飯:ゆうはん:bữa tối\n方|PHƯƠNG|hướng, cách, vị|ホウ|かた|方:かた:vị (người);読み方:よみかた:cách đọc;両方:りょうほう:cả hai\n# N5 15 けいようし · Tính từ\n新|TÂN|mới|シン|あたら(しい)|新しい:あたらしい:mới;新聞:しんぶん:báo;新幹線:しんかんせん:tàu Shinkansen\n古|CỔ|cũ|コ|ふる(い)|古い:ふるい:cũ;中古:ちゅうこ:đồ cũ\n長|TRƯỜNG|dài, trưởng|チョウ|なが(い)|長い:ながい:dài;社長:しゃちょう:giám đốc\n安|AN|rẻ, yên ổn|アン|やす(い)|安い:やすい:rẻ;安心:あんしん:yên tâm\n多|ĐA|nhiều|タ|おお(い)|多い:おおい:nhiều;多分:たぶん:có lẽ\n少|THIỂU|ít|ショウ|すく(ない)・すこ(し)|少ない:すくない:ít;少し:すこし:một chút\n元|NGUYÊN|gốc|ゲン・ガン|もと|元気:げんき:khoẻ;元日:がんじつ:ngày mùng 1 Tết\n気|KHÍ|khí, tinh thần|キ・ケ||天気:てんき:thời tiết;人気:にんき:được ưa chuộng;気分:きぶん:tâm trạng\n# N4 1-1 家族 · Gia đình\n家|GIA|nhà, gia đình|カ・ケ|いえ・や|家族:かぞく:gia đình;家:いえ:ngôi nhà;作家:さっか:nhà văn\n族|TỘC|gia tộc|ゾク||家族:かぞく:gia đình;民族:みんぞく:dân tộc\n兄|HUYNH|anh trai|ケイ・キョウ|あに|兄:あに:anh trai (mình);お兄さん:おにいさん:anh trai (người khác);兄弟:きょうだい:anh chị em\n弟|ĐỆ|em trai|テイ・ダイ|おとうと|弟:おとうと:em trai;兄弟:きょうだい:anh chị em\n姉|TỶ|chị gái|シ|あね|姉:あね:chị gái (mình);お姉さん:おねえさん:chị gái (người khác)\n妹|MUỘI|em gái|マイ|いもうと|妹:いもうと:em gái;姉妹:しまい:chị em gái\n私|TƯ|tôi, riêng tư|シ|わたし・わたくし|私:わたし:tôi;私立:しりつ:tư thục\n育|DỤC|nuôi dưỡng|イク|そだ(つ)・そだ(てる)|育てる:そだてる:nuôi dạy;教育:きょういく:giáo dục;子育て:こそだて:nuôi con\n# N4 2-1 レジ · Quầy thu ngân\n店|ĐIẾM|cửa hàng|テン|みせ|店:みせ:cửa hàng;喫茶店:きっさてん:quán cà phê;店員:てんいん:nhân viên cửa hàng\n客|KHÁCH|khách|キャク・カク||お客さん:おきゃくさん:khách;客室:きゃくしつ:phòng khách\n親|THÂN|bố mẹ, thân thiết|シン|おや・した(しい)|両親:りょうしん:bố mẹ;親切:しんせつ:tốt bụng;親:おや:cha mẹ\n切|THIẾT|cắt|セツ|き(る)|切る:きる:cắt;大切:たいせつ:quan trọng;切手:きって:tem\n売|MẠI|bán|バイ|う(る)|売る:うる:bán;売り場:うりば:quầy bán;売店:ばいてん:quầy hàng\n当|ĐƯƠNG|đúng, trúng|トウ|あ(たる)・あ(てる)|本当:ほんとう:thật sự;お弁当:おべんとう:cơm hộp;当たる:あたる:trúng\n品|PHẨM|hàng hoá|ヒン|しな|品物:しなもの:hàng hoá;製品:せいひん:sản phẩm\n# N4 2-2 店内 · Trong cửa hàng\n便|TIỆN|tiện, thư|ベン・ビン|たよ(り)|便利:べんり:tiện lợi;郵便局:ゆうびんきょく:bưu điện;不便:ふべん:bất tiện\n利|LỢI|lợi ích|リ|き(く)|利用:りよう:sử dụng;有利:ゆうり:có lợi\n使|SỬ|dùng|シ|つか(う)|使う:つかう:dùng;大使館:たいしかん:đại sứ quán\n銀|NGÂN|bạc|ギン||銀行:ぎんこう:ngân hàng;銀:ぎん:bạc\n白|BẠCH|trắng|ハク|しろ・しろ(い)|白い:しろい:trắng;面白い:おもしろい:thú vị\n黒|HẮC|đen|コク|くろ・くろ(い)|黒い:くろい:đen;黒板:こくばん:bảng đen\n紙|CHỈ|giấy|シ|かみ|紙:かみ:giấy;手紙:てがみ:thư\n# N4 2-3 24時間 · 24 giờ\n朝|TRIỀU|buổi sáng|チョウ|あさ|朝:あさ:buổi sáng;朝ご飯:あさごはん:bữa sáng;毎朝:まいあさ:mỗi sáng\n晩|VÃN|buổi tối|バン||今晩:こんばん:tối nay;晩ご飯:ばんごはん:bữa tối;毎晩:まいばん:mỗi tối\n昼|TRÚ|buổi trưa|チュウ|ひる|昼:ひる:buổi trưa;昼休み:ひるやすみ:nghỉ trưa;昼食:ちゅうしょく:bữa trưa\n夜|DẠ|ban đêm|ヤ|よる・よ|夜:よる:ban đêm;今夜:こんや:tối nay\n前|TIỀN|trước|ゼン|まえ|前:まえ:phía trước;午前:ごぜん:buổi sáng;名前:なまえ:tên\n後|HẬU|sau|ゴ・コウ|うし(ろ)・あと・のち|後ろ:うしろ:phía sau;午後:ごご:buổi chiều;後で:あとで:sau đó\n午|NGỌ|trưa|ゴ||正午:しょうご:giữa trưa;午前中:ごぜんちゅう:suốt buổi sáng\n早|TẢO|sớm|ソウ|はや(い)|早い:はやい:sớm;早く:はやく:sớm, nhanh;早朝:そうちょう:sáng sớm\n# N4 3-1 荷物 · Hàng gửi\n荷|HÀ|hành lý, hàng|カ|に|荷物:にもつ:hành lý;出荷:しゅっか:xuất hàng\n送|TỐNG|gửi, tiễn|ソウ|おく(る)|送る:おくる:gửi, tiễn;放送:ほうそう:phát sóng\n宅|TRẠCH|nhà|タク||お宅:おたく:nhà (người khác);自宅:じたく:nhà mình;宅配便:たくはいびん:chuyển phát tận nhà\n急|CẤP|gấp|キュウ|いそ(ぐ)|急ぐ:いそぐ:vội;急行:きゅうこう:tàu nhanh;特急:とっきゅう:tàu tốc hành\n速|TỐC|nhanh|ソク|はや(い)|速い:はやい:nhanh;高速:こうそく:cao tốc;速度:そくど:tốc độ\n遅|TRÌ|muộn, chậm|チ|おく(れる)・おそ(い)|遅れる:おくれる:trễ;遅い:おそい:chậm, muộn;遅刻:ちこく:đến muộn\n重|TRỌNG|nặng, quan trọng|ジュウ・チョウ|おも(い)|重い:おもい:nặng;重要:じゅうよう:quan trọng\n軽|KHINH|nhẹ|ケイ|かる(い)|軽い:かるい:nhẹ;気軽:きがる:thoải mái\n# N4 3-2 あて先 · Địa chỉ gửi\n住|TRÚ|sống, ở|ジュウ|す(む)|住む:すむ:sống;住所:じゅうしょ:địa chỉ\n所|SỞ|nơi chốn|ショ|ところ|所:ところ:nơi;台所:だいどころ:nhà bếp;近所:きんじょ:hàng xóm\n様|DẠNG|ngài, dáng vẻ|ヨウ|さま|お客様:おきゃくさま:quý khách;様子:ようす:tình hình;皆様:みなさま:quý vị\n主|CHỦ|chủ|シュ|ぬし・おも|主人:しゅじん:chồng (mình);主に:おもに:chủ yếu\n番|PHIÊN|số thứ tự, lượt|バン||一番:いちばん:nhất;順番:じゅんばん:thứ tự;番組:ばんぐみ:chương trình\n地|ĐỊA|đất|チ・ジ||地図:ちず:bản đồ;地下:ちか:tầng hầm;地震:じしん:động đất\n号|HIỆU|số hiệu|ゴウ||番号:ばんごう:số;信号:しんごう:đèn giao thông;号室:ごうしつ:phòng số\n# N4 3-3 都道府県 · Tỉnh thành\n京|KINH|kinh đô|キョウ・ケイ||東京:とうきょう:Tokyo;京都:きょうと:Kyoto\n都|ĐÔ|thủ đô|ト・ツ|みやこ|都合:つごう:sự thuận tiện;都会:とかい:thành thị\n道|ĐẠO|đường|ドウ|みち|道:みち:con đường;水道:すいどう:nước máy;北海道:ほっかいどう:Hokkaido\n府|PHỦ|phủ (đơn vị hành chính)|フ||大阪府:おおさかふ:phủ Osaka;政府:せいふ:chính phủ\n県|HUYỆN|tỉnh|ケン||県:けん:tỉnh;千葉県:ちばけん:tỉnh Chiba\n市|THỊ|thành phố, chợ|シ|いち|市役所:しやくしょ:toà thị chính;市場:いちば:chợ\n区|KHU|khu, quận|ク||区役所:くやくしょ:uỷ ban quận;地区:ちく:khu vực\n村|THÔN|làng|ソン|むら|村:むら:làng;農村:のうそん:nông thôn\n# N4 4-1 デート · Hẹn hò\n毎|MỖI|mỗi|マイ||毎日:まいにち:mỗi ngày;毎週:まいしゅう:hằng tuần;毎年:まいとし:hằng năm\n週|CHU|tuần|シュウ||今週:こんしゅう:tuần này;来週:らいしゅう:tuần sau;週末:しゅうまつ:cuối tuần\n映|ÁNH|chiếu|エイ|うつ(る)|映画:えいが:phim;映画館:えいがかん:rạp chiếu phim\n画|HOẠ|tranh, nét|ガ・カク||画家:がか:hoạ sĩ;計画:けいかく:kế hoạch;漫画:まんが:truyện tranh\n図|ĐỒ|bản vẽ|ズ・ト|はか(る)|地図:ちず:bản đồ;図書館:としょかん:thư viện\n館|QUÁN|toà nhà lớn|カン||大使館:たいしかん:đại sứ quán;旅館:りょかん:nhà trọ kiểu Nhật;美術館:びじゅつかん:bảo tàng mỹ thuật\n公|CÔNG|công cộng|コウ|おおやけ|公園:こうえん:công viên;公立:こうりつ:công lập\n園|VIÊN|vườn|エン|その|動物園:どうぶつえん:sở thú;幼稚園:ようちえん:mẫu giáo;花園:はなぞの:vườn hoa\n# N4 4-2 けっこんきねん日 · Kỷ niệm ngày cưới\n夫|PHU|chồng|フ・フウ|おっと|夫:おっと:chồng (mình);夫婦:ふうふ:vợ chồng;工夫:くふう:tìm tòi, sáng tạo\n妻|THÊ|vợ|サイ|つま|妻:つま:vợ (mình);夫妻:ふさい:vợ chồng (ông bà …)\n特|ĐẶC|đặc biệt|トク||特に:とくに:đặc biệt là;特別:とくべつ:đặc biệt\n思|TƯ|nghĩ|シ|おも(う)|思う:おもう:nghĩ;思い出:おもいで:kỷ niệm\n料|LIỆU|nguyên liệu, phí|リョウ||料理:りょうり:món ăn;料金:りょうきん:tiền phí;材料:ざいりょう:nguyên liệu\n理|LÝ|lý lẽ|リ||無理:むり:quá sức;理由:りゆう:lý do\n有|HỮU|có|ユウ|あ(る)|有名:ゆうめい:nổi tiếng;有料:ゆうりょう:có phí\n# N4 4-3 ファッション · Thời trang\n洋|DƯƠNG|đại dương, phương Tây|ヨウ||洋服:ようふく:quần áo Tây;西洋:せいよう:phương Tây\n服|PHỤC|quần áo|フク||服:ふく:quần áo;制服:せいふく:đồng phục\n衣|Y|áo, quần áo|イ|ころも|衣服:いふく:y phục;衣類:いるい:quần áo\n短|ĐOẢN|ngắn|タン|みじか(い)|短い:みじかい:ngắn;短所:たんしょ:khuyết điểm\n毛|MAO|lông|モウ|け|毛:け:lông, tóc;毛布:もうふ:chăn\n糸|MỊCH|sợi chỉ|シ|いと|糸:いと:sợi chỉ;毛糸:けいと:len\n玉|NGỌC|viên ngọc, quả cầu|ギョク|たま|お年玉:おとしだま:tiền mừng tuổi;十円玉:じゅうえんだま:đồng 10 yên\n光|QUANG|ánh sáng|コウ|ひかり・ひか(る)|光:ひかり:ánh sáng;光る:ひかる:chiếu sáng;観光:かんこう:tham quan du lịch\n# N4 5-1 駅 · Nhà ga\n駅|DỊCH|nhà ga|エキ||駅:えき:nhà ga;駅員:えきいん:nhân viên nhà ga\n鉄|THIẾT|sắt|テツ||地下鉄:ちかてつ:tàu điện ngầm;鉄道:てつどう:đường sắt\n乗|THỪA|lên xe|ジョウ|の(る)・の(せる)|乗る:のる:lên (xe);乗り物:のりもの:phương tiện\n降|GIÁNG|xuống, rơi|コウ|お(りる)・ふ(る)|降りる:おりる:xuống (xe);降る:ふる:(mưa) rơi\n開|KHAI|mở|カイ|あ(ける)・あ(く)・ひら(く)|開ける:あける:mở;開く:ひらく:mở (lớp, tiệc)\n閉|BẾ|đóng|ヘイ|し(める)・し(まる)・と(じる)|閉める:しめる:đóng;閉まる:しまる:(cửa) đóng\n発|PHÁT|phát ra|ハツ・ホツ||出発:しゅっぱつ:xuất phát;発表:はっぴょう:phát biểu\n着|TRƯỚC|mặc, đến|チャク|き(る)・つ(く)|着る:きる:mặc;着く:つく:đến nơi;下着:したぎ:đồ lót\n# N4 5-2 交さてん · Ngã tư\n交|GIAO|giao nhau|コウ|まじ(わる)・ま(ぜる)|交通:こうつう:giao thông;交番:こうばん:đồn cảnh sát;交差点:こうさてん:ngã tư\n通|THÔNG|đi qua|ツウ|とお(る)・かよ(う)|通る:とおる:đi qua;通う:かよう:đi lại;普通:ふつう:bình thường\n台|ĐÀI|bệ, chiếc|ダイ・タイ||一台:いちだい:một chiếc;台風:たいふう:bão\n止|CHỈ|dừng|シ|と(まる)・と(める)|止まる:とまる:dừng;中止:ちゅうし:huỷ bỏ\n色|SẮC|màu sắc|ショク・シキ|いろ|色:いろ:màu;景色:けしき:phong cảnh\n赤|XÍCH|đỏ|セキ|あか・あか(い)|赤い:あかい:đỏ;赤ちゃん:あかちゃん:em bé\n黄|HOÀNG|màu vàng|コウ・オウ|き・こ|黄色:きいろ:màu vàng;黄金:おうごん:hoàng kim\n青|THANH|xanh|セイ|あお・あお(い)|青い:あおい:xanh;青年:せいねん:thanh niên\n# N4 5-3 病院 · Bệnh viện\n病|BỆNH|bệnh|ビョウ|やまい|病気:びょうき:bệnh;病院:びょういん:bệnh viện\n院|VIỆN|viện|イン||入院:にゅういん:nhập viện;大学院:だいがくいん:cao học\n医|Y|y, chữa bệnh|イ||医者:いしゃ:bác sĩ;医学:いがく:y học\n科|KHOA|khoa|カ||科学:かがく:khoa học;外科:げか:khoa ngoại;教科書:きょうかしょ:sách giáo khoa\n薬|DƯỢC|thuốc|ヤク|くすり|薬:くすり:thuốc;薬局:やっきょく:hiệu thuốc\n待|ĐÃI|đợi|タイ|ま(つ)|待つ:まつ:đợi;招待:しょうたい:mời\n合|HỢP|hợp|ゴウ|あ(う)|試合:しあい:trận đấu;間に合う:まにあう:kịp;都合:つごう:sự thuận tiện\n計|KẾ|đo, tính|ケイ|はか(る)|時計:とけい:đồng hồ;合計:ごうけい:tổng cộng\n# N4 6-1 研究 · Nghiên cứu\n研|NGHIÊN|mài, nghiên cứu|ケン||研究:けんきゅう:nghiên cứu;研修:けんしゅう:tập huấn\n究|CỨU|nghiên cứu|キュウ|きわ(める)|研究者:けんきゅうしゃ:nhà nghiên cứu;研究室:けんきゅうしつ:phòng nghiên cứu\n語|NGỮ|ngôn ngữ|ゴ|かた(る)|日本語:にほんご:tiếng Nhật;言語:げんご:ngôn ngữ;物語:ものがたり:truyện kể\n文|VĂN|văn, câu|ブン・モン|ふみ|文:ぶん:câu;作文:さくぶん:bài văn;文化:ぶんか:văn hoá\n英|ANH|Anh|エイ||英語:えいご:tiếng Anh;英国:えいこく:nước Anh\n化|HOÁ|biến đổi|カ・ケ|ば(ける)|化学:かがく:hoá học;変化:へんか:biến hoá\n数|SỐ|số|スウ|かず・かぞ(える)|数:かず:số;数学:すうがく:toán học;数える:かぞえる:đếm\n心|TÂM|tim, lòng|シン|こころ|心:こころ:tấm lòng;安心:あんしん:yên tâm;心配:しんぱい:lo lắng\n# N4 6-2 合コン · Tiệc giao lưu\n若|NHƯỢC|trẻ|ジャク|わか(い)|若い:わかい:trẻ;若者:わかもの:người trẻ\n集|TẬP|tập hợp|シュウ|あつ(める)・あつ(まる)|集める:あつめる:sưu tầm;集まる:あつまる:tập trung;集合:しゅうごう:tập hợp\n知|TRI|biết|チ|し(る)|知る:しる:biết;知人:ちじん:người quen\n酒|TỬU|rượu|シュ|さけ・さか|お酒:おさけ:rượu;日本酒:にほんしゅ:rượu Nhật;居酒屋:いざかや:quán nhậu\n歌|CA|bài hát|カ|うた・うた(う)|歌:うた:bài hát;歌う:うたう:hát;歌手:かしゅ:ca sĩ\n声|THANH|giọng, tiếng|セイ|こえ|声:こえ:giọng nói;大声:おおごえ:tiếng to\n楽|LẠC|vui, nhạc|ガク・ラク|たの(しい)|楽しい:たのしい:vui;音楽:おんがく:âm nhạc;楽:らく:nhàn\n# N4 6-3 ラーメン屋 · Quán ramen\n味|VỊ|vị|ミ|あじ|味:あじ:vị;意味:いみ:ý nghĩa;趣味:しゅみ:sở thích\n油|DU|dầu|ユ|あぶら|油:あぶら:dầu;石油:せきゆ:dầu mỏ;しょう油:しょうゆ:nước tương\n太|THÁI|béo, to|タイ・タ|ふと(い)・ふと(る)|太い:ふとい:to, mập;太る:ふとる:béo lên;太陽:たいよう:mặt trời\n細|TẾ|nhỏ, mảnh|サイ|ほそ(い)・こま(かい)|細い:ほそい:mảnh, gầy;細かい:こまかい:nhỏ, chi tiết\n皿|MÃNH|đĩa||さら|皿:さら:đĩa;灰皿:はいざら:gạt tàn;小皿:こざら:đĩa nhỏ\n飯|PHẠN|cơm|ハン|めし|ご飯:ごはん:cơm;夕飯:ゆうはん:bữa tối\n麦|MẠCH|lúa mì|バク|むぎ|小麦:こむぎ:lúa mì;麦茶:むぎちゃ:trà lúa mạch\n# N4 7-1 きせつ · Mùa\n春|XUÂN|mùa xuân|シュン|はる|春:はる:mùa xuân;春休み:はるやすみ:nghỉ xuân\n夏|HẠ|mùa hè|カ|なつ|夏:なつ:mùa hè;夏休み:なつやすみ:nghỉ hè\n秋|THU|mùa thu|シュウ|あき|秋:あき:mùa thu;春夏秋冬:しゅんかしゅうとう:bốn mùa\n冬|ĐÔNG|mùa đông|トウ|ふゆ|冬:ふゆ:mùa đông;冬休み:ふゆやすみ:nghỉ đông\n空|KHÔNG|bầu trời, trống|クウ|そら・あ(く)・から|空:そら:bầu trời;空港:くうこう:sân bay;空く:あく:trống\n星|TINH|ngôi sao|セイ|ほし|星:ほし:ngôi sao;火星:かせい:sao Hoả\n雲|VÂN|mây|ウン|くも|雲:くも:mây\n去|KHỨ|qua đi|キョ|さ(る)|去年:きょねん:năm ngoái;過去:かこ:quá khứ\n# N4 7-2 天気 · Thời tiết\n天|THIÊN|trời|テン|あま|天気:てんき:thời tiết;天ぷら:てんぷら:món tempura;天国:てんごく:thiên đường\n晴|TÌNH|nắng, trời quang|セイ|は(れる)|晴れる:はれる:trời nắng;晴れ:はれ:trời nắng\n雪|TUYẾT|tuyết|セツ|ゆき|雪:ゆき:tuyết;大雪:おおゆき:tuyết rơi dày\n風|PHONG|gió|フウ・フ|かぜ|風:かぜ:gió;台風:たいふう:bão;お風呂:おふろ:bồn tắm\n強|CƯỜNG|mạnh|キョウ|つよ(い)|強い:つよい:mạnh;勉強:べんきょう:học\n弱|NHƯỢC|yếu|ジャク|よわ(い)|弱い:よわい:yếu;弱点:じゃくてん:điểm yếu\n暑|THỬ|nóng|ショ|あつ(い)|暑い:あつい:nóng (thời tiết)\n寒|HÀN|lạnh|カン|さむ(い)|寒い:さむい:lạnh\n# N4 7-3 旅行 · Du lịch\n旅|LỮ|du lịch|リョ|たび|旅行:りょこう:du lịch;旅:たび:chuyến đi\n持|TRÌ|cầm|ジ|も(つ)|持つ:もつ:cầm;気持ち:きもち:cảm xúc\n世|THẾ|đời, thế giới|セ・セイ|よ|世話:せわ:sự giúp đỡ;世紀:せいき:thế kỷ\n界|GIỚI|giới|カイ||世界:せかい:thế giới\n写|TẢ|chép, chụp|シャ|うつ(す)|写真:しゃしん:ảnh;写す:うつす:chép\n真|CHÂN|thật|シン|ま|真ん中:まんなか:chính giữa;真面目:まじめ:nghiêm túc\n船|THUYỀN|thuyền|セン|ふね・ふな|船:ふね:con thuyền;船便:ふなびん:gửi đường biển;風船:ふうせん:bóng bay\n# N4 8-1 勉強 · Học tập\n勉|MIỄN|cố gắng|ベン||勉強:べんきょう:học\n漢|HÁN|Hán|カン||漢字:かんじ:chữ Hán;漢和辞典:かんわじてん:từ điển Hán-Nhật\n宿|TÚC|trọ|シュク|やど|宿題:しゅくだい:bài tập về nhà;宿:やど:nhà trọ;下宿:げしゅく:ở trọ\n題|ĐỀ|đề, chủ đề|ダイ||問題:もんだい:câu hỏi, vấn đề;話題:わだい:chủ đề câu chuyện\n質|CHẤT|chất, hỏi|シツ||質問:しつもん:câu hỏi;品質:ひんしつ:chất lượng\n問|VẤN|hỏi|モン|と(う)|問い:とい:câu hỏi;学問:がくもん:học vấn\n教|GIÁO|dạy|キョウ|おし(える)|教える:おしえる:dạy;教会:きょうかい:nhà thờ\n室|THẤT|phòng|シツ|むろ|教室:きょうしつ:phòng học;会議室:かいぎしつ:phòng họp\n# N4 8-2 テスト · Kiểm tra\n試|THÍ|thử|シ|ため(す)|試験:しけん:kỳ thi;試合:しあい:trận đấu\n験|NGHIỆM|kinh nghiệm, thử|ケン||経験:けいけん:kinh nghiệm;受験:じゅけん:dự thi\n答|ĐÁP|trả lời|トウ|こた(える)・こた(え)|答え:こたえ:câu trả lời;答える:こたえる:trả lời\n考|KHẢO|suy nghĩ|コウ|かんが(える)|考える:かんがえる:suy nghĩ;参考:さんこう:tham khảo\n正|CHÍNH|đúng|セイ・ショウ|ただ(しい)|正しい:ただしい:đúng;お正月:おしょうがつ:Tết\n丸|HOÀN|tròn|ガン|まる・まる(い)|丸:まる:vòng tròn;丸い:まるい:tròn\n不|BẤT|không|フ・ブ||不安:ふあん:bất an;不足:ふそく:thiếu\n同|ĐỒNG|giống nhau|ドウ|おな(じ)|同じ:おなじ:giống nhau;同時:どうじ:đồng thời\n# N4 8-3 社会科 · Môn xã hội\n政|CHÍNH|chính trị|セイ||政治:せいじ:chính trị;政府:せいふ:chính phủ\n治|TRỊ|cai trị, chữa|ジ・チ|なお(る)・なお(す)|治る:なおる:khỏi bệnh;明治:めいじ:thời Minh Trị\n経|KINH|trải qua, kinh tế|ケイ|へ(る)|経済:けいざい:kinh tế;経営:けいえい:kinh doanh\n済|TẾ|xong, cứu|サイ|す(む)|済む:すむ:xong;返済:へんさい:trả nợ\n歴|LỊCH|trải qua, lịch sử|レキ||歴史:れきし:lịch sử;学歴:がくれき:học vấn\n史|SỬ|lịch sử|シ||日本史:にほんし:lịch sử Nhật;世界史:せかいし:lịch sử thế giới\n国|QUỐC|nước, quốc gia|コク|くに|国:くに:đất nước;外国:がいこく:nước ngoài;中国:ちゅうごく:Trung Quốc\n王|VƯƠNG|vua|オウ||王様:おうさま:nhà vua;女王:じょおう:nữ hoàng\n# N4 9-1 運動 · Vận động\n運|VẬN|vận chuyển|ウン|はこ(ぶ)|運転:うんてん:lái xe;運ぶ:はこぶ:chở;運動会:うんどうかい:hội thao\n動|ĐỘNG|chuyển động|ドウ|うご(く)|動く:うごく:chuyển động;動物:どうぶつ:động vật;運動:うんどう:vận động\n練|LUYỆN|luyện tập|レン|ね(る)|練習:れんしゅう:luyện tập;訓練:くんれん:huấn luyện\n習|TẬP|học, luyện|シュウ|なら(う)|習う:ならう:học;習慣:しゅうかん:thói quen;復習:ふくしゅう:ôn bài\n走|TẨU|chạy|ソウ|はし(る)|走る:はしる:chạy;競走:きょうそう:chạy đua\n歩|BỘ|đi bộ|ホ|ある(く)|歩く:あるく:đi bộ;散歩:さんぽ:đi dạo;歩道:ほどう:vỉa hè\n泳|VỊNH|bơi|エイ|およ(ぐ)|泳ぐ:およぐ:bơi;水泳:すいえい:bơi lội\n才|TÀI|tài năng, tuổi|サイ||天才:てんさい:thiên tài;才能:さいのう:tài năng\n# N4 9-2 リゾート · Khu nghỉ dưỡng\n自|TỰ|tự mình|ジ・シ|みずか(ら)|自分:じぶん:bản thân;自転車:じてんしゃ:xe đạp;自宅:じたく:nhà mình\n然|NHIÊN|tự nhiên|ゼン・ネン||自然:しぜん:thiên nhiên;全然:ぜんぜん:hoàn toàn (không);天然:てんねん:thiên nhiên\n草|THẢO|cỏ|ソウ|くさ|草:くさ:cỏ;草原:そうげん:thảo nguyên\n原|NGUYÊN|cánh đồng, gốc|ゲン|はら|原料:げんりょう:nguyên liệu;野原:のはら:cánh đồng;高原:こうげん:cao nguyên\n湖|HỒ|hồ|コ|みずうみ|湖:みずうみ:hồ\n谷|CỐC|thung lũng|コク|たに|谷:たに:thung lũng;渋谷:しぶや:Shibuya\n海|HẢI|biển|カイ|うみ|海:うみ:biển;海外:かいがい:nước ngoài\n辺|BIÊN|vùng quanh, bờ|ヘン|あた(り)・べ|この辺:このへん:quanh đây;辺り:あたり:vùng quanh;海辺:うみべ:bờ biển\n# N4 9-3 いなか · Nông thôn\n里|LÝ|làng quê|リ|さと|ふる里:ふるさと:quê hương;里:さと:làng quê\n野|DÃ|cánh đồng|ヤ|の|野菜:やさい:rau;野球:やきゅう:bóng chày\n奥|ÁO|bên trong, sâu|オウ|おく|奥:おく:phía trong;奥さん:おくさん:vợ (người khác)\n池|TRÌ|ao|チ|いけ|池:いけ:ao;電池:でんち:pin\n虫|TRÙNG|côn trùng|チュウ|むし|虫:むし:côn trùng;昆虫:こんちゅう:côn trùng;虫歯:むしば:sâu răng\n羽|VŨ|lông vũ, cánh|ウ|はね・は|羽:はね:lông vũ, cánh\n鳴|MINH|kêu, hót|メイ|な(く)・な(る)|鳴く:なく:(chim) hót, kêu;鳴る:なる:reo, kêu\n馬|MÃ|ngựa|バ|うま|馬:うま:con ngựa;競馬:けいば:đua ngựa;乗馬:じょうば:cưỡi ngựa";
+const KANJI = [], KGROUPS = [];
+{
+  let g = null;
+  for (const line of KRAW.split("\n")) {
+    const t = line.trim(); if (!t) continue;
+    const h = t.match(/^# (N[45]) ([\d-]+) (.+)$/);
+    if (h) { g = { lv: h[1], n: h[2], name: h[3], ks: [] }; KGROUPS.push(g); continue; }
+    const [k, hv, m, on, kun, exs] = t.split("|");
+    const item = { k, hv, m, on, kun, lv: g.lv, g: g.n, ex: (exs || "").split(";").filter(Boolean).map(s => s.split(":")) };
+    g.ks.push(item); KANJI.push(item);
+  }
+}
+const K_BY_ID = Object.fromEntries(KANJI.map(k => ["k:" + k.k, k]));
 const weekOf = l => Math.ceil(l / 6);
 const lessonsOf = wk => wk === "all" ? Array.from({ length: 36 }, (_, i) => i + 1) : Array.from({ length: 6 }, (_, i) => (+wk - 1) * 6 + i + 1);
 
@@ -1039,7 +1089,7 @@ const lessonsOf = wk => wk === "all" ? Array.from({ length: 36 }, (_, i) => i + 
 const KEY = "minna36-wrong", UIKEY = "minna36-ui";
 function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-let wrongSet = new Set(load(KEY, []).filter(id => G_BY_ID[id] || V_BY_ID[id]));
+let wrongSet = new Set(load(KEY, []).filter(id => G_BY_ID[id] || V_BY_ID[id] || K_BY_ID[id]));
 const saveWrong = () => save(KEY, [...wrongSet]);
 
 // =============== HELPERS ===============
@@ -1056,7 +1106,7 @@ function vocabQ(v, dir) {
 const answerText = q => q.t === "mc" ? q.o[q.a] : q.tiles.join(" ");
 function qHTML(q, filled) {
   if (q.t === "od") return q.vi;
-  if (q.kind === "v") return q.q;
+  if (q.kind === "v" || q.kind === "k") return q.q;
   const parts = filled ? q.o[q.a].split("／") : [];
   let k = 0;
   return q.q.replace(/＿＿/g, () => {
@@ -1067,16 +1117,18 @@ function qHTML(q, filled) {
 }
 
 // =============== UI STATE ===============
-const ui = Object.assign({ week: "1", tab: "theory", hideJp: false, hideVi: false, slow: false }, load(UIKEY, {}));
+const ui = Object.assign({ week: "1", tab: "theory", hideJp: false, hideVi: false, slow: false, kl: "N5", kg: "", km: "list", kguide: true, khide: false }, load(UIKEY, {}));
+if (!["N5", "N4"].includes(ui.kl)) ui.kl = "N5";
+if (!["list", "quiz", "write"].includes(ui.km)) ui.km = "list";
 if (!["1","2","3","4","5","6","all"].includes(ui.week)) ui.week = "1";
-const saveUI = () => save(UIKEY, { week: ui.week, tab: ui.tab, hideJp: ui.hideJp, hideVi: ui.hideVi, slow: ui.slow });
+const saveUI = () => save(UIKEY, { week: ui.week, tab: ui.tab, hideJp: ui.hideJp, hideVi: ui.hideVi, slow: ui.slow, kl: ui.kl, kg: ui.kg, km: ui.km, kguide: ui.kguide, khide: ui.khide });
 let S = null; // quiz session
 
 const $weeks = document.getElementById("weeks"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
-const TABS = [["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"]];
+const TABS = [["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"]];
 const $sub = document.getElementById("sub");
 ui.lesson = ""; if (!["p", "f", "t"].includes(ui.ref)) ui.ref = "p";
-const GLOBAL_TABS = ["ref", "wrong"];
+const GLOBAL_TABS = ["ref", "kanji", "wrong"];
 
 function renderNav() {
   const ws = Object.keys(WEEKS).map(w => ({ id: w, label: "Tuần " + w, sm: WEEKS[w].name }));
@@ -1095,6 +1147,9 @@ function renderSub() {
     items = [{ id: "", label: ui.week === "all" ? "Tất cả 36 bài" : "Cả tuần", sm: quiz ? "20 câu ngẫu nhiên" : "" }]
       .concat(ls.map(l => ({ id: String(l), label: "Bài " + l, sm: count(l) })));
     cur = ui.lesson;
+  } else if (ui.tab === "kanji") {
+    items = [{ id: "list", label: "Bảng chữ" }, { id: "quiz", label: "Quiz kanji" }, { id: "write", label: "Luyện viết" }];
+    cur = ui.km;
   } else if (ui.tab === "ref") {
     items = [{ id: "p", label: "Trợ từ" }, { id: "f", label: "Các thể động từ" }, { id: "t", label: "Bảng chia & so sánh" }];
     cur = ui.ref;
@@ -1104,7 +1159,7 @@ function renderSub() {
 }
 $weeks.addEventListener("click", e => { const b = e.target.closest("[data-week]"); if (!b) return; ui.week = b.dataset.week; ui.lesson = ""; go(); });
 $tabs.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; ui.tab = b.dataset.tab; go(); });
-$sub.addEventListener("click", e => { const b = e.target.closest("[data-sub]"); if (!b) return; if (LESSON_TABS.includes(ui.tab)) ui.lesson = b.dataset.sub; else ui.ref = b.dataset.sub; go(); });
+$sub.addEventListener("click", e => { const b = e.target.closest("[data-sub]"); if (!b) return; if (LESSON_TABS.includes(ui.tab)) ui.lesson = b.dataset.sub; else if (ui.tab === "kanji") ui.km = b.dataset.sub; else ui.ref = b.dataset.sub; go(); });
 const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
 // các bài đang chọn: một bài, hoặc cả tuần
 const selLessons = () => ui.lesson ? [+ui.lesson] : lessonsOf(ui.week);
@@ -1137,10 +1192,12 @@ function go() {
   if (ui.tab === "theory") renderTheory();
   else if (ui.tab === "vocab") renderVocab();
   else if (ui.tab === "ref") renderRef();
+  else if (ui.tab === "kanji") renderKanji();
   else startQuiz();
   $foot.innerHTML = ui.tab.startsWith("q") || ui.tab === "wrong"
     ? "Phím tắt: <b>1–4</b> chọn đáp án · <b>Enter</b> sang câu tiếp. Câu sai chỉ lưu trên trình duyệt này."
     : ui.tab === "vocab" ? footText()
+    : ui.tab === "kanji" ? "Chữ xếp theo đúng chương và bài của sách Kanji Master N5 và N4 (bản N4 hiện có đến chương 9, thiếu bài 1-2 và 1-3). Âm On viết bằng katakana, âm Kun bằng hiragana; phần trong ngoặc là đuôi okurigana."
     : ui.tab === "ref" ? "Nhãn “Bài N” cho biết mẫu đó được học ở bài nào. Mở tab Lý thuyết của tuần tương ứng để xem thêm." : "Tóm tắt mẫu ngữ pháp chính; đọc thêm phần giải thích trong 翻訳・文法解説.";
 }
 
@@ -1172,7 +1229,7 @@ function say(text, btn) {
 const spk = (t, label) => `<button class="say${label ? " wide" : ""}" type="button" data-say="${encodeURIComponent(t)}" aria-label="Nghe phát âm">${ICON}${label ? `<span>${label}</span>` : ""}</button>`;
 document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (!b) return; e.stopPropagation(); say(decodeURIComponent(b.dataset.say), b); });
 function sayText(q) {
-  if (q.kind === "v") return q.say;
+  if (q.kind === "v" || q.kind === "k") return q.say;
   if (q.t === "od") return q.tiles.join("");
   if (!q.q.includes("＿＿")) return q.o[q.a];
   const parts = q.o[q.a].split("／"); let k = 0;
@@ -1183,6 +1240,115 @@ function footText() {
   if (!TTS.ok) return base + " Trình duyệt này không hỗ trợ đọc phát âm.";
   if (!TTS.voice) return base + " Chưa tìm thấy giọng tiếng Nhật: dùng Chrome, hoặc cài gói giọng Japanese trong Windows (Settings → Time & language → Speech).";
   return base + ` Giọng đọc: ${TTS.voice.name}.`;
+}
+
+// ---------- kanji ----------
+const host = () => document.getElementById("qhost") || $view;     // quiz vẽ vào #qhost nếu có (tab Kanji)
+const qTag = q => q.tag || `Bài ${q.l}`;
+const isWordQ = q => q.kind === "v" || q.kind === "k";
+// sách N5 chia theo chương (1–15), sách N4 theo chương-bài (vd 3-2)
+const kgLabel = (lv, n) => (lv === "N5" ? "Chương " : "Bài ") + n;
+const jisho = k => `https://jisho.org/search/${encodeURIComponent(k + " #kanji")}`;
+function kSel() {
+  const lv = KGROUPS.filter(g => g.lv === ui.kl);
+  const g = ui.kg ? lv.find(x => String(x.n) === ui.kg) : null;
+  return g ? g.ks : lv.flatMap(x => x.ks);
+}
+// 3 dạng: chữ → Hán Việt + nghĩa; từ → cách đọc; cách đọc + nghĩa → chữ Hán
+function kanjiQ(k, type) {
+  type = type || ["hv", "rd", "wd"][Math.floor(Math.random() * 3)];
+  if (!k.ex.length) type = "hv";
+  const lvPool = KANJI.filter(x => x.lv === k.lv && x.k !== k.k);
+  const base = { t: "mc", kind: "k", id: "k:" + k.k, tag: `${k.lv} · ${kgLabel(k.lv, k.g)}`, a: 0 };
+  if (type === "hv") {
+    const ds = shuffle(lvPool.filter(x => x.hv !== k.hv)).slice(0, 3);
+    return { ...base, q: `<span class="big kfont">${k.k}</span>`, qt: "Âm Hán Việt và nghĩa của chữ này là gì?", ovi: true,
+      o: [k, ...ds].map(x => `${x.hv} – ${x.m}`), e: `${k.k} = ${k.hv} (${k.m}) · On: ${k.on || "—"} · Kun: ${k.kun || "—"}`, say: k.ex[0] ? k.ex[0][1] : k.k };
+  }
+  const ex = k.ex[Math.floor(Math.random() * k.ex.length)];
+  const cand = [], used = new Set([ex[0], ex[1]]);
+  const order = shuffle(KANJI.filter(y => y.lv === k.lv && y.g === k.g)).concat(shuffle(lvPool));
+  for (const x of order) for (const w of x.ex) {
+    if (cand.length < 3 && !used.has(w[0]) && !used.has(w[1])) { cand.push(w); used.add(w[0]); used.add(w[1]); }
+  }
+  const e = `${ex[0]}（${ex[1]}）= ${ex[2]} · chữ ${k.k}: ${k.hv}`;
+  if (type === "rd") return { ...base, q: `<span class="big">${ex[0]}</span>`, qt: "Từ này đọc là gì?", o: [ex, ...cand].map(w => w[1]), e, say: ex[1] };
+  return { ...base, q: `<span class="big">${ex[1]}</span><span class="rd">${ex[2]}</span>`, qt: "Từ này viết bằng chữ Hán thế nào?", o: [ex, ...cand].map(w => w[0]), e, say: ex[1] };
+}
+const kRead = k => `<dl class="kread"><dt>On</dt><dd>${k.on || "—"}</dd><dt>Kun</dt><dd>${k.kun || "—"}</dd></dl>`;
+const kExList = (k, cls) => `<ul class="kex${cls ? " " + cls : ""}">${k.ex.map(w => `<li><span class="kw">${w[0]}</span><span class="kr">${w[1]}</span><span class="kmn">${w[2]}</span>${spk(w[1])}</li>`).join("")}</ul>`;
+function kCard(k) {
+  return `<article class="kcard" tabindex="0">
+    <div class="khead"><div class="kbig kfont">${k.k}</div>
+      <div class="kreveal"><div class="khv">${k.hv}</div><div class="km">${k.m}</div>${kRead(k)}</div></div>
+    ${kExList(k, "kreveal")}
+    <a class="klink" href="${jisho(k.k)}" target="_blank" rel="noopener">Thứ tự nét trên Jisho ↗</a>
+  </article>`;
+}
+function renderKanji() {
+  const groups = KGROUPS.filter(g => g.lv === ui.kl);
+  const total = lv => KANJI.filter(k => k.lv === lv).length;
+  const chips = [{ n: "", name: "Tất cả", c: total(ui.kl) }].concat(groups.map(g => ({ n: String(g.n), name: `${g.n}. ${g.name}`, c: g.ks.length })));
+  const tool = `<div class="ktool">
+    <div class="modes">${["N5", "N4"].map(lv => `<button class="chip" id="kl-${lv}" data-kl="${lv}" aria-pressed="${ui.kl === lv}">${lv} <small>${total(lv)} chữ</small></button>`).join("")}</div>
+    <div class="modes">${chips.map(g => `<button class="chip sm" id="kg-${g.n || "all"}" data-kg="${g.n}" aria-pressed="${ui.kg === g.n}">${g.name} <small>${g.c}</small></button>`).join("")}</div>
+  </div>`;
+  const ks = kSel();
+  let body;
+  if (ui.km === "quiz") body = `<div id="qhost"></div>`;
+  else if (ui.km === "write") body = writeHTML(ks);
+  else body = `<div class="vbar"><span class="hint">${ks.length} chữ · Khi đang che, bấm vào thẻ để xem</span>
+      <button class="btn ghost sm" id="khide" aria-pressed="${!!ui.khide}">Che âm và nghĩa</button></div>
+    <div class="kgrid${ui.khide ? " khide" : ""}">${ks.map(kCard).join("")}</div>`;
+  $view.innerHTML = `<div class="sheet">${tool}${body}</div>`;
+  $view.querySelectorAll("[data-kl]").forEach(b => b.onclick = () => { ui.kl = b.dataset.kl; ui.kg = ""; ui.kwi = 0; go(); });
+  $view.querySelectorAll("[data-kg]").forEach(b => b.onclick = () => { ui.kg = b.dataset.kg; ui.kwi = 0; go(); });
+  if (ui.km === "quiz") startQuiz();
+  else if (ui.km === "write") bindWrite(ks);
+  else {
+    document.getElementById("khide").onclick = () => { ui.khide = !ui.khide; saveUI(); renderKanji(); };
+    $view.querySelectorAll(".kcard").forEach(c => {
+      c.onclick = e => { if (!e.target.closest("a, button")) c.classList.toggle("shown"); };
+      c.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target === c) { e.preventDefault(); c.classList.toggle("shown"); } };
+    });
+  }
+}
+function writeHTML(ks) {
+  const i = Math.max(0, Math.min(ui.kwi || 0, ks.length - 1)), k = ks[i];
+  return `<div class="card kwrite">
+    <div class="meta"><span class="tag">Luyện viết · ${k.lv} · ${kgLabel(k.lv, k.g)}</span><span>Chữ ${i + 1}/${ks.length}</span></div>
+    <div class="kw-row">
+      <div class="kw-pad" id="kpad"><div class="kw-guide kfont"${ui.kguide === false ? " hidden" : ""}>${k.k}</div><canvas id="kcanvas" aria-label="Ô luyện viết chữ ${k.k}"></canvas></div>
+      <div class="kw-info"><div class="kbig kfont">${k.k}</div><div class="khv">${k.hv}</div><div class="km">${k.m}</div>${kRead(k)}${kExList(k)}
+        <a class="klink" href="${jisho(k.k)}" target="_blank" rel="noopener">Xem thứ tự nét trên Jisho ↗</a></div>
+    </div>
+    <div class="actions"><span class="hint">Viết bằng chuột hoặc ngón tay vào ô vuông</span>
+      <button class="btn ghost sm" id="kw-guide" aria-pressed="${ui.kguide !== false}">Chữ mẫu mờ</button>
+      <button class="btn ghost sm" id="kw-clear">Xoá</button>
+      <button class="btn ghost sm" id="kw-prev" ${i === 0 ? "disabled" : ""}>Chữ trước</button>
+      <button class="btn sm" id="kw-next" ${i === ks.length - 1 ? "disabled" : ""}>Chữ tiếp</button></div>
+  </div>`;
+}
+function bindWrite(ks) {
+  const i = Math.max(0, Math.min(ui.kwi || 0, ks.length - 1));
+  const cv = document.getElementById("kcanvas"), pad = document.getElementById("kpad"), ctx = cv.getContext("2d");
+  const reset = () => {
+    const r = pad.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);   // đổi kích thước = xoá nét
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.lineWidth = Math.max(5, r.width / 34);
+    ctx.strokeStyle = ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--fg").trim() || "#172033";
+  };
+  reset();
+  let last = null;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.onpointerdown = e => { last = pt(e); try { cv.setPointerCapture(e.pointerId); } catch (_) {} ctx.beginPath(); ctx.arc(last[0], last[1], ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fill(); e.preventDefault(); };
+  cv.onpointermove = e => { if (!last) return; const p = pt(e); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; };
+  cv.onpointerup = cv.onpointercancel = () => { last = null; };
+  document.getElementById("kw-clear").onclick = reset;
+  document.getElementById("kw-guide").onclick = () => { ui.kguide = ui.kguide === false; saveUI(); renderKanji(); };
+  document.getElementById("kw-prev").onclick = () => { ui.kwi = i - 1; renderKanji(); };
+  document.getElementById("kw-next").onclick = () => { ui.kwi = i + 1; renderKanji(); };
 }
 
 // ---------- theory ----------
@@ -1232,7 +1398,8 @@ function renderVocab() {
 
 // ---------- quiz ----------
 function buildList() {
-  if (ui.tab === "wrong") return shuffle([...wrongSet].map(id => G_BY_ID[id] || (V_BY_ID[id] && vocabQ(V_BY_ID[id]))).filter(Boolean));
+  if (ui.tab === "wrong") return shuffle([...wrongSet].map(id => G_BY_ID[id] || (V_BY_ID[id] && vocabQ(V_BY_ID[id])) || (K_BY_ID[id] && kanjiQ(K_BY_ID[id]))).filter(Boolean));
+  if (ui.tab === "kanji") { const ks = kSel(); return (ui.kg ? shuffle(ks) : shuffle(ks).slice(0, 20)).map(k => kanjiQ(k)); }
   if (ui.tab === "qg") {
     if (ui.lesson) return shuffle(GALL.filter(q => q.l === +ui.lesson));
     return (ui.week === "all" ? shuffle(GALL) : shuffle(WEEKS[ui.week].qs)).slice(0, 20);
@@ -1263,6 +1430,7 @@ function next() { S.i++; if (S.i >= S.list.length) S.done = true; else prep(); r
 
 function quizTitle() {
   if (ui.tab === "wrong") return "Ôn câu sai";
+  if (ui.tab === "kanji") return `Kanji ${ui.kl}${ui.kg ? " · " + kgLabel(ui.kl, ui.kg) : ""}`;
   const kind = ui.tab === "qg" ? "Ngữ pháp" : "Từ vựng";
   if (ui.lesson) return `${kind} · Bài ${ui.lesson}`;
   return ui.week === "all" ? `${kind} · bài 1–36` : `${kind} · Tuần ${ui.week}`;
@@ -1288,23 +1456,24 @@ function render() {
       <div class="pool" id="pool">${S.pool.map((t, k) => `<button class="tile" data-pool="${k}" ${S.answered ? "disabled" : ""}>${t.text}</button>`).join("")}</div>`;
   }
   const fb = S.answered ? `<div class="feedback ${S.ok ? "right" : "wrong"}"><b>${S.ok ? "Đúng" : "Chưa đúng"}</b>
-      ${S.ok || q.kind === "v" ? "" : `<div class="ans">Đáp án: ${answerText(q)}</div>`}<p class="${q.kind === "v" ? "jpf" : ""}">${q.e}</p><div>${spk(sayText(q), q.kind === "v" ? "Nghe từ" : "Nghe câu đúng")}</div></div>` : "";
+      ${S.ok || isWordQ(q) ? "" : `<div class="ans">Đáp án: ${answerText(q)}</div>`}<p class="${isWordQ(q) ? "jpf" : ""}">${q.e}</p><div>${spk(sayText(q), isWordQ(q) ? "Nghe từ" : "Nghe câu đúng")}</div></div>` : "";
   const actions = S.answered
-    ? `<span class="hint">Bài ${q.l}</span><button class="btn" id="next">${S.i + 1 < n ? "Câu tiếp" : "Xem kết quả"}</button>`
+    ? `<span class="hint">${qTag(q)}</span><button class="btn" id="next">${S.i + 1 < n ? "Câu tiếp" : "Xem kết quả"}</button>`
     : (q.t === "od"
       ? `<span class="hint">Bấm ô trong dòng trên để bỏ ra</span><button class="btn ghost" id="skip">Bỏ qua</button><button class="btn" id="check" ${S.pool.length ? "disabled" : ""}>Kiểm tra</button>`
-      : `<span class="hint">Bài ${q.l}</span><button class="btn ghost" id="skip">Bỏ qua</button>`);
+      : `<span class="hint">${qTag(q)}</span><button class="btn ghost" id="skip">Bỏ qua</button>`);
   const qtype = q.qt || (q.t === "mc" ? "Chọn đáp án đúng" : "Sắp xếp thành câu tiếng Nhật");
-  $view.innerHTML = `<div class="card">
+  const $h = host();
+  $h.innerHTML = `<div class="card">
     <div class="meta"><span class="tag">${quizTitle()}</span><span>Câu ${S.i + 1}/${n} · Đúng ${S.score}</span></div>
     <div class="bar"><i style="width:${(S.i / n) * 100}%"></i></div>
     <p class="qtype">${qtype}</p>
     <p class="q ${q.t === "od" || q.qvi ? "vi" : ""}">${qHTML(q, S.answered)}${q.kind === "v" && q.ovi ? " " + spk(q.say) : ""}</p>
     ${body}${fb}
     <div class="actions">${actions}</div></div>`;
-  $view.querySelectorAll(".opt").forEach(b => b.onclick = () => pickOpt(+b.dataset.k));
-  $view.querySelectorAll("[data-pool]").forEach(b => b.onclick = () => { S.line.push(S.pool.splice(+b.dataset.pool, 1)[0]); render(); });
-  $view.querySelectorAll("[data-line]").forEach(b => b.onclick = () => { S.pool.push(S.line.splice(+b.dataset.line, 1)[0]); render(); });
+  $h.querySelectorAll(".opt").forEach(b => b.onclick = () => pickOpt(+b.dataset.k));
+  $h.querySelectorAll("[data-pool]").forEach(b => b.onclick = () => { S.line.push(S.pool.splice(+b.dataset.pool, 1)[0]); render(); });
+  $h.querySelectorAll("[data-line]").forEach(b => b.onclick = () => { S.pool.push(S.line.splice(+b.dataset.line, 1)[0]); render(); });
   const nb = document.getElementById("next"); if (nb) nb.onclick = next;
   const sk = document.getElementById("skip"); if (sk) sk.onclick = () => { S.pick = -1; grade(false); };
   const ck = document.getElementById("check"); if (ck) ck.onclick = checkOrder;
@@ -1317,8 +1486,8 @@ function renderResult() {
     : pct >= 70 ? "Khá tốt. Xem lại các câu sai bên dưới rồi làm thêm một lượt."
     : "Cần đọc lại lý thuyết và từ vựng của các bài có câu sai trước khi đi tiếp.";
   const misses = S.misses.slice().sort((a, b) => a.l - b.l).map(q =>
-    `<div class="miss"><span class="l">Bài ${q.l}</span><div><div class="t">${q.kind === "v" ? q.e : q.t === "mc" ? qHTML(q, false) : q.vi}</div>${q.kind === "v" ? "" : `<div class="a">${answerText(q)}</div>`}</div></div>`).join("");
-  $view.innerHTML = `<div class="card">
+    `<div class="miss"><span class="l">${qTag(q)}</span><div><div class="t">${isWordQ(q) ? q.e : q.t === "mc" ? qHTML(q, false) : q.vi}</div>${isWordQ(q) ? "" : `<div class="a">${answerText(q)}</div>`}</div></div>`).join("");
+  host().innerHTML = `<div class="card">
     <div class="meta"><span class="tag">${quizTitle()}</span><span>Hoàn thành</span></div>
     <div class="result-score"><strong>${S.score}/${n}</strong><span>${pct}% đúng</span></div>
     <p class="verdict">${verdict}</p>
@@ -1326,7 +1495,7 @@ function renderResult() {
     <div class="actions">
       <button class="btn ghost" id="again">Làm lượt mới</button>
       ${wrongSet.size && ui.tab !== "wrong" ? `<button class="btn ghost" id="rev">Ôn câu sai (${wrongSet.size})</button>` : ""}
-      ${ui.tab !== "wrong" ? `<button class="btn" id="other">${ui.tab === "qg" ? "Quiz từ vựng" : "Quiz ngữ pháp"}</button>` : ""}
+      ${ui.tab === "qg" || ui.tab === "qv" ? `<button class="btn" id="other">${ui.tab === "qg" ? "Quiz từ vựng" : "Quiz ngữ pháp"}</button>` : ""}
     </div></div>`;
   document.getElementById("again").onclick = () => startQuiz();
   const r = document.getElementById("rev"); if (r) r.onclick = () => { ui.tab = "wrong"; go(); };

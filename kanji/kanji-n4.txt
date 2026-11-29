@@ -1,0 +1,218 @@
+# N4 1-1 家族 · Gia đình
+家|GIA|nhà, gia đình|カ・ケ|いえ・や|家族:かぞく:gia đình;家:いえ:ngôi nhà;作家:さっか:nhà văn
+族|TỘC|gia tộc|ゾク||家族:かぞく:gia đình;民族:みんぞく:dân tộc
+兄|HUYNH|anh trai|ケイ・キョウ|あに|兄:あに:anh trai (mình);お兄さん:おにいさん:anh trai (người khác);兄弟:きょうだい:anh chị em
+弟|ĐỆ|em trai|テイ・ダイ|おとうと|弟:おとうと:em trai;兄弟:きょうだい:anh chị em
+姉|TỶ|chị gái|シ|あね|姉:あね:chị gái (mình);お姉さん:おねえさん:chị gái (người khác)
+妹|MUỘI|em gái|マイ|いもうと|妹:いもうと:em gái;姉妹:しまい:chị em gái
+私|TƯ|tôi, riêng tư|シ|わたし・わたくし|私:わたし:tôi;私立:しりつ:tư thục
+育|DỤC|nuôi dưỡng|イク|そだ(つ)・そだ(てる)|育てる:そだてる:nuôi dạy;教育:きょういく:giáo dục;子育て:こそだて:nuôi con
+# N4 2-1 レジ · Quầy thu ngân
+店|ĐIẾM|cửa hàng|テン|みせ|店:みせ:cửa hàng;喫茶店:きっさてん:quán cà phê;店員:てんいん:nhân viên cửa hàng
+客|KHÁCH|khách|キャク・カク||お客さん:おきゃくさん:khách;客室:きゃくしつ:phòng khách
+親|THÂN|bố mẹ, thân thiết|シン|おや・した(しい)|両親:りょうしん:bố mẹ;親切:しんせつ:tốt bụng;親:おや:cha mẹ
+切|THIẾT|cắt|セツ|き(る)|切る:きる:cắt;大切:たいせつ:quan trọng;切手:きって:tem
+売|MẠI|bán|バイ|う(る)|売る:うる:bán;売り場:うりば:quầy bán;売店:ばいてん:quầy hàng
+当|ĐƯƠNG|đúng, trúng|トウ|あ(たる)・あ(てる)|本当:ほんとう:thật sự;お弁当:おべんとう:cơm hộp;当たる:あたる:trúng
+品|PHẨM|hàng hoá|ヒン|しな|品物:しなもの:hàng hoá;製品:せいひん:sản phẩm
+# N4 2-2 店内 · Trong cửa hàng
+便|TIỆN|tiện, thư|ベン・ビン|たよ(り)|便利:べんり:tiện lợi;郵便局:ゆうびんきょく:bưu điện;不便:ふべん:bất tiện
+利|LỢI|lợi ích|リ|き(く)|利用:りよう:sử dụng;有利:ゆうり:có lợi
+使|SỬ|dùng|シ|つか(う)|使う:つかう:dùng;大使館:たいしかん:đại sứ quán
+銀|NGÂN|bạc|ギン||銀行:ぎんこう:ngân hàng;銀:ぎん:bạc
+白|BẠCH|trắng|ハク|しろ・しろ(い)|白い:しろい:trắng;面白い:おもしろい:thú vị
+黒|HẮC|đen|コク|くろ・くろ(い)|黒い:くろい:đen;黒板:こくばん:bảng đen
+紙|CHỈ|giấy|シ|かみ|紙:かみ:giấy;手紙:てがみ:thư
+# N4 2-3 24時間 · 24 giờ
+朝|TRIỀU|buổi sáng|チョウ|あさ|朝:あさ:buổi sáng;朝ご飯:あさごはん:bữa sáng;毎朝:まいあさ:mỗi sáng
+晩|VÃN|buổi tối|バン||今晩:こんばん:tối nay;晩ご飯:ばんごはん:bữa tối;毎晩:まいばん:mỗi tối
+昼|TRÚ|buổi trưa|チュウ|ひる|昼:ひる:buổi trưa;昼休み:ひるやすみ:nghỉ trưa;昼食:ちゅうしょく:bữa trưa
+夜|DẠ|ban đêm|ヤ|よる・よ|夜:よる:ban đêm;今夜:こんや:tối nay
+前|TIỀN|trước|ゼン|まえ|前:まえ:phía trước;午前:ごぜん:buổi sáng;名前:なまえ:tên
+後|HẬU|sau|ゴ・コウ|うし(ろ)・あと・のち|後ろ:うしろ:phía sau;午後:ごご:buổi chiều;後で:あとで:sau đó
+午|NGỌ|trưa|ゴ||正午:しょうご:giữa trưa;午前中:ごぜんちゅう:suốt buổi sáng
+早|TẢO|sớm|ソウ|はや(い)|早い:はやい:sớm;早く:はやく:sớm, nhanh;早朝:そうちょう:sáng sớm
+# N4 3-1 荷物 · Hàng gửi
+荷|HÀ|hành lý, hàng|カ|に|荷物:にもつ:hành lý;出荷:しゅっか:xuất hàng
+送|TỐNG|gửi, tiễn|ソウ|おく(る)|送る:おくる:gửi, tiễn;放送:ほうそう:phát sóng
+宅|TRẠCH|nhà|タク||お宅:おたく:nhà (người khác);自宅:じたく:nhà mình;宅配便:たくはいびん:chuyển phát tận nhà
+急|CẤP|gấp|キュウ|いそ(ぐ)|急ぐ:いそぐ:vội;急行:きゅうこう:tàu nhanh;特急:とっきゅう:tàu tốc hành
+速|TỐC|nhanh|ソク|はや(い)|速い:はやい:nhanh;高速:こうそく:cao tốc;速度:そくど:tốc độ
+遅|TRÌ|muộn, chậm|チ|おく(れる)・おそ(い)|遅れる:おくれる:trễ;遅い:おそい:chậm, muộn;遅刻:ちこく:đến muộn
+重|TRỌNG|nặng, quan trọng|ジュウ・チョウ|おも(い)|重い:おもい:nặng;重要:じゅうよう:quan trọng
+軽|KHINH|nhẹ|ケイ|かる(い)|軽い:かるい:nhẹ;気軽:きがる:thoải mái
+# N4 3-2 あて先 · Địa chỉ gửi
+住|TRÚ|sống, ở|ジュウ|す(む)|住む:すむ:sống;住所:じゅうしょ:địa chỉ
+所|SỞ|nơi chốn|ショ|ところ|所:ところ:nơi;台所:だいどころ:nhà bếp;近所:きんじょ:hàng xóm
+様|DẠNG|ngài, dáng vẻ|ヨウ|さま|お客様:おきゃくさま:quý khách;様子:ようす:tình hình;皆様:みなさま:quý vị
+主|CHỦ|chủ|シュ|ぬし・おも|主人:しゅじん:chồng (mình);主に:おもに:chủ yếu
+番|PHIÊN|số thứ tự, lượt|バン||一番:いちばん:nhất;順番:じゅんばん:thứ tự;番組:ばんぐみ:chương trình
+地|ĐỊA|đất|チ・ジ||地図:ちず:bản đồ;地下:ちか:tầng hầm;地震:じしん:động đất
+号|HIỆU|số hiệu|ゴウ||番号:ばんごう:số;信号:しんごう:đèn giao thông;号室:ごうしつ:phòng số
+# N4 3-3 都道府県 · Tỉnh thành
+京|KINH|kinh đô|キョウ・ケイ||東京:とうきょう:Tokyo;京都:きょうと:Kyoto
+都|ĐÔ|thủ đô|ト・ツ|みやこ|都合:つごう:sự thuận tiện;都会:とかい:thành thị
+道|ĐẠO|đường|ドウ|みち|道:みち:con đường;水道:すいどう:nước máy;北海道:ほっかいどう:Hokkaido
+府|PHỦ|phủ (đơn vị hành chính)|フ||大阪府:おおさかふ:phủ Osaka;政府:せいふ:chính phủ
+県|HUYỆN|tỉnh|ケン||県:けん:tỉnh;千葉県:ちばけん:tỉnh Chiba
+市|THỊ|thành phố, chợ|シ|いち|市役所:しやくしょ:toà thị chính;市場:いちば:chợ
+区|KHU|khu, quận|ク||区役所:くやくしょ:uỷ ban quận;地区:ちく:khu vực
+村|THÔN|làng|ソン|むら|村:むら:làng;農村:のうそん:nông thôn
+# N4 4-1 デート · Hẹn hò
+毎|MỖI|mỗi|マイ||毎日:まいにち:mỗi ngày;毎週:まいしゅう:hằng tuần;毎年:まいとし:hằng năm
+週|CHU|tuần|シュウ||今週:こんしゅう:tuần này;来週:らいしゅう:tuần sau;週末:しゅうまつ:cuối tuần
+映|ÁNH|chiếu|エイ|うつ(る)|映画:えいが:phim;映画館:えいがかん:rạp chiếu phim
+画|HOẠ|tranh, nét|ガ・カク||画家:がか:hoạ sĩ;計画:けいかく:kế hoạch;漫画:まんが:truyện tranh
+図|ĐỒ|bản vẽ|ズ・ト|はか(る)|地図:ちず:bản đồ;図書館:としょかん:thư viện
+館|QUÁN|toà nhà lớn|カン||大使館:たいしかん:đại sứ quán;旅館:りょかん:nhà trọ kiểu Nhật;美術館:びじゅつかん:bảo tàng mỹ thuật
+公|CÔNG|công cộng|コウ|おおやけ|公園:こうえん:công viên;公立:こうりつ:công lập
+園|VIÊN|vườn|エン|その|動物園:どうぶつえん:sở thú;幼稚園:ようちえん:mẫu giáo;花園:はなぞの:vườn hoa
+# N4 4-2 けっこんきねん日 · Kỷ niệm ngày cưới
+夫|PHU|chồng|フ・フウ|おっと|夫:おっと:chồng (mình);夫婦:ふうふ:vợ chồng;工夫:くふう:tìm tòi, sáng tạo
+妻|THÊ|vợ|サイ|つま|妻:つま:vợ (mình);夫妻:ふさい:vợ chồng (ông bà …)
+特|ĐẶC|đặc biệt|トク||特に:とくに:đặc biệt là;特別:とくべつ:đặc biệt
+思|TƯ|nghĩ|シ|おも(う)|思う:おもう:nghĩ;思い出:おもいで:kỷ niệm
+料|LIỆU|nguyên liệu, phí|リョウ||料理:りょうり:món ăn;料金:りょうきん:tiền phí;材料:ざいりょう:nguyên liệu
+理|LÝ|lý lẽ|リ||無理:むり:quá sức;理由:りゆう:lý do
+有|HỮU|có|ユウ|あ(る)|有名:ゆうめい:nổi tiếng;有料:ゆうりょう:có phí
+# N4 4-3 ファッション · Thời trang
+洋|DƯƠNG|đại dương, phương Tây|ヨウ||洋服:ようふく:quần áo Tây;西洋:せいよう:phương Tây
+服|PHỤC|quần áo|フク||服:ふく:quần áo;制服:せいふく:đồng phục
+衣|Y|áo, quần áo|イ|ころも|衣服:いふく:y phục;衣類:いるい:quần áo
+短|ĐOẢN|ngắn|タン|みじか(い)|短い:みじかい:ngắn;短所:たんしょ:khuyết điểm
+毛|MAO|lông|モウ|け|毛:け:lông, tóc;毛布:もうふ:chăn
+糸|MỊCH|sợi chỉ|シ|いと|糸:いと:sợi chỉ;毛糸:けいと:len
+玉|NGỌC|viên ngọc, quả cầu|ギョク|たま|お年玉:おとしだま:tiền mừng tuổi;十円玉:じゅうえんだま:đồng 10 yên
+光|QUANG|ánh sáng|コウ|ひかり・ひか(る)|光:ひかり:ánh sáng;光る:ひかる:chiếu sáng;観光:かんこう:tham quan du lịch
+# N4 5-1 駅 · Nhà ga
+駅|DỊCH|nhà ga|エキ||駅:えき:nhà ga;駅員:えきいん:nhân viên nhà ga
+鉄|THIẾT|sắt|テツ||地下鉄:ちかてつ:tàu điện ngầm;鉄道:てつどう:đường sắt
+乗|THỪA|lên xe|ジョウ|の(る)・の(せる)|乗る:のる:lên (xe);乗り物:のりもの:phương tiện
+降|GIÁNG|xuống, rơi|コウ|お(りる)・ふ(る)|降りる:おりる:xuống (xe);降る:ふる:(mưa) rơi
+開|KHAI|mở|カイ|あ(ける)・あ(く)・ひら(く)|開ける:あける:mở;開く:ひらく:mở (lớp, tiệc)
+閉|BẾ|đóng|ヘイ|し(める)・し(まる)・と(じる)|閉める:しめる:đóng;閉まる:しまる:(cửa) đóng
+発|PHÁT|phát ra|ハツ・ホツ||出発:しゅっぱつ:xuất phát;発表:はっぴょう:phát biểu
+着|TRƯỚC|mặc, đến|チャク|き(る)・つ(く)|着る:きる:mặc;着く:つく:đến nơi;下着:したぎ:đồ lót
+# N4 5-2 交さてん · Ngã tư
+交|GIAO|giao nhau|コウ|まじ(わる)・ま(ぜる)|交通:こうつう:giao thông;交番:こうばん:đồn cảnh sát;交差点:こうさてん:ngã tư
+通|THÔNG|đi qua|ツウ|とお(る)・かよ(う)|通る:とおる:đi qua;通う:かよう:đi lại;普通:ふつう:bình thường
+台|ĐÀI|bệ, chiếc|ダイ・タイ||一台:いちだい:một chiếc;台風:たいふう:bão
+止|CHỈ|dừng|シ|と(まる)・と(める)|止まる:とまる:dừng;中止:ちゅうし:huỷ bỏ
+色|SẮC|màu sắc|ショク・シキ|いろ|色:いろ:màu;景色:けしき:phong cảnh
+赤|XÍCH|đỏ|セキ|あか・あか(い)|赤い:あかい:đỏ;赤ちゃん:あかちゃん:em bé
+黄|HOÀNG|màu vàng|コウ・オウ|き・こ|黄色:きいろ:màu vàng;黄金:おうごん:hoàng kim
+青|THANH|xanh|セイ|あお・あお(い)|青い:あおい:xanh;青年:せいねん:thanh niên
+# N4 5-3 病院 · Bệnh viện
+病|BỆNH|bệnh|ビョウ|やまい|病気:びょうき:bệnh;病院:びょういん:bệnh viện
+院|VIỆN|viện|イン||入院:にゅういん:nhập viện;大学院:だいがくいん:cao học
+医|Y|y, chữa bệnh|イ||医者:いしゃ:bác sĩ;医学:いがく:y học
+科|KHOA|khoa|カ||科学:かがく:khoa học;外科:げか:khoa ngoại;教科書:きょうかしょ:sách giáo khoa
+薬|DƯỢC|thuốc|ヤク|くすり|薬:くすり:thuốc;薬局:やっきょく:hiệu thuốc
+待|ĐÃI|đợi|タイ|ま(つ)|待つ:まつ:đợi;招待:しょうたい:mời
+合|HỢP|hợp|ゴウ|あ(う)|試合:しあい:trận đấu;間に合う:まにあう:kịp;都合:つごう:sự thuận tiện
+計|KẾ|đo, tính|ケイ|はか(る)|時計:とけい:đồng hồ;合計:ごうけい:tổng cộng
+# N4 6-1 研究 · Nghiên cứu
+研|NGHIÊN|mài, nghiên cứu|ケン||研究:けんきゅう:nghiên cứu;研修:けんしゅう:tập huấn
+究|CỨU|nghiên cứu|キュウ|きわ(める)|研究者:けんきゅうしゃ:nhà nghiên cứu;研究室:けんきゅうしつ:phòng nghiên cứu
+語|NGỮ|ngôn ngữ|ゴ|かた(る)|日本語:にほんご:tiếng Nhật;言語:げんご:ngôn ngữ;物語:ものがたり:truyện kể
+文|VĂN|văn, câu|ブン・モン|ふみ|文:ぶん:câu;作文:さくぶん:bài văn;文化:ぶんか:văn hoá
+英|ANH|Anh|エイ||英語:えいご:tiếng Anh;英国:えいこく:nước Anh
+化|HOÁ|biến đổi|カ・ケ|ば(ける)|化学:かがく:hoá học;変化:へんか:biến hoá
+数|SỐ|số|スウ|かず・かぞ(える)|数:かず:số;数学:すうがく:toán học;数える:かぞえる:đếm
+心|TÂM|tim, lòng|シン|こころ|心:こころ:tấm lòng;安心:あんしん:yên tâm;心配:しんぱい:lo lắng
+# N4 6-2 合コン · Tiệc giao lưu
+若|NHƯỢC|trẻ|ジャク|わか(い)|若い:わかい:trẻ;若者:わかもの:người trẻ
+集|TẬP|tập hợp|シュウ|あつ(める)・あつ(まる)|集める:あつめる:sưu tầm;集まる:あつまる:tập trung;集合:しゅうごう:tập hợp
+知|TRI|biết|チ|し(る)|知る:しる:biết;知人:ちじん:người quen
+酒|TỬU|rượu|シュ|さけ・さか|お酒:おさけ:rượu;日本酒:にほんしゅ:rượu Nhật;居酒屋:いざかや:quán nhậu
+歌|CA|bài hát|カ|うた・うた(う)|歌:うた:bài hát;歌う:うたう:hát;歌手:かしゅ:ca sĩ
+声|THANH|giọng, tiếng|セイ|こえ|声:こえ:giọng nói;大声:おおごえ:tiếng to
+楽|LẠC|vui, nhạc|ガク・ラク|たの(しい)|楽しい:たのしい:vui;音楽:おんがく:âm nhạc;楽:らく:nhàn
+# N4 6-3 ラーメン屋 · Quán ramen
+味|VỊ|vị|ミ|あじ|味:あじ:vị;意味:いみ:ý nghĩa;趣味:しゅみ:sở thích
+油|DU|dầu|ユ|あぶら|油:あぶら:dầu;石油:せきゆ:dầu mỏ;しょう油:しょうゆ:nước tương
+太|THÁI|béo, to|タイ・タ|ふと(い)・ふと(る)|太い:ふとい:to, mập;太る:ふとる:béo lên;太陽:たいよう:mặt trời
+細|TẾ|nhỏ, mảnh|サイ|ほそ(い)・こま(かい)|細い:ほそい:mảnh, gầy;細かい:こまかい:nhỏ, chi tiết
+皿|MÃNH|đĩa||さら|皿:さら:đĩa;灰皿:はいざら:gạt tàn;小皿:こざら:đĩa nhỏ
+飯|PHẠN|cơm|ハン|めし|ご飯:ごはん:cơm;夕飯:ゆうはん:bữa tối
+麦|MẠCH|lúa mì|バク|むぎ|小麦:こむぎ:lúa mì;麦茶:むぎちゃ:trà lúa mạch
+# N4 7-1 きせつ · Mùa
+春|XUÂN|mùa xuân|シュン|はる|春:はる:mùa xuân;春休み:はるやすみ:nghỉ xuân
+夏|HẠ|mùa hè|カ|なつ|夏:なつ:mùa hè;夏休み:なつやすみ:nghỉ hè
+秋|THU|mùa thu|シュウ|あき|秋:あき:mùa thu;春夏秋冬:しゅんかしゅうとう:bốn mùa
+冬|ĐÔNG|mùa đông|トウ|ふゆ|冬:ふゆ:mùa đông;冬休み:ふゆやすみ:nghỉ đông
+空|KHÔNG|bầu trời, trống|クウ|そら・あ(く)・から|空:そら:bầu trời;空港:くうこう:sân bay;空く:あく:trống
+星|TINH|ngôi sao|セイ|ほし|星:ほし:ngôi sao;火星:かせい:sao Hoả
+雲|VÂN|mây|ウン|くも|雲:くも:mây
+去|KHỨ|qua đi|キョ|さ(る)|去年:きょねん:năm ngoái;過去:かこ:quá khứ
+# N4 7-2 天気 · Thời tiết
+天|THIÊN|trời|テン|あま|天気:てんき:thời tiết;天ぷら:てんぷら:món tempura;天国:てんごく:thiên đường
+晴|TÌNH|nắng, trời quang|セイ|は(れる)|晴れる:はれる:trời nắng;晴れ:はれ:trời nắng
+雪|TUYẾT|tuyết|セツ|ゆき|雪:ゆき:tuyết;大雪:おおゆき:tuyết rơi dày
+風|PHONG|gió|フウ・フ|かぜ|風:かぜ:gió;台風:たいふう:bão;お風呂:おふろ:bồn tắm
+強|CƯỜNG|mạnh|キョウ|つよ(い)|強い:つよい:mạnh;勉強:べんきょう:học
+弱|NHƯỢC|yếu|ジャク|よわ(い)|弱い:よわい:yếu;弱点:じゃくてん:điểm yếu
+暑|THỬ|nóng|ショ|あつ(い)|暑い:あつい:nóng (thời tiết)
+寒|HÀN|lạnh|カン|さむ(い)|寒い:さむい:lạnh
+# N4 7-3 旅行 · Du lịch
+旅|LỮ|du lịch|リョ|たび|旅行:りょこう:du lịch;旅:たび:chuyến đi
+持|TRÌ|cầm|ジ|も(つ)|持つ:もつ:cầm;気持ち:きもち:cảm xúc
+世|THẾ|đời, thế giới|セ・セイ|よ|世話:せわ:sự giúp đỡ;世紀:せいき:thế kỷ
+界|GIỚI|giới|カイ||世界:せかい:thế giới
+写|TẢ|chép, chụp|シャ|うつ(す)|写真:しゃしん:ảnh;写す:うつす:chép
+真|CHÂN|thật|シン|ま|真ん中:まんなか:chính giữa;真面目:まじめ:nghiêm túc
+船|THUYỀN|thuyền|セン|ふね・ふな|船:ふね:con thuyền;船便:ふなびん:gửi đường biển;風船:ふうせん:bóng bay
+# N4 8-1 勉強 · Học tập
+勉|MIỄN|cố gắng|ベン||勉強:べんきょう:học
+漢|HÁN|Hán|カン||漢字:かんじ:chữ Hán;漢和辞典:かんわじてん:từ điển Hán-Nhật
+宿|TÚC|trọ|シュク|やど|宿題:しゅくだい:bài tập về nhà;宿:やど:nhà trọ;下宿:げしゅく:ở trọ
+題|ĐỀ|đề, chủ đề|ダイ||問題:もんだい:câu hỏi, vấn đề;話題:わだい:chủ đề câu chuyện
+質|CHẤT|chất, hỏi|シツ||質問:しつもん:câu hỏi;品質:ひんしつ:chất lượng
+問|VẤN|hỏi|モン|と(う)|問い:とい:câu hỏi;学問:がくもん:học vấn
+教|GIÁO|dạy|キョウ|おし(える)|教える:おしえる:dạy;教会:きょうかい:nhà thờ
+室|THẤT|phòng|シツ|むろ|教室:きょうしつ:phòng học;会議室:かいぎしつ:phòng họp
+# N4 8-2 テスト · Kiểm tra
+試|THÍ|thử|シ|ため(す)|試験:しけん:kỳ thi;試合:しあい:trận đấu
+験|NGHIỆM|kinh nghiệm, thử|ケン||経験:けいけん:kinh nghiệm;受験:じゅけん:dự thi
+答|ĐÁP|trả lời|トウ|こた(える)・こた(え)|答え:こたえ:câu trả lời;答える:こたえる:trả lời
+考|KHẢO|suy nghĩ|コウ|かんが(える)|考える:かんがえる:suy nghĩ;参考:さんこう:tham khảo
+正|CHÍNH|đúng|セイ・ショウ|ただ(しい)|正しい:ただしい:đúng;お正月:おしょうがつ:Tết
+丸|HOÀN|tròn|ガン|まる・まる(い)|丸:まる:vòng tròn;丸い:まるい:tròn
+不|BẤT|không|フ・ブ||不安:ふあん:bất an;不足:ふそく:thiếu
+同|ĐỒNG|giống nhau|ドウ|おな(じ)|同じ:おなじ:giống nhau;同時:どうじ:đồng thời
+# N4 8-3 社会科 · Môn xã hội
+政|CHÍNH|chính trị|セイ||政治:せいじ:chính trị;政府:せいふ:chính phủ
+治|TRỊ|cai trị, chữa|ジ・チ|なお(る)・なお(す)|治る:なおる:khỏi bệnh;明治:めいじ:thời Minh Trị
+経|KINH|trải qua, kinh tế|ケイ|へ(る)|経済:けいざい:kinh tế;経営:けいえい:kinh doanh
+済|TẾ|xong, cứu|サイ|す(む)|済む:すむ:xong;返済:へんさい:trả nợ
+歴|LỊCH|trải qua, lịch sử|レキ||歴史:れきし:lịch sử;学歴:がくれき:học vấn
+史|SỬ|lịch sử|シ||日本史:にほんし:lịch sử Nhật;世界史:せかいし:lịch sử thế giới
+国|QUỐC|nước, quốc gia|コク|くに|国:くに:đất nước;外国:がいこく:nước ngoài;中国:ちゅうごく:Trung Quốc
+王|VƯƠNG|vua|オウ||王様:おうさま:nhà vua;女王:じょおう:nữ hoàng
+# N4 9-1 運動 · Vận động
+運|VẬN|vận chuyển|ウン|はこ(ぶ)|運転:うんてん:lái xe;運ぶ:はこぶ:chở;運動会:うんどうかい:hội thao
+動|ĐỘNG|chuyển động|ドウ|うご(く)|動く:うごく:chuyển động;動物:どうぶつ:động vật;運動:うんどう:vận động
+練|LUYỆN|luyện tập|レン|ね(る)|練習:れんしゅう:luyện tập;訓練:くんれん:huấn luyện
+習|TẬP|học, luyện|シュウ|なら(う)|習う:ならう:học;習慣:しゅうかん:thói quen;復習:ふくしゅう:ôn bài
+走|TẨU|chạy|ソウ|はし(る)|走る:はしる:chạy;競走:きょうそう:chạy đua
+歩|BỘ|đi bộ|ホ|ある(く)|歩く:あるく:đi bộ;散歩:さんぽ:đi dạo;歩道:ほどう:vỉa hè
+泳|VỊNH|bơi|エイ|およ(ぐ)|泳ぐ:およぐ:bơi;水泳:すいえい:bơi lội
+才|TÀI|tài năng, tuổi|サイ||天才:てんさい:thiên tài;才能:さいのう:tài năng
+# N4 9-2 リゾート · Khu nghỉ dưỡng
+自|TỰ|tự mình|ジ・シ|みずか(ら)|自分:じぶん:bản thân;自転車:じてんしゃ:xe đạp;自宅:じたく:nhà mình
+然|NHIÊN|tự nhiên|ゼン・ネン||自然:しぜん:thiên nhiên;全然:ぜんぜん:hoàn toàn (không);天然:てんねん:thiên nhiên
+草|THẢO|cỏ|ソウ|くさ|草:くさ:cỏ;草原:そうげん:thảo nguyên
+原|NGUYÊN|cánh đồng, gốc|ゲン|はら|原料:げんりょう:nguyên liệu;野原:のはら:cánh đồng;高原:こうげん:cao nguyên
+湖|HỒ|hồ|コ|みずうみ|湖:みずうみ:hồ
+谷|CỐC|thung lũng|コク|たに|谷:たに:thung lũng;渋谷:しぶや:Shibuya
+海|HẢI|biển|カイ|うみ|海:うみ:biển;海外:かいがい:nước ngoài
+辺|BIÊN|vùng quanh, bờ|ヘン|あた(り)・べ|この辺:このへん:quanh đây;辺り:あたり:vùng quanh;海辺:うみべ:bờ biển
+# N4 9-3 いなか · Nông thôn
+里|LÝ|làng quê|リ|さと|ふる里:ふるさと:quê hương;里:さと:làng quê
+野|DÃ|cánh đồng|ヤ|の|野菜:やさい:rau;野球:やきゅう:bóng chày
+奥|ÁO|bên trong, sâu|オウ|おく|奥:おく:phía trong;奥さん:おくさん:vợ (người khác)
+池|TRÌ|ao|チ|いけ|池:いけ:ao;電池:でんち:pin
+虫|TRÙNG|côn trùng|チュウ|むし|虫:むし:côn trùng;昆虫:こんちゅう:côn trùng;虫歯:むしば:sâu răng
+羽|VŨ|lông vũ, cánh|ウ|はね・は|羽:はね:lông vũ, cánh
+鳴|MINH|kêu, hót|メイ|な(く)・な(る)|鳴く:なく:(chim) hót, kêu;鳴る:なる:reo, kêu
+馬|MÃ|ngựa|バ|うま|馬:うま:con ngựa;競馬:けいば:đua ngựa;乗馬:じょうば:cưỡi ngựa
