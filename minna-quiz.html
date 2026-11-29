@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Klee+One:wght@600&family=Shippori+Mincho:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Klee+One:wght@600&display=swap">
 <style>
 /* Layout: one centred study column — week chips, section tabs, then the active view (theory sheet, vocab table or quiz card). Indigo (藍) ink on cool paper. */
 :root {
@@ -21,21 +21,20 @@
   --flame: #C8502F;
   --shu: #C2402E;
   --on-shu: #FFF8EE;
-  --wave: #1F4E79;
+  --sky-top: #D5E2EC; --sky-bot: #F1ECE1; --mt: #2C5A82; --mt-far: #A6BCCF; --snow: #FBF8F1; --water: #BCCEDC; --cloud: rgba(255, 255, 255, 0.75);
   --shadow: 0 1px 0 rgba(70, 55, 30, 0.04), 0 6px 16px -10px rgba(70, 55, 30, 0.18);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --font-ui: "Be Vietnam Pro", "Zen Kaku Gothic New", system-ui, sans-serif;
-  --font-mincho: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #161513; --surface: #1F1E1B; --fg: #ECE6DA; --muted: #A59E91; --line: #36332D;
   --accent: #8DB5DB; --accent-soft: #1E2B37; --on-accent: #10161C;
-  --ok: #6FC497; --ok-soft: #17301F; --bad: #EE8A7C; --bad-soft: #3A1F1A; --flame: #EE8A5C; --shu: #D9573F; --on-shu: #FFF4EA; --wave: #8DB5DB; --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 20px -12px rgba(0, 0, 0, 0.5); color-scheme: dark } }
+  --ok: #6FC497; --ok-soft: #17301F; --bad: #EE8A7C; --bad-soft: #3A1F1A; --flame: #EE8A5C; --shu: #D9573F; --on-shu: #FFF4EA; --sky-top: #0D1722; --sky-bot: #1A1F26; --mt: #2E5172; --mt-far: #1D3043; --snow: #D3DCE5; --water: #15283A; --cloud: rgba(157, 179, 200, 0.22); --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 20px -12px rgba(0, 0, 0, 0.5); color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #161513; --surface: #1F1E1B; --fg: #ECE6DA; --muted: #A59E91; --line: #36332D;
   --accent: #8DB5DB; --accent-soft: #1E2B37; --on-accent: #10161C;
-  --ok: #6FC497; --ok-soft: #17301F; --bad: #EE8A7C; --bad-soft: #3A1F1A; --flame: #EE8A5C; --shu: #D9573F; --on-shu: #FFF4EA; --wave: #8DB5DB; --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 20px -12px rgba(0, 0, 0, 0.5); color-scheme: dark }
+  --ok: #6FC497; --ok-soft: #17301F; --bad: #EE8A7C; --bad-soft: #3A1F1A; --flame: #EE8A5C; --shu: #D9573F; --on-shu: #FFF4EA; --sky-top: #0D1722; --sky-bot: #1A1F26; --mt: #2E5172; --mt-far: #1D3043; --snow: #D3DCE5; --water: #15283A; --cloud: rgba(157, 179, 200, 0.22); --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 20px -12px rgba(0, 0, 0, 0.5); color-scheme: dark }
 
 body { background: var(--bg); color: var(--fg); font-family: var(--font-ui); font-size: 15px; line-height: 1.55; }
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 56px;
@@ -356,13 +355,12 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
 /* ===== Phong cách Nhật: giấy washi, mực sumi, chàm (藍) và dấu son (朱印) ===== */
 h1 .jp { display: none; }
-.hero { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 18px; padding: 6px 0 4px; }
-.hero > :not(.hero-wave) { position: relative; }
-.hero-wave { position: absolute; inset: -28px -16px -4px 40%; pointer-events: none; background: var(--wave); opacity: 0.13;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cdefs%3E%3Cmask id='a'%3E%3Crect width='40' height='20' fill='white'/%3E%3Ccircle cx='0' cy='10' r='20' fill='black'/%3E%3Ccircle cx='40' cy='10' r='20' fill='black'/%3E%3Ccircle cx='20' cy='20' r='20' fill='black'/%3E%3C/mask%3E%3Cmask id='b'%3E%3Crect width='40' height='20' fill='white'/%3E%3Ccircle cx='20' cy='20' r='20' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Cg fill='none' stroke='black' stroke-width='1.3'%3E%3Cg mask='url(%23a)'%3E%3Ccircle cx='20' cy='0' r='19'/%3E%3Ccircle cx='20' cy='0' r='15'/%3E%3Ccircle cx='20' cy='0' r='11'/%3E%3Ccircle cx='20' cy='0' r='7'/%3E%3Ccircle cx='20' cy='0' r='3'/%3E%3C/g%3E%3Cg mask='url(%23b)'%3E%3Ccircle cx='0' cy='10' r='19'/%3E%3Ccircle cx='0' cy='10' r='15'/%3E%3Ccircle cx='0' cy='10' r='11'/%3E%3Ccircle cx='0' cy='10' r='7'/%3E%3Ccircle cx='0' cy='10' r='3'/%3E%3Ccircle cx='40' cy='10' r='19'/%3E%3Ccircle cx='40' cy='10' r='15'/%3E%3Ccircle cx='40' cy='10' r='11'/%3E%3Ccircle cx='40' cy='10' r='7'/%3E%3Ccircle cx='40' cy='10' r='3'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='20' cy='20' r='15'/%3E%3Ccircle cx='20' cy='20' r='11'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(to right, transparent, #000 70%); -webkit-mask-size: 40px 20px, 100% 100%; -webkit-mask-composite: source-in;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cdefs%3E%3Cmask id='a'%3E%3Crect width='40' height='20' fill='white'/%3E%3Ccircle cx='0' cy='10' r='20' fill='black'/%3E%3Ccircle cx='40' cy='10' r='20' fill='black'/%3E%3Ccircle cx='20' cy='20' r='20' fill='black'/%3E%3C/mask%3E%3Cmask id='b'%3E%3Crect width='40' height='20' fill='white'/%3E%3Ccircle cx='20' cy='20' r='20' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Cg fill='none' stroke='black' stroke-width='1.3'%3E%3Cg mask='url(%23a)'%3E%3Ccircle cx='20' cy='0' r='19'/%3E%3Ccircle cx='20' cy='0' r='15'/%3E%3Ccircle cx='20' cy='0' r='11'/%3E%3Ccircle cx='20' cy='0' r='7'/%3E%3Ccircle cx='20' cy='0' r='3'/%3E%3C/g%3E%3Cg mask='url(%23b)'%3E%3Ccircle cx='0' cy='10' r='19'/%3E%3Ccircle cx='0' cy='10' r='15'/%3E%3Ccircle cx='0' cy='10' r='11'/%3E%3Ccircle cx='0' cy='10' r='7'/%3E%3Ccircle cx='0' cy='10' r='3'/%3E%3Ccircle cx='40' cy='10' r='19'/%3E%3Ccircle cx='40' cy='10' r='15'/%3E%3Ccircle cx='40' cy='10' r='11'/%3E%3Ccircle cx='40' cy='10' r='7'/%3E%3Ccircle cx='40' cy='10' r='3'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='20' cy='20' r='15'/%3E%3Ccircle cx='20' cy='20' r='11'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(to right, transparent, #000 70%); mask-size: 40px 20px, 100% 100%; mask-composite: intersect; }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 6px 18px;
+  min-height: 210px; padding: 26px 28px 84px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(var(--sky-top), var(--sky-bot) 85%); }
+.hero > :not(.scene) { position: relative; z-index: 1; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .seal { align-self: start; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 8px; background: var(--shu); color: var(--on-shu);
-  font-family: var(--font-mincho); font-weight: 700; font-size: 1.2rem; line-height: 1.05; writing-mode: vertical-rl; letter-spacing: 0.08em;
+  font-family: var(--font-jp); font-weight: 700; font-size: 1.2rem; line-height: 1.05; writing-mode: vertical-rl; letter-spacing: 0.08em;
   box-shadow: inset 0 0 0 2px var(--shu), inset 0 0 0 3.5px var(--on-shu); transform: rotate(-3deg); }
 .htext { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
@@ -370,14 +368,12 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 .theme-seg { align-self: start; }
 .theme-seg button { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 640px) {
-  .hero { grid-template-columns: auto minmax(0, 1fr); }
+  .hero { grid-template-columns: auto minmax(0, 1fr); padding: 18px 16px 150px; }
+  .scene { inset: auto 0 0 0; width: 100%; height: 170px; }
   .theme-seg { grid-column: 1 / -1; justify-self: start; }
   .seal { width: 48px; height: 48px; font-size: 1.05rem; }
   h1 { font-size: 1.45rem; }
 }
-.q, .pp, .pbig, .ex { font-family: var(--font-mincho); }
-.q { font-weight: 600; }
-.pp { font-weight: 700; }
 .tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--shu); }
 .lesson h3 .ln { color: var(--shu); }
 .studybar { background: var(--surface); }
@@ -385,7 +381,22 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 
 <div class="wrap">
   <header class="hero">
-    <div class="hero-wave" aria-hidden="true"></div>
+    <svg class="scene" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/></filter>
+      </defs>
+      <circle cx="1085" cy="112" r="26" fill="var(--shu)" opacity="0.88"/>
+      <rect x="1032" y="126" width="104" height="8" rx="4" fill="var(--cloud)"/>
+      <rect x="968" y="64" width="96" height="8" rx="4" fill="var(--cloud)"/>
+      <path d="M0 204 C140 184 300 196 430 180 C560 164 640 190 760 182 C880 174 1040 192 1200 186 L1200 240 L0 240 Z" fill="var(--mt-far)"/>
+      <path d="M600 216 C710 178 806 112 872 68 L885 61 L897 67 L909 61 L922 68 C990 112 1088 178 1200 206 L1200 240 L600 240 Z" fill="var(--mt)"/>
+      <path d="M840 89 L872 68 L885 61 L897 67 L909 61 L922 68 L955 90 L941 97 L928 87 L914 101 L900 89 L886 103 L872 89 L856 99 Z" fill="var(--snow)"/>
+      <rect x="0" y="214" width="1200" height="26" fill="var(--water)"/>
+      <g stroke="var(--snow)" stroke-width="2" stroke-linecap="round" opacity="0.6">
+        <path d="M700 222 H760 M800 222 H880 M930 222 H1010 M1050 222 H1120 M760 230 H820 M880 230 H960 M1000 230 H1060 M640 230 H690"/>
+      </g>
+      <rect width="1200" height="240" filter="url(#grain)" opacity="0.14"/>
+    </svg>
     <div class="seal" aria-hidden="true">復習</div>
     <div class="htext">
       <h1>Luyện đề Minna 1–50</h1>
