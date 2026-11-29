@@ -67,6 +67,6 @@ Commit và push → Vercel tự deploy. Mở <https://nihongo-4mij.vercel.app> �
 
 ## Lưu ý
 
-- Gói miễn phí của Supabase **tạm dừng project nếu 7 ngày không có ai truy cập**. Khi đó vào trang Supabase bấm **Restore project**, dữ liệu vẫn còn.
+- Gói miễn phí của Supabase **tạm dừng project nếu 7 ngày không có ai truy cập**. Để tránh việc này, trang đã có **Vercel Cron** (file `vercel.json`) tự gọi [`/api/keepalive`](https://nihongo-4mij.vercel.app/api/keepalive) **mỗi ngày lúc 10:00 sáng giờ Việt Nam**; hàm này chỉ đọc thử 1 dòng. Mở đường link đó bất cứ lúc nào để xem Supabase còn hoạt động không (`"ok": true`). Lịch sử các lần chạy xem ở Vercel → project → **Settings → Cron Jobs**. Nếu project vẫn bị tạm dừng, vào Supabase bấm **Restore project**, dữ liệu vẫn còn.
 - Ghi chú trong **chế độ thử** (trước khi kết nối) chỉ nằm trên trình duyệt đã dùng thử, không tự chuyển lên Supabase.
 - Bản xem trong Claude (Artifact) không mở được tab ghi chú; chỉ bản web Vercel mở được.

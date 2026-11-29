@@ -59,6 +59,18 @@ async function supabaseStore() {
     async addNote(session_id, position) { return ok(await sb.from("notes").insert({ session_id, position, title: "" }).select("id,position,title,content_text,updated_at").single()); },
     async updateNote(id, patch) { ok(await sb.from("notes").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", id)); },
     async deleteNote(id) { ok(await sb.from("notes").delete().eq("id", id)); },
+    async exportAll() { return ok(await sb.from("sessions").select("*,notes(*)").order("date").order("created_at")); },
+    // liệt kê mọi ảnh trong kho (ảnh nằm trong thư mục theo ngày: 2026-11-29/<id>.webp)
+    async listImages() {
+      const b = sb.storage.from("note-images"), out = [];
+      const add = (path, f) => out.push({ path, size: f.metadata?.size || 0, created: f.created_at });
+      for (const f of ok(await b.list("", { limit: 1000 }))) {
+        if (f.id) { add(f.name, f); continue; }                      // tệp ở gốc
+        for (const x of ok(await b.list(f.name, { limit: 1000 }))) if (x.id) add(`${f.name}/${x.name}`, x);
+      }
+      return out;
+    },
+    async removeImages(paths) { for (let i = 0; i < paths.length; i += 100) ok(await sb.storage.from("note-images").remove(paths.slice(i, i + 100))); },
     async uploadImage(blob, ext) {
       const path = `${dayKey()}/${uid()}.${ext}`;
       const { error } = await sb.storage.from("note-images").upload(path, blob, { contentType: blob.type, cacheControl: "31536000", upsert: false });
@@ -100,6 +112,9 @@ function demoStore() {
     async addNote(session_id, position) { const d = db(), n = { id: uid(), session_id, position, title: "", content: {}, content_text: "", updated_at: now() }; d.notes.push(n); put(d); const { content, ...rest } = n; return rest; },
     async updateNote(id, patch) { const d = db(); Object.assign(d.notes.find(n => n.id === id) || {}, patch, { updated_at: now() }); put(d); },
     async deleteNote(id) { const d = db(); d.notes = d.notes.filter(n => n.id !== id); put(d); },
+    async exportAll() { const d = db(); return d.sessions.map(s => ({ ...s, notes: d.notes.filter(n => n.session_id === s.id) })); },
+    async listImages() { return []; },            // chế độ thử: ảnh nằm ngay trong nội dung bài, xoá bài là mất theo
+    async removeImages() {},
     async uploadImage(blob) { return await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); }); },
     subscribe() { return () => {}; },
   };
@@ -134,7 +149,7 @@ export async function mount(view, bar, helpers) {
 export function unmount() {
   const c = ctx; if (!c) return;
   if (c.dirty) flush();
-  clearTimeout(c.timer); clearTimeout(c.titleTimer); clearTimeout(c.retry); clearTimeout(c.reloadT);
+  clearTimeout(c.timer); clearTimeout(c.titleTimer); clearTimeout(c.retry); clearTimeout(c.reloadT); clearTimeout(c.cleanT);
   if (c.unsub) c.unsub();
   if (c.editor) c.editor.destroy();
   removeEventListener("online", c.onOnline); removeEventListener("pagehide", c.onLeave);
@@ -143,12 +158,14 @@ export function unmount() {
 
 async function loadLibs() {
   const L = await libsP();
-  // Ảnh có thêm thuộc tính "width" (vd 50%) để giáo viên chỉnh cỡ ảnh ngay trong bài
+  // Ảnh có thuộc tính "size" (s/m/l/full): giới hạn cả bề ngang lẫn chiều cao, giữ đúng tỉ lệ ảnh.
+  // "width" chỉ để đọc ảnh cũ đã chèn trước đây (lưu dạng % bề ngang).
   const SizedImage = L.Image.extend({
     addAttributes() {
       return {
         ...this.parent?.(),
-        width: { default: null, parseHTML: el => el.style.width || null, renderHTML: a => (a.width ? { style: `width:${a.width}` } : {}) },
+        size: { default: null, parseHTML: el => el.getAttribute("data-size"), renderHTML: a => (a.size ? { "data-size": a.size } : {}) },
+        width: { default: null, parseHTML: el => el.style.width || null, renderHTML: a => (a.width && !a.size ? { style: `width:${a.width}` } : {}) },
       };
     },
   });
@@ -181,10 +198,15 @@ async function reload(first) {
   const c = ctx;
   try { c.sessions = await c.store.sessions(); }
   catch (e) {
-    const perm = /permission denied/i.test(e.message || "");
-    c.view.innerHTML = `<div class="card"><h2>Chưa đọc được dữ liệu ghi chú</h2><p class="foot">${perm
+    const m = String(e.message || e);
+    const why = /permission denied/i.test(m)
       ? "Supabase chưa cấp quyền đọc bảng. Chạy file supabase/grants.sql trong SQL Editor của Supabase rồi tải lại trang."
-      : esc(e.message || e)}</p></div>`;
+      : /fetch|network|load failed|timeout/i.test(m) || !navigator.onLine
+        ? "Không kết nối được máy chủ ghi chú. Có thể máy đang mất mạng, mạng đang chặn trang supabase.co, hoặc project Supabase đang tạm dừng (gói miễn phí tự dừng sau 7 ngày không ai truy cập — vào supabase.com bấm Restore)."
+        : "Lỗi từ máy chủ: " + esc(m);
+    c.view.innerHTML = `<div class="card"><h2>Chưa đọc được dữ liệu ghi chú</h2><p class="foot">${why}</p>
+      <div class="actions"><button type="button" class="btn" id="nb-retry">Thử lại</button></div></div>`;
+    document.getElementById("nb-retry").onclick = () => { c.view.innerHTML = `<div class="nb-loading">Đang tải ghi chú…</div>`; reload(true); };
     return;
   }
   if (ctx !== c) return;
@@ -278,11 +300,11 @@ function toolbarHTML() {
     <span class="nb-sep"></span>
     ${b("bullet", "• Danh sách", "Danh sách gạch đầu dòng")}${b("ordered", "1. Danh sách", "Danh sách đánh số")}${b("quote", "❝", "Trích dẫn")}
     <span class="nb-sep"></span>
-    ${b("table", "Bảng", "Chèn bảng 3×3")}${b("row", "+ Hàng", "Thêm hàng dưới")}${b("col", "+ Cột", "Thêm cột bên phải")}${b("deltable", "Xoá bảng", "Xoá bảng đang chọn")}
+    ${b("table", "Bảng", "Chèn bảng 3×3")}${b("row", "+ Hàng", "Thêm hàng bên dưới ô đang chọn")}${b("delrow", "− Hàng", "Xoá hàng đang chọn")}${b("col", "+ Cột", "Thêm cột bên phải ô đang chọn")}${b("delcol", "− Cột", "Xoá cột đang chọn")}${b("deltable", "Xoá bảng", "Xoá cả bảng")}
     <span class="nb-sep"></span>
     ${b("image", "Ảnh", "Chèn ảnh (tự nén trước khi tải lên)")}<input type="file" id="nb-file" accept="image/*" hidden>
     <select class="nb-tsel" id="nb-imgsize" aria-label="Cỡ ảnh đang chọn" title="Bấm vào một ảnh rồi chọn cỡ">
-      <option value="">Cỡ ảnh</option><option value="25%">Nhỏ (25%)</option><option value="40%">Vừa (40%)</option><option value="60%">Lớn (60%)</option><option value="100%">Toàn khổ</option></select>
+      <option value="">Cỡ ảnh</option><option value="s">Nhỏ</option><option value="m">Vừa</option><option value="l">Lớn</option><option value="full">Toàn khổ</option></select>
     ${b("clear", "Xoá định dạng", "Xoá định dạng")}${b("undo", "↶", "Hoàn tác (Ctrl+Z)")}${b("redo", "↷", "Làm lại (Ctrl+Y)")}
     <span class="nb-sep"></span>${listen}
   </div>`;
@@ -307,8 +329,12 @@ function renderBar() {
   const c = ctx; if (!c.bar) return;
   const left = c.teacher ? `<span class="tnote">Đang soạn với tài khoản giáo viên <b>${esc(TEACHER_USERNAME)}</b></span>` : `<span class="tnote">Chế độ xem dành cho học viên</span>`;
   c.bar.innerHTML = `<div class="tleft">${left}</div><div class="tright"><span class="nb-status" id="nb-status" aria-live="polite"></span>
+    ${c.teacher ? `<button type="button" class="tbtn" id="nb-clean" title="Xoá khỏi kho những ảnh không còn nằm trong bài nào">Dọn ảnh thừa</button>
+      <button type="button" class="tbtn" id="nb-backup" title="Tải toàn bộ buổi và bài về máy (tệp JSON)">Sao lưu</button>` : ""}
     <button type="button" class="tbtn" id="nb-auth">${c.teacher ? "Đăng xuất" : "Đăng nhập giáo viên"}</button></div>`;
   c.bar.querySelector("#nb-auth").onclick = () => c.teacher ? signOut() : openLogin();
+  const bk = c.bar.querySelector("#nb-backup"); if (bk) bk.onclick = backup;
+  const cl = c.bar.querySelector("#nb-clean"); if (cl) cl.onclick = () => cleanImages(cl);
   setSave(c.save);
 }
 
@@ -434,12 +460,12 @@ async function insertImage(file) {
   const c = ctx;
   try {
     setSave("upload");
-    const { blob, ext, w } = await compressImage(file);
+    const { blob, ext, w, h } = await compressImage(file);
     const url = await c.store.uploadImage(blob, ext);
     if (ctx !== c || !c.editor) return;
-    // cỡ mặc định: ảnh nhỏ giữ đúng cỡ thật, ảnh lớn chiếm 60% bề ngang trang
-    const width = w < 520 ? `${w}px` : "60%";
-    c.editor.chain().focus().setImage({ src: url, alt: file.name || "Ảnh ghi chú", width }).createParagraphNear().run();
+    // cỡ mặc định "Vừa" (khung 420px); ảnh vốn nhỏ hơn khung thì giữ cỡ thật
+    const size = Math.max(w, h) <= 420 ? null : "m";
+    c.editor.chain().focus().setImage({ src: url, alt: file.name || "Ảnh ghi chú", size }).createParagraphNear().run();
     toast(`Đã chèn ảnh (đã nén còn ${Math.max(1, Math.round(blob.size / 1024))} KB).`);
   } catch (e) { setSave("error", "Chưa tải được ảnh"); toast("Chưa tải được ảnh: " + (e.message || e)); }
 }
@@ -451,6 +477,7 @@ function bindToolbar() {
     bold: () => ed().toggleBold().run(), italic: () => ed().toggleItalic().run(), underline: () => ed().toggleUnderline().run(), strike: () => ed().toggleStrike().run(),
     bullet: () => ed().toggleBulletList().run(), ordered: () => ed().toggleOrderedList().run(), quote: () => ed().toggleBlockquote().run(),
     table: () => ed().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(), row: () => ed().addRowAfter().run(), col: () => ed().addColumnAfter().run(), deltable: () => ed().deleteTable().run(),
+    delrow: () => ed().deleteRow().run(), delcol: () => ed().deleteColumn().run(),
     image: () => document.getElementById("nb-file").click(),
     clear: () => ed().unsetAllMarks().clearNodes().run(), undo: () => ed().undo().run(), redo: () => ed().redo().run(),
     say: () => {
@@ -467,7 +494,7 @@ function bindToolbar() {
   const mark = document.getElementById("nb-mark");
   if (mark) mark.onchange = () => { mark.value ? ed().setHighlight({ color: mark.value }).run() : ed().unsetHighlight().run(); };
   const size = document.getElementById("nb-imgsize");
-  if (size) size.onchange = () => { if (size.value) c.editor.chain().focus().updateAttributes("image", { width: size.value }).run(); };
+  if (size) size.onchange = () => { if (size.value) c.editor.chain().focus().updateAttributes("image", { size: size.value, width: null }).run(); };
   const file = document.getElementById("nb-file");
   if (file) file.onchange = () => { [...file.files].forEach(insertImage); file.value = ""; };
 }
@@ -479,11 +506,11 @@ function syncToolbar() {
     bullet: e.isActive("bulletList"), ordered: e.isActive("orderedList"), quote: e.isActive("blockquote") };
   tb.querySelectorAll("[data-cmd]").forEach(b => { if (b.dataset.cmd in act) b.setAttribute("aria-pressed", String(act[b.dataset.cmd])); });
   const inTable = e.isActive("table");
-  ["row", "col", "deltable"].forEach(k => { const b = tb.querySelector(`[data-cmd="${k}"]`); if (b) b.disabled = !inTable; });
+  ["row", "col", "delrow", "delcol", "deltable"].forEach(k => { const b = tb.querySelector(`[data-cmd="${k}"]`); if (b) b.disabled = !inTable; });
   const ud = { undo: e.can().undo(), redo: e.can().redo() };
   Object.entries(ud).forEach(([k, v]) => { const b = tb.querySelector(`[data-cmd="${k}"]`); if (b) b.disabled = !v; });
   const size = document.getElementById("nb-imgsize");
-  if (size) { const img = e.isActive("image"); size.disabled = !img; const wv = img ? e.getAttributes("image").width || "" : ""; size.value = [...size.options].some(o => o.value === wv) ? wv : ""; }
+  if (size) { const img = e.isActive("image"); size.disabled = !img; const sv = img ? e.getAttributes("image").size || "" : ""; size.value = [...size.options].some(o => o.value === sv) ? sv : ""; }
   const block = document.getElementById("nb-block");
   if (block) block.value = [1, 2, 3].find(l => e.isActive("heading", { level: l })) ? String([1, 2, 3].find(l => e.isActive("heading", { level: l }))) : "p";
   const color = document.getElementById("nb-color");
@@ -568,6 +595,61 @@ async function signOut() {
   const c = ctx; await flush(); await c.store.signOut(); c.teacher = false; await reload(); toast("Đã đăng xuất.");
 }
 
+// Sao lưu: tải toàn bộ buổi + bài (kể cả nội dung, link ảnh) về máy dưới dạng một tệp JSON.
+// Ảnh nằm trong kho Supabase; tệp sao lưu giữ đường link tới ảnh.
+async function backup() {
+  const c = ctx;
+  try {
+    await flush();
+    const sessions = await c.store.exportAll();
+    const data = { app: "Luyện đề Minna 1–36 · Ghi chú buổi học", exported_at: new Date().toISOString(), sessions };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: `ghi-chu-buoi-hoc-${dayKey()}.json` });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    const nNotes = sessions.reduce((k, s) => k + (s.notes?.length || 0), 0);
+    toast(`Đã tải bản sao lưu: ${sessions.length} buổi, ${nNotes} bài.`);
+  } catch (e) { toast("Chưa sao lưu được: " + (e.message || e)); }
+}
+
+// Dọn ảnh thừa: ảnh đã xoá khỏi bài, hoặc thuộc bài/buổi đã xoá, vẫn nằm trong kho Supabase.
+// Bấm lần 1: đếm ảnh thừa. Bấm lần 2 (trong 15 giây): xoá. Bỏ qua ảnh mới tải lên trong 10 phút gần nhất.
+const fmtSize = b => !b ? "0 KB" : b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+async function cleanImages(btn) {
+  const c = ctx; if (!c) return;
+  const reset = () => { c.pendingClean = null; if (btn.isConnected) { btn.textContent = "Dọn ảnh thừa"; btn.classList.remove("nb-danger"); } };
+  try {
+    if (!c.pendingClean) {
+      btn.disabled = true; btn.textContent = "Đang kiểm tra…";
+      await flush();
+      const [files, sessions] = await Promise.all([c.store.listImages(), c.store.exportAll()]);
+      const used = new Set();
+      const walk = n => {
+        if (!n) return;
+        if (n.type === "image" && n.attrs?.src) { const p = String(n.attrs.src).split("/note-images/")[1]; if (p) used.add(decodeURIComponent(p.split("?")[0])); }
+        (n.content || []).forEach(walk);
+      };
+      sessions.forEach(s => (s.notes || []).forEach(n => walk(n.content)));
+      const cutoff = Date.now() - 10 * 60 * 1000;
+      const orphans = files.filter(f => !used.has(f.path) && (!f.created || new Date(f.created).getTime() < cutoff));
+      const total = files.reduce((a, f) => a + f.size, 0);
+      btn.disabled = false;
+      if (!orphans.length) { reset(); toast(`Không có ảnh thừa. Kho đang có ${files.length} ảnh, tổng ${fmtSize(total)}.`); return; }
+      const size = orphans.reduce((a, f) => a + f.size, 0);
+      c.pendingClean = orphans;
+      btn.textContent = `Xoá ${orphans.length} ảnh thừa (${fmtSize(size)})?`; btn.classList.add("nb-danger");
+      toast(`Có ${orphans.length}/${files.length} ảnh không còn dùng trong bài nào. Bấm lần nữa để xoá vĩnh viễn.`);
+      clearTimeout(c.cleanT); c.cleanT = setTimeout(reset, 15000);
+      return;
+    }
+    const list = c.pendingClean; clearTimeout(c.cleanT);
+    btn.disabled = true; btn.textContent = "Đang xoá…";
+    await c.store.removeImages(list.map(f => f.path));
+    btn.disabled = false; reset();
+    toast(`Đã xoá ${list.length} ảnh thừa, giải phóng ${fmtSize(list.reduce((a, f) => a + f.size, 0))}.`);
+  } catch (e) { btn.disabled = false; reset(); toast("Chưa dọn được ảnh: " + (e.message || e)); }
+}
+
 function toast(msg) { ctx?.h.toast ? ctx.h.toast(msg) : console.log(msg); }
 
 // ---------- giao diện (CSS dùng token màu của trang chính) ----------
@@ -628,8 +710,12 @@ function injectStyle() {
 .nb-doc > :first-child { margin-top: 0; }
 .nb-doc p { margin: 0 0 10px; } .nb-doc ul, .nb-doc ol { padding-left: 1.5em; margin: 0 0 10px; } .nb-doc li { margin: 2px 0; }
 .nb-doc blockquote { margin: 10px 0; padding: 6px 16px; border-left: 3px solid var(--accent); color: var(--muted); }
-/* ảnh: căn giữa, bo nhẹ, không méo; cỡ do giáo viên chọn (mặc định 60% bề ngang) */
-.nb-doc img { display: block; max-width: 100%; height: auto; margin: 14px auto; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+/* ảnh: căn giữa, bo nhẹ, giữ tỉ lệ. Cỡ = khung vuông tối đa (ảnh dọc bị giới hạn theo chiều cao, ảnh ngang theo bề ngang) */
+.nb-doc img { display: block; width: auto; height: auto; max-width: 100%; margin: 14px auto; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.nb-doc img[data-size="s"] { max-width: min(220px, 100%); max-height: 220px; }
+.nb-doc img[data-size="m"] { max-width: min(420px, 100%); max-height: 420px; }
+.nb-doc img[data-size="l"] { max-width: min(680px, 100%); max-height: 680px; }
+.nb-doc img[data-size="full"] { width: 100%; max-height: none; }
 .nb-doc img.ProseMirror-selectednode { outline: 2px solid var(--accent); outline-offset: 3px; }
 .nb-doc table { border-collapse: collapse; width: 100%; margin: 8px 0; table-layout: fixed; }
 .nb-doc td, .nb-doc th { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
@@ -660,7 +746,7 @@ function injectStyle() {
   .nb-ssel { display: block; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
   .nb-main { padding: 16px 14px; }
   .nb-doc { padding: 16px 14px 24px; font-size: 1.05rem; min-height: 50vh; }
-  .nb-doc img { width: auto !important; max-width: 100%; }
+  .nb-doc img[style] { width: auto !important; }
 }`;
   document.head.appendChild(st);
 }
