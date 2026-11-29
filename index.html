@@ -29,17 +29,18 @@ img { max-width: 100%; }
   --ok-soft: #DFF1E8;
   --bad: #B3322E;
   --bad-soft: #F8E2E0;
+  --flame: #D2612A;
   --font-ui: "Be Vietnam Pro", "Zen Kaku Gothic New", system-ui, sans-serif;
   --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0F131C; --surface: #172030; --fg: #E7EBF5; --muted: #9AA4BD; --line: #2A3448;
   --accent: #91A9F2; --accent-soft: #1F2A47; --on-accent: #0F131C;
-  --ok: #5CC69A; --ok-soft: #13332A; --bad: #F08883; --bad-soft: #3B1D1E; color-scheme: dark } }
+  --ok: #5CC69A; --ok-soft: #13332A; --bad: #F08883; --bad-soft: #3B1D1E; --flame: #F2995C; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0F131C; --surface: #172030; --fg: #E7EBF5; --muted: #9AA4BD; --line: #2A3448;
   --accent: #91A9F2; --accent-soft: #1F2A47; --on-accent: #0F131C;
-  --ok: #5CC69A; --ok-soft: #13332A; --bad: #F08883; --bad-soft: #3B1D1E; color-scheme: dark }
+  --ok: #5CC69A; --ok-soft: #13332A; --bad: #F08883; --bad-soft: #3B1D1E; --flame: #F2995C; color-scheme: dark }
 
 body { background: var(--bg); color: var(--fg); font-family: var(--font-ui); font-size: 15px; line-height: 1.55; }
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 56px;
@@ -161,6 +162,43 @@ h2 { margin: 0; font-size: 1rem; }
 .search { font: inherit; flex: 1 1 240px; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 [hidden] { display: none !important; }
+/* thời gian học, mục tiêu, streak */
+.studybar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+@media (max-width: 560px) { .studybar { grid-template-columns: auto minmax(0, 1fr) auto; } .studybar #sb-toggle { grid-column: 1 / -1; justify-self: start; } }
+.sb-ring { width: 44px; height: 44px; transform: rotate(-90deg); }
+.sb-ring circle { fill: none; stroke-width: 5; }
+.sb-track { stroke: var(--accent-soft); }
+.sb-prog { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; transition: stroke-dashoffset .4s ease; }
+.studybar.done .sb-prog { stroke: var(--ok); }
+.sb-today { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.sb-today b { font-size: 1.15rem; }
+.sb-sub { font-size: 0.78rem; color: var(--muted); }
+.sb-streak { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sb-streak svg { width: 20px; height: 20px; fill: var(--line); }
+.sb-streak.on { color: var(--fg); }
+.sb-streak.on svg { fill: var(--flame); }
+.sb-streak b { font-size: 1.05rem; }
+.sb-panel { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.sb-h { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.sb-custom { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+.sb-custom input { font: inherit; width: 4.5em; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.sb-chart { position: relative; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; height: 120px; padding-bottom: 18px; }
+.sb-col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.sb-col span { position: absolute; bottom: -18px; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sb-bar { width: 100%; max-width: 22px; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--line); }
+.sb-bar.met { background: var(--ok); }
+.sb-bar.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sb-goalline { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--accent); z-index: 1; pointer-events: none; }
+.sb-goalline span { position: absolute; right: 0; top: -16px; font-size: 0.68rem; color: var(--accent); background: var(--surface); padding: 0 3px; }
+.sb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0; }
+.sb-stats dt { font-size: 0.75rem; color: var(--muted); }
+.sb-stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sb-panel .hint, .sheet > .hint, .sheet > p.hint { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.q .say.wide { height: 44px; padding: 0 18px; font-size: 1rem; font-family: var(--font-ui); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 20;
+  background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; max-width: calc(100% - 32px); box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
+@media (prefers-reduced-motion: reduce) { .sb-prog { transition: none; } }
 .btn:disabled { opacity: 0.4; cursor: default; }
 /* kanji */
 .kfont { font-family: "Klee One", var(--font-jp); font-weight: 600; }
@@ -240,6 +278,16 @@ h2 { margin: 0; font-size: 1rem; }
     <p class="sub">Chọn tuần theo kế hoạch ôn tập, đọc lý thuyết và từ vựng, rồi làm trắc nghiệm. Câu sai được lưu lại để ôn riêng.</p>
   </header>
 
+  <section class="studybar" id="studybar" aria-label="Thời gian học hôm nay">
+    <svg class="sb-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="sb-track" cx="22" cy="22" r="18"/><circle class="sb-prog" id="sb-prog" cx="22" cy="22" r="18"/></svg>
+    <div class="sb-main"><div class="sb-today" id="sb-today"><b>0</b>/30 phút hôm nay</div><div class="sb-sub" id="sb-sub">0 câu đã làm</div></div>
+    <div class="sb-streak" id="sb-streak" title="Số ngày liên tiếp học đủ mục tiêu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.2 4-3.5 5.5-3.5 10a3.5 3.5 0 0 0 7 0c0-1.3-.5-2.4-1.2-3.4 3.2 1.2 5.2 4.3 5.2 7.4A7.5 7.5 0 0 1 4.5 16c0-6.4 7.5-8.2 7.5-14z"/></svg>
+      <span><b id="sb-n">0</b> ngày liên tiếp</span></div>
+    <button class="btn ghost sm" id="sb-toggle" aria-expanded="false" aria-controls="sb-panel">Mục tiêu &amp; lịch sử</button>
+    <div class="sb-panel" id="sb-panel" hidden></div>
+  </section>
+
   <nav class="modes" id="weeks" aria-label="Chọn tuần"></nav>
   <div class="tabs" id="tabs" role="tablist" aria-label="Phần ôn tập"></div>
   <nav class="modes sub" id="sub" aria-label="Chọn mục" hidden></nav>
@@ -247,6 +295,7 @@ h2 { margin: 0; font-size: 1rem; }
   <main id="view" aria-live="polite"></main>
 
   <p class="foot" id="foot"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </div>
 
 <script>
@@ -1130,8 +1179,9 @@ const ui = Object.assign({ week: "1", tab: "theory", hideJp: false, hideVi: fals
 if (!["N5", "N4"].includes(ui.kl)) ui.kl = "N5";
 if (!["list", "rad", "quiz", "write"].includes(ui.km)) ui.km = "list";
 if (!["all", "hv", "read", "word", "bo"].includes(ui.kqt)) ui.kqt = "all";
+if (!["read", "listen"].includes(ui.qvm)) ui.qvm = "read";
 if (!["1","2","3","4","5","6","all"].includes(ui.week)) ui.week = "1";
-const saveUI = () => save(UIKEY, { week: ui.week, tab: ui.tab, hideJp: ui.hideJp, hideVi: ui.hideVi, slow: ui.slow, kl: ui.kl, kg: ui.kg, km: ui.km, kguide: ui.kguide, khide: ui.khide, kqt: ui.kqt });
+const saveUI = () => save(UIKEY, { week: ui.week, tab: ui.tab, hideJp: ui.hideJp, hideVi: ui.hideVi, slow: ui.slow, kl: ui.kl, kg: ui.kg, km: ui.km, kguide: ui.kguide, khide: ui.khide, kqt: ui.kqt, qvm: ui.qvm });
 let S = null; // quiz session
 
 const $weeks = document.getElementById("weeks"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
@@ -1203,6 +1253,7 @@ function go() {
   else if (ui.tab === "vocab") renderVocab();
   else if (ui.tab === "ref") renderRef();
   else if (ui.tab === "kanji") renderKanji();
+  else if (ui.tab === "qv") renderVocabQuiz();
   else startQuiz();
   $foot.innerHTML = ui.tab.startsWith("q") || ui.tab === "wrong"
     ? "Phím tắt: <b>1–4</b> chọn đáp án · <b>Enter</b> sang câu tiếp. Câu sai chỉ lưu trên trình duyệt này."
@@ -1514,7 +1565,8 @@ function buildList() {
   }
   const words = selLessons().flatMap(l => VOCAB[l]);
   // một bài: hỏi hết các từ của bài; cả tuần / tất cả: 20 từ ngẫu nhiên
-  return (ui.lesson ? shuffle(words) : shuffle(words).slice(0, 20)).map(v => vocabQ(v));
+  const make = ui.qvm === "listen" ? listenQ : vocabQ;
+  return (ui.lesson ? shuffle(words) : shuffle(words).slice(0, 20)).map(v => make(v));
 }
 function startQuiz() {
   S = { list: buildList(), i: 0, score: 0, done: false, misses: [] };
@@ -1531,6 +1583,7 @@ function grade(ok) {
   const q = S.list[S.i];
   S.answered = true; S.ok = ok;
   if (ok) { S.score++; wrongSet.delete(q.id); } else { S.misses.push(q); wrongSet.add(q.id); }
+  studyCount(ok);
   saveWrong(); renderNav(); render();
   const nb = document.getElementById("next"); if (nb) nb.focus();
 }
@@ -1576,13 +1629,15 @@ function render() {
     <div class="meta"><span class="tag">${quizTitle()}</span><span>Câu ${S.i + 1}/${n} · Đúng ${S.score}</span></div>
     <div class="bar"><i style="width:${(S.i / n) * 100}%"></i></div>
     <p class="qtype">${qtype}</p>
-    <p class="q ${q.t === "od" || q.qvi ? "vi" : ""}">${qHTML(q, S.answered)}${q.kind === "v" && q.ovi ? " " + spk(q.say) : ""}</p>
+    <p class="q ${q.t === "od" || q.qvi ? "vi" : ""}">${qHTML(q, S.answered)}${q.kind === "v" && q.ovi && !q.listen ? " " + spk(q.say) : ""}</p>
     ${body}${fb}
     <div class="actions">${actions}</div></div>`;
   $h.querySelectorAll(".opt").forEach(b => b.onclick = () => pickOpt(+b.dataset.k));
   $h.querySelectorAll("[data-pool]").forEach(b => b.onclick = () => { S.line.push(S.pool.splice(+b.dataset.pool, 1)[0]); render(); });
   $h.querySelectorAll("[data-line]").forEach(b => b.onclick = () => { S.pool.push(S.line.splice(+b.dataset.line, 1)[0]); render(); });
   const nb = document.getElementById("next"); if (nb) nb.onclick = next;
+  // câu luyện nghe: tự đọc một lần khi câu vừa hiện ra
+  if (q.listen && !S.answered && S.played !== S.i) { S.played = S.i; setTimeout(() => say(q.say, $h.querySelector(".q .say")), 150); }
   const sk = document.getElementById("skip"); if (sk) sk.onclick = () => { S.pick = -1; grade(false); };
   const ck = document.getElementById("check"); if (ck) ck.onclick = checkOrder;
 }
@@ -1613,9 +1668,134 @@ function renderResult() {
 document.addEventListener("keydown", e => {
   if (!S || e.target.closest("input, textarea")) return;
   const q = S.list[S.i];
+  if (!S.done && q && q.listen && (e.key === "r" || e.key === "R")) { say(q.say, host().querySelector(".q .say")); e.preventDefault(); return; }
   if (!S.done && q && !S.answered && q.t === "mc" && /^[1-4]$/.test(e.key)) { pickOpt(+e.key - 1); e.preventDefault(); }
   else if (e.key === "Enter" && S.answered && !S.done && e.target.id !== "next") { next(); e.preventDefault(); }
 });
+
+// =============== LUYỆN NGHE TỪ VỰNG ===============
+// nghe → chọn nghĩa (lm) hoặc nghe → chọn từ đã nghe (lw)
+function listenQ(v, dir) {
+  dir = dir || (Math.random() < 0.5 ? "lm" : "lw");
+  const sayOf = x => x.r || x.w;
+  const pool = shuffle(lessonsOf(String(weekOf(v.l))).flatMap(l => VOCAB[l]).filter(x => x.id !== v.id));
+  const key = dir === "lm" ? (x => x.m) : sayOf;
+  const ds = pick3(pool, key, [key(v)]);
+  return {
+    t: "mc", kind: "v", listen: true, id: v.id, l: v.l, a: 0, say: sayOf(v),
+    e: `${v.w}${v.r ? "（" + v.r + "）" : ""} = ${v.m}`,
+    q: spk(sayOf(v), "Nghe lại"),
+    qt: dir === "lm" ? "Nghe và chọn nghĩa đúng" : "Nghe và chọn từ bạn vừa nghe",
+    o: [v, ...ds].map(x => dir === "lm" ? x.m : sayOf(x)), ovi: dir === "lm",
+  };
+}
+function renderVocabQuiz() {
+  const noVoice = TTS.ok && !TTS.voice ? " Chưa tìm thấy giọng tiếng Nhật trên trình duyệt này; hãy dùng Chrome hoặc Edge." : !TTS.ok ? " Trình duyệt này không hỗ trợ đọc." : "";
+  $view.innerHTML = `<div class="sheet">
+    <div class="modes">${[["read", "Đọc chữ"], ["listen", "Luyện nghe"]].map(([id, l]) => `<button class="chip sm" id="qvm-${id}" data-qvm="${id}" aria-pressed="${ui.qvm === id}">${l}</button>`).join("")}
+      ${ui.qvm === "listen" ? `<button class="chip sm" id="qv-slow" aria-pressed="${!!ui.slow}">Đọc chậm</button>` : ""}</div>
+    ${ui.qvm === "listen" ? `<p class="hint">Trang tự đọc từ khi câu hiện ra, không hiện chữ. Bấm “Nghe lại” hoặc phím <b>R</b> để nghe lần nữa.${noVoice}</p>` : ""}
+    <div id="qhost"></div></div>`;
+  $view.querySelectorAll("[data-qvm]").forEach(b => b.onclick = () => { ui.qvm = b.dataset.qvm; saveUI(); go(); });
+  const sl = document.getElementById("qv-slow"); if (sl) sl.onclick = () => { ui.slow = !ui.slow; saveUI(); sl.setAttribute("aria-pressed", String(ui.slow)); };
+  startQuiz();
+}
+
+// =============== THỜI GIAN HỌC, MỤC TIÊU, STREAK ===============
+// Chỉ đếm khi trang đang hiển thị và có thao tác trong 2 phút gần nhất. Lưu trên trình duyệt này.
+const STKEY = "minna36-study", IDLE_MS = 120000;
+const study = Object.assign({ goal: 30, days: {} }, load(STKEY, {}));
+if (!(study.goal >= 5 && study.goal <= 240)) study.goal = 30;
+if (!study.days || typeof study.days !== "object") study.days = {};
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const todayRec = () => { const k = dayKey(); return study.days[k] || (study.days[k] = { s: 0, q: 0, c: 0, g: study.goal }); };
+const met = d => !!d && d.s >= (d.g || study.goal) * 60;
+const saveStudy = () => save(STKEY, study);
+const fmtMin = s => { const m = Math.floor(s / 60); return m >= 60 ? `${Math.floor(m / 60)} giờ ${m % 60} phút` : `${m} phút`; };
+function streakInfo() {
+  const d = new Date(); let n = 0;
+  if (!met(study.days[dayKey(d)])) d.setDate(d.getDate() - 1);   // hôm nay chưa đạt thì chuỗi tính đến hôm qua
+  while (met(study.days[dayKey(d)])) { n++; d.setDate(d.getDate() - 1); }
+  let best = 0, run = 0, prev = null;
+  for (const k of Object.keys(study.days).sort()) {
+    if (!met(study.days[k])) { run = 0; prev = null; continue; }
+    run = prev && (new Date(k + "T12:00") - new Date(prev + "T12:00")) / 864e5 === 1 ? run + 1 : 1;
+    best = Math.max(best, run); prev = k;
+  }
+  return { n, best: Math.max(best, n) };
+}
+let lastAct = Date.now();
+["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+const isActive = () => !document.hidden && Date.now() - lastAct < IDLE_MS;
+function studyCount(ok) { const d = todayRec(); d.q++; if (ok) d.c++; lastAct = Date.now(); saveStudy(); renderStudyBar(); }
+
+const $toast = document.getElementById("toast");
+let toastTimer = null;
+function toast(msg) { $toast.textContent = msg; $toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $toast.hidden = true; }, 5000); }
+
+const RING = 2 * Math.PI * 18;
+function renderStudyBar() {
+  const d = todayRec(), goalS = study.goal * 60, p = Math.min(1, d.s / goalS), st = streakInfo();
+  document.getElementById("sb-prog").style.strokeDashoffset = String(RING * (1 - p));
+  document.getElementById("studybar").classList.toggle("done", met(d));
+  document.getElementById("sb-today").innerHTML = `<b>${Math.floor(d.s / 60)}</b>/${study.goal} phút hôm nay`;
+  document.getElementById("sb-sub").textContent = `${d.q} câu đã làm · ${met(d) ? "Đã đạt mục tiêu" : isActive() ? "Đang đếm giờ" : "Tạm dừng (không thao tác)"}`;
+  document.getElementById("sb-n").textContent = st.n;
+  document.getElementById("sb-streak").classList.toggle("on", st.n > 0);
+}
+function renderPanel() {
+  const panel = document.getElementById("sb-panel");
+  const days = [];
+  for (let i = 13; i >= 0; i--) { const dt = new Date(); dt.setDate(dt.getDate() - i); const k = dayKey(dt); days.push({ k, dt, r: study.days[k] || { s: 0, q: 0, c: 0, g: study.goal } }); }
+  const max = Math.max(study.goal * 60, ...days.map(x => x.r.s));
+  const total = days.reduce((a, x) => a + x.r.s, 0), metN = days.filter(x => met(x.r)).length, st = streakInfo(), t = todayRec();
+  panel.innerHTML = `
+    <div class="sb-goal"><span class="sb-h">Mục tiêu mỗi ngày</span>
+      <div class="modes">${[15, 20, 30, 45, 60].map(m => `<button class="chip sm" data-goal="${m}" aria-pressed="${study.goal === m}">${m} phút</button>`).join("")}
+        <label class="sb-custom">Khác <input id="sb-goal" type="number" min="5" max="240" step="5" value="${study.goal}" inputmode="numeric"> phút</label></div></div>
+    <div><span class="sb-h">14 ngày gần đây</span>
+      <div class="sb-chart" role="img" aria-label="Số phút học 14 ngày gần đây">
+        <div class="sb-goalline" style="bottom:${(study.goal * 60 / max) * 100}%"><span>${study.goal}′</span></div>
+        ${days.map(x => `<div class="sb-col" title="${x.dt.getDate()}/${x.dt.getMonth() + 1}: ${fmtMin(x.r.s)} · ${x.r.q} câu">
+          <div class="sb-bar${met(x.r) ? " met" : ""}${x.k === dayKey() ? " today" : ""}" style="height:${(x.r.s / max) * 100}%"></div>
+          <span>${x.dt.getDate()}</span></div>`).join("")}
+      </div></div>
+    <dl class="sb-stats">
+      <div><dt>Hôm nay</dt><dd>${fmtMin(t.s)} · ${t.q} câu${t.q ? ` (${Math.round(t.c / t.q * 100)}% đúng)` : ""}</dd></div>
+      <div><dt>Chuỗi hiện tại</dt><dd>${st.n} ngày</dd></div>
+      <div><dt>Chuỗi dài nhất</dt><dd>${st.best} ngày</dd></div>
+      <div><dt>14 ngày qua</dt><dd>${fmtMin(total)} · đạt ${metN}/14 ngày</dd></div>
+    </dl>
+    <p class="hint">Chỉ đếm khi trang đang mở và bạn có thao tác trong 2 phút gần nhất. Chuỗi ngày tăng khi bạn học đủ mục tiêu trong ngày. Dữ liệu lưu trên trình duyệt này.</p>`;
+  panel.querySelectorAll("[data-goal]").forEach(b => b.onclick = () => setGoal(+b.dataset.goal));
+  const inp = document.getElementById("sb-goal");
+  inp.onchange = () => setGoal(Math.round(+inp.value));
+}
+function setGoal(m) {
+  if (!(m >= 5 && m <= 240)) { toast("Mục tiêu cần từ 5 đến 240 phút."); renderPanel(); return; }
+  study.goal = m; todayRec().g = m; saveStudy(); renderPanel(); renderStudyBar();
+  toast(`Mục tiêu mới: ${m} phút mỗi ngày.`);
+}
+document.getElementById("sb-toggle").onclick = () => {
+  const panel = document.getElementById("sb-panel"), btn = document.getElementById("sb-toggle");
+  panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", String(!panel.hidden));
+  if (!panel.hidden) renderPanel();
+};
+let lastMin = -1;
+setInterval(() => {
+  if (isActive()) {
+    const d = todayRec(), was = met(d);
+    d.s++; d.g = study.goal;
+    if (!was && met(d)) { saveStudy(); toast(`Đã học đủ ${study.goal} phút hôm nay. Chuỗi ngày: ${streakInfo().n}.`); }
+    if (d.s % 15 === 0) saveStudy();
+  }
+  renderStudyBar();
+  const m = Math.floor(todayRec().s / 60);
+  if (m !== lastMin) { lastMin = m; if (!document.getElementById("sb-panel").hidden) renderPanel(); }
+}, 1000);
+document.addEventListener("visibilitychange", () => { if (document.hidden) saveStudy(); else lastAct = Date.now(); });
+addEventListener("pagehide", saveStudy);
+renderStudyBar();
 
 go();
 </script>
