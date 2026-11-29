@@ -162,6 +162,25 @@ h2 { margin: 0; font-size: 1rem; }
 .search { font: inherit; flex: 1 1 240px; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 [hidden] { display: none !important; }
+/* thanh công cụ dùng chung: ngay dưới hàng tab, cùng vị trí ở mọi tab */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 44px; margin-top: -8px; }
+.toolbar:empty { display: none; }
+.tleft, .tright { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.tsel { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); min-width: 0; }
+.tsel span { font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.72rem; }
+.tsel select { font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 7px 30px 7px 12px; max-width: min(78vw, 340px); cursor: pointer; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+.tsel select:hover { border-color: var(--accent); }
+.tsel select:focus-visible, .seg button:focus-visible, .tbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 0.86rem; font-weight: 500; border: 0; background: none; color: var(--muted); padding: 5px 12px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.seg button:hover { color: var(--fg); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.tbtn { font: inherit; font-size: 0.86rem; font-weight: 500; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.tbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.tnote { font-size: 0.88rem; color: var(--muted); }
 /* thời gian học, mục tiêu, streak */
 .studybar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px 14px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
@@ -288,9 +307,8 @@ h2 { margin: 0; font-size: 1rem; }
     <div class="sb-panel" id="sb-panel" hidden></div>
   </section>
 
-  <nav class="modes" id="weeks" aria-label="Chọn tuần"></nav>
   <div class="tabs" id="tabs" role="tablist" aria-label="Phần ôn tập"></div>
-  <nav class="modes sub" id="sub" aria-label="Chọn mục" hidden></nav>
+  <div class="toolbar" id="toolbar" role="toolbar" aria-label="Chọn phạm vi và chế độ"></div>
 
   <main id="view" aria-live="polite"></main>
 
@@ -1184,43 +1202,63 @@ if (!["1","2","3","4","5","6","all"].includes(ui.week)) ui.week = "1";
 const saveUI = () => save(UIKEY, { week: ui.week, tab: ui.tab, hideJp: ui.hideJp, hideVi: ui.hideVi, slow: ui.slow, kl: ui.kl, kg: ui.kg, km: ui.km, kguide: ui.kguide, khide: ui.khide, kqt: ui.kqt, qvm: ui.qvm });
 let S = null; // quiz session
 
-const $weeks = document.getElementById("weeks"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
+const $bar = document.getElementById("toolbar"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
 const TABS = [["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"]];
-const $sub = document.getElementById("sub");
 ui.lesson = ""; if (!["p", "f", "t"].includes(ui.ref)) ui.ref = "p";
-const GLOBAL_TABS = ["ref", "kanji", "wrong"];
+const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
 
 function renderNav() {
-  const ws = Object.keys(WEEKS).map(w => ({ id: w, label: "Tuần " + w, sm: WEEKS[w].name }));
-  ws.push({ id: "all", label: "Cả 36 bài", sm: "" });
-  $weeks.hidden = GLOBAL_TABS.includes(ui.tab);
-  $weeks.innerHTML = ws.map(w => `<button class="chip" id="week-${w.id}" data-week="${w.id}" aria-pressed="${ui.week === w.id}">${w.label}${w.sm ? ` <small>${w.sm}</small>` : ""}</button>`).join("");
   $tabs.innerHTML = TABS.map(([id, label]) => `<button class="tab" role="tab" id="tab-${id}" data-tab="${id}" aria-selected="${ui.tab === id}">${label}${id === "wrong" && wrongSet.size ? ` <span class="n">${wrongSet.size}</span>` : ""}</button>`).join("");
-  renderSub();
+  renderToolbar();
 }
-function renderSub() {
-  let items = null, cur = "";
+// Thanh công cụ dùng chung cho mọi tab: bên trái chọn phạm vi (tuần/bài, cấp độ/bài), bên phải chọn chế độ.
+const tSel = (id, label, items, cur) => `<label class="tsel" for="${id}"><span>${label}</span><select id="${id}">${items.map(([v, l]) => `<option value="${v}"${String(v) === String(cur) ? " selected" : ""}>${l}</option>`).join("")}</select></label>`;
+const tSeg = (key, label, items, cur) => `<div class="seg" role="group" aria-label="${label}">${items.map(([v, l]) => `<button type="button" id="${key}-${v}" data-${key}="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
+function renderToolbar() {
+  let left = "", right = "";
   if (LESSON_TABS.includes(ui.tab)) {
-    const ls = lessonsOf(ui.week);
     const quiz = ui.tab === "qg" || ui.tab === "qv";
-    const count = l => ui.tab === "qg" ? GALL.filter(q => q.l === l).length + " câu" : ui.tab === "theory" ? "" : VOCAB[l].length + " từ";
-    items = [{ id: "", label: ui.week === "all" ? "Tất cả 36 bài" : "Cả tuần", sm: quiz ? "20 câu ngẫu nhiên" : "" }]
-      .concat(ls.map(l => ({ id: String(l), label: "Bài " + l, sm: count(l) })));
-    cur = ui.lesson;
+    const weeks = Object.keys(WEEKS).map(w => [w, `Tuần ${w} · ${WEEKS[w].name}`]).concat([["all", "Cả 36 bài"]]);
+    const count = l => ui.tab === "qg" ? ` · ${GALL.filter(q => q.l === l).length} câu` : ui.tab === "theory" ? "" : ` · ${VOCAB[l].length} từ`;
+    const first = (ui.week === "all" ? "Tất cả 36 bài" : "Cả tuần") + (quiz ? " · 20 câu ngẫu nhiên" : "");
+    left = tSel("t-week", "Tuần", weeks, ui.week) + tSel("t-lesson", "Bài", [["", first]].concat(lessonsOf(ui.week).map(l => [String(l), `Bài ${l}${count(l)}`])), ui.lesson);
+    if (ui.tab === "qv") right = tSeg("qvm", "Dạng quiz", [["read", "Đọc chữ"], ["listen", "Luyện nghe"]], ui.qvm)
+      + (ui.qvm === "listen" ? `<button type="button" class="tbtn" id="t-slow" aria-pressed="${!!ui.slow}">Đọc chậm</button>` : "");
   } else if (ui.tab === "kanji") {
-    items = [{ id: "list", label: "Bảng chữ" }, { id: "rad", label: "Bộ thủ" }, { id: "quiz", label: "Quiz kanji" }, { id: "write", label: "Luyện viết" }];
-    cur = ui.km;
+    const groups = KGROUPS.filter(g => g.lv === ui.kl);
+    const total = lv => KANJI.filter(k => k.lv === lv).length;
+    left = tSeg("kl", "Cấp độ", [["N5", `N5 · ${total("N5")}`], ["N4", `N4 · ${total("N4")}`]], ui.kl)
+      + tSel("t-kg", ui.kl === "N5" ? "Chương" : "Bài", [["", `Tất cả · ${total(ui.kl)} chữ`]].concat(groups.map(g => [g.n, `${g.n}. ${g.name} · ${g.ks.length}`])), ui.kg)
+      + (ui.km === "quiz" ? tSel("t-kqt", "Dạng câu", KQT_LABEL, ui.kqt) : "");
+    right = tSeg("km", "Chế độ", [["list", "Bảng chữ"], ["rad", "Bộ thủ"], ["quiz", "Quiz"], ["write", "Luyện viết"]], ui.km);
   } else if (ui.tab === "ref") {
-    items = [{ id: "p", label: "Trợ từ" }, { id: "f", label: "Các thể động từ" }, { id: "t", label: "Bảng chia & so sánh" }];
-    cur = ui.ref;
+    left = tSeg("ref", "Mục", [["p", "Trợ từ"], ["f", "Các thể động từ"], ["t", "Bảng chia & so sánh"]], ui.ref);
+  } else if (ui.tab === "wrong") {
+    left = `<span class="tnote">${wrongSet.size ? `${wrongSet.size} câu sai từ ngữ pháp, từ vựng và kanji. Trả lời đúng thì câu tự rời danh sách.` : "Chưa có câu sai nào."}</span>`;
   }
-  $sub.hidden = !items;
-  $sub.innerHTML = items ? items.map(it => `<button class="chip sm" id="sub-${it.id || "all"}" data-sub="${it.id}" aria-pressed="${cur === it.id}">${it.label}${it.sm ? ` <small>${it.sm}</small>` : ""}</button>`).join("") : "";
+  $bar.innerHTML = `<div class="tleft">${left}</div>${right ? `<div class="tright">${right}</div>` : ""}`;
 }
-$weeks.addEventListener("click", e => { const b = e.target.closest("[data-week]"); if (!b) return; ui.week = b.dataset.week; ui.lesson = ""; go(); });
 $tabs.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; ui.tab = b.dataset.tab; go(); });
-$sub.addEventListener("click", e => { const b = e.target.closest("[data-sub]"); if (!b) return; if (LESSON_TABS.includes(ui.tab)) ui.lesson = b.dataset.sub; else if (ui.tab === "kanji") ui.km = b.dataset.sub; else ui.ref = b.dataset.sub; go(); });
-const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
+$bar.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "t-week") { ui.week = t.value; ui.lesson = ""; }
+  else if (t.id === "t-lesson") ui.lesson = t.value;
+  else if (t.id === "t-kg") { ui.kg = t.value; ui.kwi = 0; }
+  else if (t.id === "t-kqt") ui.kqt = t.value;
+  else return;
+  go();
+});
+$bar.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (b.id === "t-slow") { ui.slow = !ui.slow; saveUI(); b.setAttribute("aria-pressed", String(ui.slow)); return; }
+  if (d.qvm) ui.qvm = d.qvm;
+  else if (d.kl) { if (ui.kl !== d.kl) { ui.kl = d.kl; ui.kg = ""; ui.kwi = 0; } }
+  else if (d.km) ui.km = d.km;
+  else if (d.ref) ui.ref = d.ref;
+  else return;
+  go();
+});
 // các bài đang chọn: một bài, hoặc cả tuần
 const selLessons = () => ui.lesson ? [+ui.lesson] : lessonsOf(ui.week);
 
@@ -1249,6 +1287,7 @@ function renderRef() {
 
 function go() {
   saveUI(); S = null; renderNav();
+  $view.innerHTML = "";   // xoá nội dung tab cũ (kể cả vùng quiz #qhost) trước khi vẽ tab mới
   if (ui.tab === "theory") renderTheory();
   else if (ui.tab === "vocab") renderVocab();
   else if (ui.tab === "ref") renderRef();
@@ -1419,27 +1458,16 @@ function kCard(k) {
   </article>`;
 }
 function renderKanji() {
-  const groups = KGROUPS.filter(g => g.lv === ui.kl);
-  const total = lv => KANJI.filter(k => k.lv === lv).length;
-  const chips = [{ n: "", name: "Tất cả", c: total(ui.kl) }].concat(groups.map(g => ({ n: String(g.n), name: `${g.n}. ${g.name}`, c: g.ks.length })));
-  const tool = `<div class="ktool">
-    <div class="modes">${["N5", "N4"].map(lv => `<button class="chip" id="kl-${lv}" data-kl="${lv}" aria-pressed="${ui.kl === lv}">${lv} <small>${total(lv)} chữ</small></button>`).join("")}</div>
-    <div class="modes">${chips.map(g => `<button class="chip sm" id="kg-${g.n || "all"}" data-kg="${g.n}" aria-pressed="${ui.kg === g.n}">${g.name} <small>${g.c}</small></button>`).join("")}</div>
-  </div>`;
   const ks = kSel();
   let body;
-  if (ui.km === "quiz") body = `<div class="modes">${KQT_LABEL.map(([id, label]) => `<button class="chip sm" id="kqt-${id}" data-kqt="${id}" aria-pressed="${ui.kqt === id}">${label}</button>`).join("")}</div>
-    <p class="hint">${ui.kg ? "Mỗi chữ trong bài được hỏi tối đa 3 dạng khác nhau." : "Chọn một bài để được hỏi kỹ từng chữ; chế độ Tất cả hỏi 30 chữ ngẫu nhiên."}</p>
+  if (ui.km === "quiz") body = `<p class="hint">${ui.kg ? "Mỗi chữ trong bài được hỏi tối đa 3 dạng khác nhau." : "Chọn một bài để được hỏi kỹ từng chữ; chế độ Tất cả hỏi 30 chữ ngẫu nhiên."}</p>
     <div id="qhost"></div>`;
   else if (ui.km === "write") body = writeHTML(ks);
   else if (ui.km === "rad") body = radHTML(ks);
   else body = `<div class="vbar"><span class="hint">${ks.length} chữ · Khi đang che, bấm vào thẻ để xem</span>
       <button class="btn ghost sm" id="khide" aria-pressed="${!!ui.khide}">Che âm và nghĩa</button></div>
     <div class="kgrid${ui.khide ? " khide" : ""}">${ks.map(kCard).join("")}</div>`;
-  $view.innerHTML = `<div class="sheet">${tool}${body}</div>`;
-  $view.querySelectorAll("[data-kl]").forEach(b => b.onclick = () => { ui.kl = b.dataset.kl; ui.kg = ""; ui.kwi = 0; go(); });
-  $view.querySelectorAll("[data-kg]").forEach(b => b.onclick = () => { ui.kg = b.dataset.kg; ui.kwi = 0; go(); });
-  $view.querySelectorAll("[data-kqt]").forEach(b => b.onclick = () => { ui.kqt = b.dataset.kqt; saveUI(); renderKanji(); });
+  $view.innerHTML = `<div class="sheet">${body}</div>`;
   if (ui.km === "quiz") startQuiz();
   else if (ui.km === "write") bindWrite(ks);
   else if (ui.km === "rad") { /* chỉ để đọc */ }
@@ -1692,12 +1720,8 @@ function listenQ(v, dir) {
 function renderVocabQuiz() {
   const noVoice = TTS.ok && !TTS.voice ? " Chưa tìm thấy giọng tiếng Nhật trên trình duyệt này; hãy dùng Chrome hoặc Edge." : !TTS.ok ? " Trình duyệt này không hỗ trợ đọc." : "";
   $view.innerHTML = `<div class="sheet">
-    <div class="modes">${[["read", "Đọc chữ"], ["listen", "Luyện nghe"]].map(([id, l]) => `<button class="chip sm" id="qvm-${id}" data-qvm="${id}" aria-pressed="${ui.qvm === id}">${l}</button>`).join("")}
-      ${ui.qvm === "listen" ? `<button class="chip sm" id="qv-slow" aria-pressed="${!!ui.slow}">Đọc chậm</button>` : ""}</div>
     ${ui.qvm === "listen" ? `<p class="hint">Trang tự đọc từ khi câu hiện ra, không hiện chữ. Bấm “Nghe lại” hoặc phím <b>R</b> để nghe lần nữa.${noVoice}</p>` : ""}
     <div id="qhost"></div></div>`;
-  $view.querySelectorAll("[data-qvm]").forEach(b => b.onclick = () => { ui.qvm = b.dataset.qvm; saveUI(); go(); });
-  const sl = document.getElementById("qv-slow"); if (sl) sl.onclick = () => { ui.slow = !ui.slow; saveUI(); sl.setAttribute("aria-pressed", String(ui.slow)); };
   startQuiz();
 }
 
