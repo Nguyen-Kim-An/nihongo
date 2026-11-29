@@ -151,6 +151,7 @@ h2 { margin: 0; font-size: 1rem; }
 .search { font: inherit; flex: 1 1 240px; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 [hidden] { display: none !important; }
+body.wide .wrap { max-width: 1160px; }
 /* thanh công cụ dùng chung: ngay dưới hàng tab, cùng vị trí ở mọi tab */
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 44px; margin-top: -8px; }
 .toolbar:empty { display: none; }
@@ -170,6 +171,8 @@ h2 { margin: 0; font-size: 1rem; }
 .tbtn { font: inherit; font-size: 0.86rem; font-weight: 500; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
 .tbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .tnote { font-size: 0.88rem; color: var(--muted); }
+.lhint { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.lhint .hint { flex: 1 1 260px; margin: 0; color: var(--muted); font-size: 0.82rem; }
 /* thời gian học, mục tiêu, streak */
 .studybar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px 14px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
@@ -1191,7 +1194,7 @@ const saveUI = () => save(UIKEY, { week: ui.week, tab: ui.tab, hideJp: ui.hideJp
 let S = null; // quiz session
 
 const $bar = document.getElementById("toolbar"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
-const TABS = [["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"]];
+const TABS = [["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"], ["notes", "Ghi chú buổi học"]];
 ui.lesson = ""; if (!["p", "f", "t"].includes(ui.ref)) ui.ref = "p";
 const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
 
@@ -1210,8 +1213,8 @@ function renderToolbar() {
     const count = l => ui.tab === "qg" ? ` · ${GALL.filter(q => q.l === l).length} câu` : ui.tab === "theory" ? "" : ` · ${VOCAB[l].length} từ`;
     const first = (ui.week === "all" ? "Tất cả 36 bài" : "Cả tuần") + (quiz ? " · 20 câu ngẫu nhiên" : "");
     left = tSel("t-week", "Tuần", weeks, ui.week) + tSel("t-lesson", "Bài", [["", first]].concat(lessonsOf(ui.week).map(l => [String(l), `Bài ${l}${count(l)}`])), ui.lesson);
-    if (ui.tab === "qv") right = tSeg("qvm", "Dạng quiz", [["read", "Đọc chữ"], ["listen", "Luyện nghe"]], ui.qvm)
-      + (ui.qvm === "listen" ? `<button type="button" class="tbtn" id="t-slow" aria-pressed="${!!ui.slow}">Đọc chậm</button>` : "");
+    // nút "Đọc chậm" nằm trong nội dung (dòng hướng dẫn), để thanh công cụ không đổi bề rộng khi chuyển chế độ
+    if (ui.tab === "qv") right = tSeg("qvm", "Dạng quiz", [["read", "Đọc chữ"], ["listen", "Luyện nghe"]], ui.qvm);
   } else if (ui.tab === "kanji") {
     const groups = KGROUPS.filter(g => g.lv === ui.kl);
     const total = lv => KANJI.filter(k => k.lv === lv).length;
@@ -1273,9 +1276,28 @@ function renderRef() {
   $view.innerHTML = `<div class="sheet">${html}</div>`;
 }
 
+// ---------- ghi chú buổi học: module riêng notes.js, chỉ chạy trên bản web (Vercel) ----------
+let notesMod = null;
+const WEB_URL = "https://nihongo-4mij.vercel.app";
+function renderNotes() {
+  $bar.innerHTML = "";
+  $view.innerHTML = `<div class="nb-loading" style="padding:40px 0;text-align:center;color:var(--muted)">Đang tải ghi chú…</div>`;
+  import("./notes.js")
+    .then(m => { notesMod = m; if (ui.tab === "notes") return m.mount($view, $bar, { say, toast }); })
+    .catch(() => {
+      if (ui.tab !== "notes") return;
+      $view.innerHTML = `<div class="card"><h2>Ghi chú buổi học chỉ mở được trên bản web</h2>
+        <p class="foot">Bản xem trong Claude không kết nối được kho ghi chú. Mở trang web để đọc và soạn ghi chú:</p>
+        <p><a class="btn" href="${WEB_URL}" target="_blank" rel="noopener">Mở ${WEB_URL.replace("https://", "")} ↗</a></p></div>`;
+    });
+}
+
 function go() {
+  if (notesMod) notesMod.unmount();   // rời tab ghi chú: lưu nốt và đóng trình soạn thảo
+  document.body.classList.toggle("wide", ui.tab === "notes");   // tab ghi chú cần khung rộng hơn để soạn thảo
   saveUI(); S = null; renderNav();
   $view.innerHTML = "";   // xoá nội dung tab cũ (kể cả vùng quiz #qhost) trước khi vẽ tab mới
+  if (ui.tab === "notes") { renderNotes(); $foot.innerHTML = "Ghi chú do giáo viên soạn, tự lưu khi gõ. Học viên chỉ cần mở tab này: buổi của hôm nay tự hiện ra."; return; }
   if (ui.tab === "theory") renderTheory();
   else if (ui.tab === "vocab") renderVocab();
   else if (ui.tab === "ref") renderRef();
@@ -1708,8 +1730,11 @@ function listenQ(v, dir) {
 function renderVocabQuiz() {
   const noVoice = TTS.ok && !TTS.voice ? " Chưa tìm thấy giọng tiếng Nhật trên trình duyệt này; hãy dùng Chrome hoặc Edge." : !TTS.ok ? " Trình duyệt này không hỗ trợ đọc." : "";
   $view.innerHTML = `<div class="sheet">
-    ${ui.qvm === "listen" ? `<p class="hint">Trang tự đọc từ khi câu hiện ra, không hiện chữ. Bấm “Nghe lại” hoặc phím <b>R</b> để nghe lần nữa.${noVoice}</p>` : ""}
+    ${ui.qvm === "listen" ? `<div class="lhint"><p class="hint">Trang tự đọc từ khi câu hiện ra, không hiện chữ. Bấm “Nghe lại” hoặc phím <b>R</b> để nghe lần nữa.${noVoice}</p>
+      <button type="button" class="tbtn" id="t-slow" aria-pressed="${!!ui.slow}">Đọc chậm</button></div>` : ""}
     <div id="qhost"></div></div>`;
+  const sl = document.getElementById("t-slow");
+  if (sl) sl.onclick = () => { ui.slow = !ui.slow; saveUI(); sl.setAttribute("aria-pressed", String(ui.slow)); };
   startQuiz();
 }
 
