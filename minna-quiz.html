@@ -378,17 +378,48 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 .lesson h3 .ln { color: var(--shu); }
 .studybar { background: var(--surface); }
 /* mặt trời mọc khi trời sáng; trời tối thì mặt trời lặn sau núi và trăng lên */
-.scene .sun, .scene .moon { transform: translateY(140px); transition: transform 1.4s var(--ease-out); }
-.scene .stars { opacity: 0; transition: opacity 1.2s ease-out; }
-.hero.ready .scene .sun { transform: none; }
-:root[data-theme="dark"] .hero.ready .scene .sun { transform: translateY(140px); transition-duration: 1s; transition-timing-function: ease-in; }
-:root[data-theme="dark"] .hero.ready .scene .moon { transform: none; transition-delay: 0.5s; }
-:root[data-theme="dark"] .hero.ready .scene .stars { opacity: 0.7; transition-delay: 0.7s; }
+/* đổi sáng ↔ tối: màu cả trang chuyển dần (≈2 giây), khớp với mặt trời lặn / trăng lên */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #F5F1E8; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #FFFDF8; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #22201C; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #625C51; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #E3DBCB; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #1F4E79; }
+@property --accent-soft { syntax: "<color>"; inherits: true; initial-value: #E4EAF0; }
+@property --on-accent { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --ok { syntax: "<color>"; inherits: true; initial-value: #2B7550; }
+@property --ok-soft { syntax: "<color>"; inherits: true; initial-value: #E1EFE4; }
+@property --bad { syntax: "<color>"; inherits: true; initial-value: #B0352B; }
+@property --bad-soft { syntax: "<color>"; inherits: true; initial-value: #F7E3DC; }
+@property --flame { syntax: "<color>"; inherits: true; initial-value: #C8502F; }
+@property --shu { syntax: "<color>"; inherits: true; initial-value: #C2402E; }
+@property --on-shu { syntax: "<color>"; inherits: true; initial-value: #FFF8EE; }
+@property --sky-top { syntax: "<color>"; inherits: true; initial-value: #D5E2EC; }
+@property --sky-bot { syntax: "<color>"; inherits: true; initial-value: #F1ECE1; }
+@property --mt { syntax: "<color>"; inherits: true; initial-value: #2C5A82; }
+@property --mt-far { syntax: "<color>"; inherits: true; initial-value: #A6BCCF; }
+@property --snow { syntax: "<color>"; inherits: true; initial-value: #FBF8F1; }
+@property --water { syntax: "<color>"; inherits: true; initial-value: #BCCEDC; }
+@property --cloud { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.75); }
+/* chữ đổi nhanh ở giữa quãng chuyển để không bị lẫn với nền */
+:root.theme-anim { transition: --bg 2s ease-in-out, --surface 2s ease-in-out, --fg 0.5s ease-in-out 0.75s, --muted 0.5s ease-in-out 0.75s, --line 2s ease-in-out, --accent 2s ease-in-out, --accent-soft 2s ease-in-out, --on-accent 0.5s ease-in-out 0.75s, --ok 2s ease-in-out, --ok-soft 2s ease-in-out, --bad 2s ease-in-out, --bad-soft 2s ease-in-out, --flame 2s ease-in-out, --shu 2s ease-in-out, --on-shu 0.5s ease-in-out 0.75s, --sky-top 2s ease-in-out, --sky-bot 2s ease-in-out, --mt 2s ease-in-out, --mt-far 2s ease-in-out, --snow 2s ease-in-out, --water 2s ease-in-out, --cloud 2s ease-in-out; }
+/* trời sáng: trăng lặn trước, mặt trời mọc theo */
+.scene .sun { transform: none; transition: transform 1.6s var(--ease-out) 0.4s; }
+.scene .moon { transform: translateY(140px); transition: transform 1s ease-in; }
+.scene .stars { opacity: 0; transition: opacity 0.6s ease-out; }
+/* trời tối: mặt trời lặn sau núi, trăng mọc, sao hiện dần */
+:root[data-theme="dark"] .scene .sun { transform: translateY(140px); transition: transform 1.2s ease-in; }
+:root[data-theme="dark"] .scene .moon { transform: none; transition: transform 1.6s var(--ease-out) 0.6s; }
+:root[data-theme="dark"] .scene .stars { opacity: 0.7; transition: opacity 1.2s ease-out 1s; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero.ready .scene .sun { transform: translateY(140px); transition-duration: 1s; transition-timing-function: ease-in; }
-  :root:not([data-theme="light"]) .hero.ready .scene .moon { transform: none; transition-delay: 0.5s; }
-  :root:not([data-theme="light"]) .hero.ready .scene .stars { opacity: 0.7; transition-delay: 0.7s; }
+  :root:not([data-theme="light"]) .scene .sun { transform: translateY(140px); transition: transform 1.2s ease-in; }
+  :root:not([data-theme="light"]) .scene .moon { transform: none; transition: transform 1.6s var(--ease-out) 0.6s; }
+  :root:not([data-theme="light"]) .scene .stars { opacity: 0.7; transition: opacity 1.2s ease-out 1s; }
 }
+/* lúc mới mở trang: cả hai nấp sau núi, rồi cái đúng giờ mọc lên */
+:root .hero:not(.ready) .scene .sun, :root .hero:not(.ready) .scene .moon { transform: translateY(140px); }
+:root .hero:not(.ready) .scene .stars { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { :root.theme-anim { transition: none; } }
 /* thẻ bài học: núi Phú Sĩ mờ ở góc phải dưới */
 .lesson { position: relative; isolation: isolate; }
 .lesson::after { content: ""; position: absolute; right: 0; bottom: 0; width: min(380px, 75%); aspect-ratio: 260 / 110; z-index: -1; pointer-events: none;
@@ -447,7 +478,7 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
     let saved = "auto"; try { saved = localStorage.getItem(KEY) || "auto"; } catch (e) {}
     apply(saved);
     const hero = document.querySelector(".hero");
-    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add("ready")));
+    requestAnimationFrame(() => requestAnimationFrame(() => { hero.classList.add("ready"); root.classList.add("theme-anim"); }));
     document.querySelector(".theme-seg").addEventListener("click", e => {
       const b = e.target.closest("[data-theme-set]"); if (!b) return;
       apply(b.dataset.themeSet); try { localStorage.setItem(KEY, b.dataset.themeSet); } catch (e) {}
