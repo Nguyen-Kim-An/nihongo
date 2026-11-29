@@ -366,24 +366,51 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
 /* ===== Phong cách Nhật: giấy washi, mực sumi, chàm (藍) và dấu son (朱印) ===== */
 h1 .jp { display: none; }
-.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 6px 18px;
-  min-height: 210px; padding: 26px 28px 84px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(var(--sky-top), var(--sky-bot) 85%); }
-.hero > :not(.scene) { position: relative; z-index: 1; }
-.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero { --print-w: clamp(280px, 34vw, 420px); position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) var(--print-w); align-items: start; gap: 8px 18px;
+  padding: 28px 28px 64px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(var(--sky-top), var(--sky-bot) 80%); }
+.hero > .scene, .hero > .orb, .hero > .fx, .hero > .season-kanji { position: absolute; }
+.hero > :not(.scene):not(.orb):not(.fx):not(.season-kanji) { position: relative; z-index: 1; }
+.scene { inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.scene.hills { inset: auto 0 0 0; height: 84px; }
+.fx { inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.orb { top: 22px; right: calc(28px + var(--print-w) + 34px); width: 76px; height: 104px; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 96%); mask-image: linear-gradient(#000 55%, transparent 96%); }
+.orb svg { width: 100%; height: 100%; overflow: hidden; }
+.season-kanji { left: 6px; bottom: -46px; z-index: 0; pointer-events: none; font-family: var(--font-jp); font-weight: 700; font-size: 210px; line-height: 1;
+  color: var(--fg); opacity: 0.06; }
 .seal { align-self: start; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 8px; background: var(--shu); color: var(--on-shu);
   font-family: var(--font-jp); font-weight: 700; font-size: 1.2rem; line-height: 1.05; writing-mode: vertical-rl; letter-spacing: 0.08em;
   box-shadow: inset 0 0 0 2px var(--shu), inset 0 0 0 3.5px var(--on-shu); transform: rotate(-3deg); }
-.htext { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.htext { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
-.hero .sub { margin: 0; max-width: 62ch; }
-.theme-seg { align-self: start; }
-.theme-seg button { display: inline-flex; align-items: center; gap: 6px; }
-@media (max-width: 640px) {
-  .hero { grid-template-columns: auto minmax(0, 1fr); padding: 18px 16px 150px; }
-  .scene { inset: auto 0 0 0; width: 100%; height: 170px; }
-  .theme-seg { grid-column: 1 / -1; justify-self: start; }
+.hero .sub { margin: 0; max-width: 46ch; }
+.season-line { margin: 10px 0 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.season-line b { font-family: var(--font-jp); font-size: 1.15rem; color: var(--shu); }
+.season-line span { color: var(--muted); }
+.hero-ctrls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.hero-ctrls .seg button { display: inline-flex; align-items: center; gap: 6px; }
+.season-seg button[data-season-set]:not([data-season-set="auto"]) { font-family: var(--font-jp); font-size: 1rem; padding-inline: 11px; }
+.print { grid-column: 3; grid-row: 1 / span 2; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.print .mat { position: relative; padding: 10px; background: #FBF7EE; border: 1px solid rgba(60, 45, 20, 0.18); border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(60, 45, 20, 0.06), 0 18px 34px -18px rgba(30, 25, 15, 0.45); transform: rotate(0.6deg); }
+.print img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 410; object-fit: cover; transition: opacity 0.5s ease-out; }
+.print img.swap { opacity: 0; }
+.print .vtext { position: absolute; left: -30px; top: 6px; writing-mode: vertical-rl; font-family: var(--font-jp); font-size: 0.8125rem; letter-spacing: 0.35em; color: var(--muted); }
+.print figcaption { font-size: 0.8125rem; color: var(--muted); line-height: 1.45; padding-inline: 2px; }
+.print figcaption b { color: var(--fg); font-weight: 600; }
+.print figcaption a { color: inherit; text-underline-offset: 2px; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 18px 16px 48px; }
+  .print { grid-column: 1 / -1; grid-row: auto; margin-top: 10px; }
+  .print .vtext { display: none; }
+  .print .mat { transform: none; }
+  .orb { top: 12px; right: 12px; width: 56px; height: 78px; }
+  .season-kanji { font-size: 150px; bottom: auto; top: 70px; left: auto; right: -10px; }
   .seal { width: 48px; height: 48px; font-size: 1.05rem; }
   h1 { font-size: 1.45rem; }
+  .htext { padding-right: 0; }
+  .htext h1 { padding-right: 60px; }
 }
 .tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--shu); }
 .lesson h3 .ln { color: var(--shu); }
@@ -415,20 +442,20 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 /* chữ đổi nhanh ở giữa quãng chuyển để không bị lẫn với nền */
 :root.theme-anim { transition: --bg 2s ease-in-out, --surface 2s ease-in-out, --fg 0.5s ease-in-out 0.75s, --muted 0.5s ease-in-out 0.75s, --line 2s ease-in-out, --accent 2s ease-in-out, --accent-soft 2s ease-in-out, --on-accent 0.5s ease-in-out 0.75s, --ok 2s ease-in-out, --ok-soft 2s ease-in-out, --bad 2s ease-in-out, --bad-soft 2s ease-in-out, --flame 2s ease-in-out, --shu 2s ease-in-out, --on-shu 0.5s ease-in-out 0.75s, --sky-top 2s ease-in-out, --sky-bot 2s ease-in-out, --mt 2s ease-in-out, --mt-far 2s ease-in-out, --snow 2s ease-in-out, --water 2s ease-in-out, --cloud 2s ease-in-out; }
 /* trời sáng: trăng lặn trước, mặt trời mọc theo */
-.scene .sun { transform: none; transition: transform 1.6s var(--ease-out) 0.4s; }
-.scene .moon { transform: translateY(140px); transition: transform 1s ease-in; }
+.orb .sun { transform: none; transition: transform 1.6s var(--ease-out) 0.4s; }
+.orb .moon { transform: translateY(140px); transition: transform 1s ease-in; }
 .scene .stars { opacity: 0; transition: opacity 0.6s ease-out; }
 /* trời tối: mặt trời lặn sau núi, trăng mọc, sao hiện dần */
-:root[data-theme="dark"] .scene .sun { transform: translateY(140px); transition: transform 1.2s ease-in; }
-:root[data-theme="dark"] .scene .moon { transform: none; transition: transform 1.6s var(--ease-out) 0.6s; }
+:root[data-theme="dark"] .orb .sun { transform: translateY(140px); transition: transform 1.2s ease-in; }
+:root[data-theme="dark"] .orb .moon { transform: none; transition: transform 1.6s var(--ease-out) 0.6s; }
 :root[data-theme="dark"] .scene .stars { opacity: 0.7; transition: opacity 1.2s ease-out 1s; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .scene .sun { transform: translateY(140px); transition: transform 1.2s ease-in; }
-  :root:not([data-theme="light"]) .scene .moon { transform: none; transition: transform 1.6s var(--ease-out) 0.6s; }
+  :root:not([data-theme="light"]) .orb .sun { transform: translateY(140px); transition: transform 1.2s ease-in; }
+  :root:not([data-theme="light"]) .orb .moon { transform: none; transition: transform 1.6s var(--ease-out) 0.6s; }
   :root:not([data-theme="light"]) .scene .stars { opacity: 0.7; transition: opacity 1.2s ease-out 1s; }
 }
 /* lúc mới mở trang: cả hai nấp sau núi, rồi cái đúng giờ mọc lên */
-:root .hero:not(.ready) .scene .sun, :root .hero:not(.ready) .scene .moon { transform: translateY(140px); }
+:root .hero:not(.ready) .orb .sun, :root .hero:not(.ready) .orb .moon { transform: translateY(140px); }
 :root .hero:not(.ready) .scene .stars { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { :root.theme-anim { transition: none; } }
 /* thẻ bài học: núi Phú Sĩ mờ ở góc phải dưới */
@@ -438,46 +465,88 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 110'%3E%3Cpath fill-opacity='0.35' d='M0 110 C50 92 90 55 118 22 L124 19 L130 23 L136 19 L142 22 C170 55 210 92 260 110 Z'/%3E%3Cpath d='M0 110 C50 92 88 58 104 40 L111 46 L118 38 L124 47 L130 39 L136 47 L142 38 L149 46 L156 40 C172 58 210 92 260 110 Z'/%3E%3Cpath fill-opacity='0.5' d='M0 110 C30 104 60 100 90 104 C110 99 120 102 130 110 Z M150 110 C190 101 230 100 260 104 L260 110 Z'/%3E%3C/svg%3E") no-repeat right bottom / contain; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 110'%3E%3Cpath fill-opacity='0.35' d='M0 110 C50 92 90 55 118 22 L124 19 L130 23 L136 19 L142 22 C170 55 210 92 260 110 Z'/%3E%3Cpath d='M0 110 C50 92 88 58 104 40 L111 46 L118 38 L124 47 L130 39 L136 47 L142 38 L149 46 L156 40 C172 58 210 92 260 110 Z'/%3E%3Cpath fill-opacity='0.5' d='M0 110 C30 104 60 100 90 104 C110 99 120 102 130 110 Z M150 110 C190 101 230 100 260 104 L260 110 Z'/%3E%3C/svg%3E") no-repeat right bottom / contain; }
 :root[data-theme="dark"] .lesson::after { opacity: 0.17; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lesson::after { opacity: 0.17; } }
+/* bốn mùa: màu trời và màu núi trên thẻ bài học */
+:root { --season-mt: var(--accent); }
+:root[data-season="spring"] { --sky-top: #F2DCE2; --sky-bot: #F5F1E8; --season-mt: #B0566F; }
+:root[data-season="summer"] { --sky-top: #CFE2EF; --sky-bot: #F2F0E8; --season-mt: #1F5F8F; }
+:root[data-season="autumn"] { --sky-top: #F1D9C0; --sky-bot: #F5F1E8; --season-mt: #B3432F; }
+:root[data-season="winter"] { --sky-top: #DCE4EB; --sky-bot: #F4F3EF; --season-mt: #5F7890; }
+:root[data-season="spring"][data-theme="dark"] { --sky-top: #24171B; --sky-bot: #161513; --season-mt: #E38FA6; }
+:root[data-season="summer"][data-theme="dark"] { --sky-top: #0B1825; --sky-bot: #151614; --season-mt: #8DB5DB; }
+:root[data-season="autumn"][data-theme="dark"] { --sky-top: #25170E; --sky-bot: #161513; --season-mt: #E8775E; }
+:root[data-season="winter"][data-theme="dark"] { --sky-top: #101822; --sky-bot: #151617; --season-mt: #A9BED2; }
+@media (prefers-color-scheme: dark) {
+  :root[data-season="spring"]:not([data-theme="light"]) { --sky-top: #24171B; --sky-bot: #161513; --season-mt: #E38FA6; }
+  :root[data-season="summer"]:not([data-theme="light"]) { --sky-top: #0B1825; --sky-bot: #151614; --season-mt: #8DB5DB; }
+  :root[data-season="autumn"]:not([data-theme="light"]) { --sky-top: #25170E; --sky-bot: #161513; --season-mt: #E8775E; }
+  :root[data-season="winter"]:not([data-theme="light"]) { --sky-top: #101822; --sky-bot: #151617; --season-mt: #A9BED2; }
+}
+.lesson::after { background: var(--season-mt); }
+/* con dấu kết quả: 合格 khi đạt từ 70%, 再挑戦 (thử lại) khi chưa đạt */
+.card { position: relative; }
+.hanko { position: absolute; top: 56px; right: 22px; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 10px;
+  border: 3px solid currentColor; box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 4px currentColor; color: var(--shu);
+  font-family: var(--font-jp); font-weight: 700; font-size: 1.35rem; line-height: 1.05; writing-mode: vertical-rl; letter-spacing: 0.1em;
+  transform: rotate(-10deg); opacity: 0.92; pointer-events: none; animation: stamp 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.25s both; }
+.hanko.retry { color: var(--muted); }
+@keyframes stamp { 0% { transform: scale(2.3) rotate(-18deg); opacity: 0; } 60% { transform: scale(0.94) rotate(-9deg); opacity: 0.95; } 100% { transform: scale(1) rotate(-10deg); opacity: 0.92; } }
+.result-score { padding-right: 100px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <svg class="scene" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    <svg class="scene sky-stars" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g class="stars" fill="var(--snow)">
+        <circle cx="420" cy="40" r="1.6"/><circle cx="520" cy="96" r="1.2"/><circle cx="610" cy="30" r="1.4"/><circle cx="700" cy="70" r="1.2"/>
+        <circle cx="300" cy="80" r="1.6"/><circle cx="560" cy="150" r="1.1"/><circle cx="660" cy="120" r="1.2"/><circle cx="380" cy="140" r="1.1"/>
+      </g>
+    </svg>
+    <svg class="scene hills" viewBox="0 0 1200 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
       <defs>
         <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/></filter>
-        <mask id="crescent"><rect width="1200" height="240" fill="white"/><circle cx="1095" cy="104" r="19" fill="black"/></mask>
       </defs>
-      <g class="stars" fill="var(--snow)">
-        <circle cx="620" cy="40" r="1.6"/><circle cx="700" cy="88" r="1.2"/><circle cx="790" cy="30" r="1.4"/><circle cx="1000" cy="36" r="1.2"/>
-        <circle cx="1150" cy="80" r="1.6"/><circle cx="960" cy="104" r="1.1"/><circle cx="1130" cy="30" r="1.2"/><circle cx="660" cy="130" r="1.1"/>
-      </g>
-      <g class="sun"><circle cx="1085" cy="112" r="26" fill="var(--shu)" opacity="0.9"/></g>
-      <g class="moon">
-        <circle cx="1085" cy="112" r="36" fill="var(--snow)" opacity="0.08"/>
-        <circle cx="1085" cy="112" r="22" fill="var(--snow)" mask="url(#crescent)"/>
-      </g>
-      <rect x="1032" y="126" width="104" height="8" rx="4" fill="var(--cloud)"/>
-      <rect x="968" y="64" width="96" height="8" rx="4" fill="var(--cloud)"/>
-      <path d="M0 204 C140 184 300 196 430 180 C560 164 640 190 760 182 C880 174 1040 192 1200 186 L1200 240 L0 240 Z" fill="var(--mt-far)"/>
-      <path d="M600 216 C710 178 806 112 872 68 L885 61 L897 67 L909 61 L922 68 C990 112 1088 178 1200 206 L1200 240 L600 240 Z" fill="var(--mt)"/>
-      <path d="M840 89 L872 68 L885 61 L897 67 L909 61 L922 68 L955 90 L941 97 L928 87 L914 101 L900 89 L886 103 L872 89 L856 99 Z" fill="var(--snow)"/>
-      <rect x="0" y="214" width="1200" height="26" fill="var(--water)"/>
+      <path d="M0 34 C140 14 300 26 430 10 C560 -6 640 20 760 12 C880 4 1040 22 1200 16 L1200 70 L0 70 Z" fill="var(--mt-far)"/>
+      <rect x="0" y="44" width="1200" height="26" fill="var(--water)"/>
       <g stroke="var(--snow)" stroke-width="2" stroke-linecap="round" opacity="0.6">
-        <path d="M700 222 H760 M800 222 H880 M930 222 H1010 M1050 222 H1120 M760 230 H820 M880 230 H960 M1000 230 H1060 M640 230 H690"/>
+        <path d="M100 52 H160 M200 52 H280 M330 52 H410 M450 52 H520 M160 60 H220 M280 60 H360 M400 60 H460 M40 60 H90 M560 56 H620 M700 52 H760 M820 60 H900 M960 52 H1040 M1090 60 H1150"/>
       </g>
-      <rect width="1200" height="240" filter="url(#grain)" opacity="0.14"/>
+      <rect width="1200" height="70" filter="url(#grain)" opacity="0.14"/>
     </svg>
+    <div class="orb" aria-hidden="true">
+      <svg viewBox="0 0 76 104" focusable="false">
+        <defs><mask id="crescent"><rect width="76" height="104" fill="white"/><circle cx="48" cy="30" r="18" fill="black"/></mask></defs>
+        <g class="sun"><circle cx="38" cy="38" r="24" fill="var(--shu)" opacity="0.92"/></g>
+        <g class="moon"><circle cx="38" cy="38" r="32" fill="var(--snow)" opacity="0.08"/><circle cx="38" cy="38" r="20" fill="var(--snow)" mask="url(#crescent)"/></g>
+      </svg>
+    </div>
+    <div class="season-kanji" id="season-kanji" aria-hidden="true">秋</div>
     <div class="seal" aria-hidden="true">復習</div>
     <div class="htext">
       <h1>Luyện đề Minna 1–50</h1>
       <p class="sub">Chọn tuần theo kế hoạch ôn tập, đọc lý thuyết và từ vựng, rồi làm trắc nghiệm. Câu sai được lưu lại để ôn riêng.</p>
+      <p class="season-line"><b id="season-k">秋</b><span id="season-name">Mùa thu</span></p>
+      <div class="hero-ctrls">
+        <div class="seg theme-seg" role="group" aria-label="Chế độ màu">
+          <button type="button" data-theme-set="light" aria-label="Giao diện sáng" title="Sáng"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Sáng</span></button>
+          <button type="button" data-theme-set="dark" aria-label="Giao diện tối" title="Tối"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Tối</span></button>
+          <button type="button" data-theme-set="auto" aria-label="Theo thiết bị" title="Theo thiết bị"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg><span>Tự động</span></button>
+        </div>
+        <div class="seg season-seg" role="group" aria-label="Mùa">
+          <button type="button" data-season-set="auto" title="Theo tháng hiện tại">Theo tháng</button>
+          <button type="button" data-season-set="spring" aria-label="Mùa xuân" title="Mùa xuân">春</button>
+          <button type="button" data-season-set="summer" aria-label="Mùa hạ" title="Mùa hạ">夏</button>
+          <button type="button" data-season-set="autumn" aria-label="Mùa thu" title="Mùa thu">秋</button>
+          <button type="button" data-season-set="winter" aria-label="Mùa đông" title="Mùa đông">冬</button>
+        </div>
+      </div>
     </div>
-    <div class="seg theme-seg" role="group" aria-label="Chế độ màu">
-      <button type="button" data-theme-set="light" aria-label="Giao diện sáng" title="Sáng"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Sáng</span></button>
-      <button type="button" data-theme-set="dark" aria-label="Giao diện tối" title="Tối"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Tối</span></button>
-      <button type="button" data-theme-set="auto" aria-label="Theo thiết bị" title="Theo thiết bị"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg><span>Tự động</span></button>
-    </div>
+    <figure class="print">
+      <div class="mat"><span class="vtext" aria-hidden="true">富嶽三十六景</span>
+        <img id="print-img" src="art/hokusai-autumn.jpg" width="600" height="410" alt="Tranh khắc gỗ của Katsushika Hokusai: Gió nam, trời quang (Phú Sĩ đỏ)" decoding="async"></div>
+      <figcaption id="print-cap"></figcaption>
+    </figure>
+    <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   </header>
   <script>
   // chế độ màu: sáng / tối / theo thiết bị — lưu lại cho lần sau
@@ -494,6 +563,109 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
     document.querySelector(".theme-seg").addEventListener("click", e => {
       const b = e.target.closest("[data-theme-set]"); if (!b) return;
       apply(b.dataset.themeSet); try { localStorage.setItem(KEY, b.dataset.themeSet); } catch (e) {}
+    });
+  })();
+
+  // bốn mùa: tranh Hokusai (The Met, phạm vi công cộng) + cánh hoa / đom đóm / lá phong / tuyết theo mùa
+  (function () {
+    const KEY = "minna36-season", root = document.documentElement;
+    const MET = id => "https://www.metmuseum.org/art/collection/search/" + id;
+    const SEASONS = {
+      spring: { k: "春", name: "Mùa xuân", jp: "東海道品川御殿山ノ不二", vi: "Phú Sĩ nhìn từ đồi Gotenyama, Shinagawa", id: 55223 },
+      summer: { k: "夏", name: "Mùa hạ", jp: "神奈川沖浪裏", vi: "Dưới con sóng ngoài khơi Kanagawa", id: 39799 },
+      autumn: { k: "秋", name: "Mùa thu", jp: "凱風快晴", vi: "Gió nam, trời quang (Phú Sĩ đỏ)", id: 36490 },
+      winter: { k: "冬", name: "Mùa đông", jp: "礫川雪ノ旦", vi: "Buổi sáng sau trận tuyết ở Koishikawa", id: 55288 },
+    };
+    const byMonth = () => { const m = new Date().getMonth() + 1; return m >= 3 && m <= 5 ? "spring" : m >= 6 && m <= 8 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter"; };
+
+    // hiệu ứng hạt trên canvas: dừng khi tab ẩn, khi cuộn khỏi đầu trang hoặc khi máy bật giảm chuyển động
+    const fx = (function () {
+      const cv = document.getElementById("fx"), ctx = cv.getContext("2d"), hero = cv.parentElement;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)"), darkMq = matchMedia("(prefers-color-scheme: dark)");
+      const COUNT = { spring: 22, summer: 16, autumn: 16, winter: 46 };
+      const PETAL = ["#F6C3CE", "#F2ABBD", "#FBDDE4"], LEAF = ["#C8402E", "#D9822B", "#B5522B", "#E2A03A"];
+      let W = 0, H = 0, kind = "", parts = [], raf = 0, last = 0, onScreen = true;
+      const isDark = () => root.dataset.theme === "dark" || (!root.dataset.theme && darkMq.matches);
+      function size() {
+        const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+        W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      }
+      function spawn(p, init) {
+        p.x = Math.random() * W; p.y = init ? Math.random() * H : -16; p.ph = Math.random() * 6.28; p.rot = Math.random() * 6.28; p.vr = 0;
+        if (kind === "spring") { p.s = 4 + Math.random() * 3; p.vx = 0.25 + Math.random() * 0.35; p.vy = 0.35 + Math.random() * 0.4; p.vr = (Math.random() - 0.5) * 0.05; p.c = PETAL[Math.floor(Math.random() * 3)]; }
+        if (kind === "autumn") { p.s = 6 + Math.random() * 4; p.vx = 0.2 + Math.random() * 0.4; p.vy = 0.45 + Math.random() * 0.45; p.vr = (Math.random() - 0.5) * 0.06; p.c = LEAF[Math.floor(Math.random() * 4)]; }
+        if (kind === "winter") { p.s = 0.8 + Math.random() * 2.2; p.vx = (Math.random() - 0.3) * 0.25; p.vy = 0.25 + p.s * 0.2; }
+        if (kind === "summer") { p.s = 1.4 + Math.random() * 1.6; p.y = init ? Math.random() * H : H * (0.3 + Math.random() * 0.7); p.vx = (Math.random() - 0.5) * 0.3; p.vy = -0.05 - Math.random() * 0.12; }
+        return p;
+      }
+      function petal(p) {  // cánh hoa anh đào
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, 0.55 + 0.45 * Math.cos(p.ph * 1.7));
+        ctx.fillStyle = p.c; ctx.beginPath(); const s = p.s;
+        ctx.moveTo(0, -s); ctx.quadraticCurveTo(s, -s * 0.4, 0, s); ctx.quadraticCurveTo(-s, -s * 0.4, 0, -s); ctx.fill(); ctx.restore();
+      }
+      function leaf(p) {  // lá phong 5 thùy
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(0.6 + 0.4 * Math.cos(p.ph * 1.3), 1);
+        ctx.fillStyle = p.c; ctx.beginPath(); const s = p.s;
+        for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? s * 0.42 : s; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+        ctx.closePath(); ctx.fill(); ctx.fillRect(-0.6, 0, 1.2, s * 0.9); ctx.restore();
+      }
+      function dot(p, fill, glow, blur) {
+        ctx.fillStyle = fill; ctx.shadowColor = glow; ctx.shadowBlur = blur;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+      }
+      function frame(t) {
+        raf = 0; if (!kind) return;
+        const dt = Math.min(3, (t - (last || t)) / 16.67); last = t;
+        ctx.clearRect(0, 0, W, H);
+        const dark = isDark();
+        for (const p of parts) {
+          p.ph += 0.03 * dt; p.rot += p.vr * dt;
+          if (kind === "summer") { p.x += (p.vx + Math.cos(p.ph * 0.7) * 0.35) * dt; p.y += (p.vy + Math.sin(p.ph) * 0.25) * dt; }
+          else { const sway = kind === "winter" ? 0.3 : kind === "autumn" ? 0.9 : 0.6; p.x += (p.vx + Math.sin(p.ph) * sway) * dt; p.y += p.vy * dt; }
+          if (p.y > H + 20 || p.y < -30 || p.x > W + 30 || p.x < -30) spawn(p, false);
+          if (kind === "spring") petal(p);
+          else if (kind === "autumn") leaf(p);
+          else if (kind === "winter") dot(p, dark ? "rgba(235,240,248,0.85)" : "rgba(255,255,255,0.95)", dark ? "transparent" : "rgba(70,90,115,0.45)", dark ? 0 : 3);
+          else {  // mùa hạ: đom đóm khi tối, bọt sóng li ti khi sáng
+            const a = 0.25 + 0.75 * Math.max(0, Math.sin(p.ph * 1.4));
+            dot(p, dark ? "rgba(240,232,130," + a + ")" : "rgba(255,255,255," + (0.5 + a * 0.4) + ")", dark ? "rgba(240,232,130,0.9)" : "rgba(40,90,130,0.35)", dark ? 8 : 3);
+          }
+        }
+        loop();
+      }
+      function loop() { if (!raf && kind && onScreen && !document.hidden && !reduce.matches) raf = requestAnimationFrame(frame); }
+      function set(k) {
+        kind = k; size(); parts = Array.from({ length: COUNT[k] || 0 }, () => spawn({}, true)); last = 0;
+        if (reduce.matches) ctx.clearRect(0, 0, W, H); else loop();
+      }
+      new ResizeObserver(() => { if (kind) size(); }).observe(hero);
+      new IntersectionObserver(es => { onScreen = es[0].isIntersecting; loop(); }).observe(hero);
+      document.addEventListener("visibilitychange", loop);
+      if (reduce.addEventListener) reduce.addEventListener("change", () => set(kind));
+      return { set };
+    })();
+
+    const img = document.getElementById("print-img"), cap = document.getElementById("print-cap");
+    let current = "";
+    function apply(choice) {
+      const valid = !!SEASONS[choice], key = valid ? choice : byMonth(), S = SEASONS[key];
+      document.querySelectorAll("[data-season-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.seasonSet === (valid ? choice : "auto"))));
+      if (key === current) return;
+      const first = !current; current = key; root.dataset.season = key;
+      document.getElementById("season-kanji").textContent = S.k;
+      document.getElementById("season-k").textContent = S.k;
+      document.getElementById("season-name").textContent = S.name + " · " + S.vi;
+      cap.innerHTML = "<b>" + S.jp + "</b> — Katsushika Hokusai, bộ “36 cảnh núi Phú Sĩ”. <a href=\"" + MET(S.id) + "\" target=\"_blank\" rel=\"noopener\">The Met</a>, phạm vi công cộng.";
+      const src = "art/hokusai-" + key + ".jpg", alt = "Tranh khắc gỗ của Katsushika Hokusai: " + S.vi;
+      if (first) { img.src = src; img.alt = alt; }
+      else { img.classList.add("swap"); setTimeout(() => { img.onload = () => img.classList.remove("swap"); img.src = src; img.alt = alt; }, 350); }
+      fx.set(key);
+    }
+    let saved = "auto"; try { saved = localStorage.getItem(KEY) || "auto"; } catch (e) {}
+    apply(saved);
+    document.querySelector(".season-seg").addEventListener("click", e => {
+      const b = e.target.closest("[data-season-set]"); if (!b) return;
+      apply(b.dataset.seasonSet); try { localStorage.setItem(KEY, b.dataset.seasonSet); } catch (e) {}
     });
   })();
   </script>
@@ -2197,6 +2369,7 @@ function renderResult() {
     `<div class="miss"><span class="l">${qTag(q)}</span><div><div class="t">${isWordQ(q) ? q.e : q.t === "mc" ? qHTML(q, false) : q.vi}</div>${isWordQ(q) ? "" : `<div class="a">${answerText(q)}</div>`}</div></div>`).join("");
   host().innerHTML = `<div class="card">
     <div class="meta"><span class="tag">${quizTitle()}</span><span>Hoàn thành</span></div>
+    <div class="hanko${pct >= 70 ? "" : " retry"}" aria-hidden="true">${pct >= 70 ? "合格" : "再挑戦"}</div>
     <div class="result-score"><strong>${S.score}/${n}</strong><span>${pct}% đúng</span></div>
     <p class="verdict">${verdict}</p>
     ${S.misses.length ? `<h2>Câu cần xem lại</h2><div class="misses">${misses}</div>` : ""}
