@@ -151,7 +151,7 @@ h2 { margin: 0; font-size: 1rem; }
 .search { font: inherit; flex: 1 1 240px; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 [hidden] { display: none !important; }
-body.wide .wrap { max-width: 1160px; }
+.wrap { max-width: 1160px; }   /* mọi tab dùng chung một bề rộng */
 /* thanh công cụ dùng chung: ngay dưới hàng tab, cùng vị trí ở mọi tab */
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 44px; margin-top: -8px; }
 .toolbar:empty { display: none; }
@@ -1294,7 +1294,6 @@ function renderNotes() {
 
 function go() {
   if (notesMod) notesMod.unmount();   // rời tab ghi chú: lưu nốt và đóng trình soạn thảo
-  document.body.classList.toggle("wide", ui.tab === "notes");   // tab ghi chú cần khung rộng hơn để soạn thảo
   saveUI(); S = null; renderNav();
   $view.innerHTML = "";   // xoá nội dung tab cũ (kể cả vùng quiz #qhost) trước khi vẽ tab mới
   if (ui.tab === "notes") { renderNotes(); $foot.innerHTML = "Ghi chú do giáo viên soạn, tự lưu khi gõ. Học viên chỉ cần mở tab này: buổi của hôm nay tự hiện ra."; return; }

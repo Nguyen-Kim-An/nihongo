@@ -6,7 +6,8 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY, TEACHER_USERNAME, TEACHER_EMAIL_DOMAIN
 // Thư viện (TipTap 2.27.3 + supabase-js 2.119.0) được đóng gói sẵn vào vendor/notes-libs.js — xem vendor/README.md.
 const libsP = () => import("./vendor/notes-libs.js");
 const TEACHER_EMAIL = `${TEACHER_USERNAME}@${TEACHER_EMAIL_DOMAIN}`;
-const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
+// ?demo=1 trên địa chỉ trang: ép chạy chế độ thử (lưu trên trình duyệt), không đụng dữ liệu thật
+const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY || new URLSearchParams(location.search).has("demo");
 const WEEKDAY = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 const TEXT_COLORS = [["", "Màu chữ mặc định"], ["#D33F3F", "Đỏ"], ["#D9822B", "Cam"], ["#2E9B5F", "Xanh lá"], ["#2F6FD6", "Xanh dương"], ["#8A4FD1", "Tím"]];
 const MARKS = [["", "Không tô nền"], ["rgba(255, 210, 0, 0.45)", "Tô vàng"], ["rgba(70, 200, 120, 0.35)", "Tô xanh lá"], ["rgba(255, 120, 170, 0.35)", "Tô hồng"], ["rgba(80, 150, 255, 0.35)", "Tô xanh dương"]];
@@ -142,11 +143,20 @@ export function unmount() {
 
 async function loadLibs() {
   const L = await libsP();
+  // Ảnh có thêm thuộc tính "width" (vd 50%) để giáo viên chỉnh cỡ ảnh ngay trong bài
+  const SizedImage = L.Image.extend({
+    addAttributes() {
+      return {
+        ...this.parent?.(),
+        width: { default: null, parseHTML: el => el.style.width || null, renderHTML: a => (a.width ? { style: `width:${a.width}` } : {}) },
+      };
+    },
+  });
   return {
     Editor: L.Editor,
     extensions: () => [
       L.StarterKit.configure({ heading: { levels: [1, 2, 3] } }), L.Underline, L.TextStyle, L.Color, L.Highlight.configure({ multicolor: true }),
-      L.Image.configure({ inline: false, allowBase64: true }), L.Link.configure({ openOnClick: true, autolink: true, HTMLAttributes: { target: "_blank", rel: "noopener" } }),
+      SizedImage.configure({ inline: false, allowBase64: true }), L.Link.configure({ openOnClick: true, autolink: true, HTMLAttributes: { target: "_blank", rel: "noopener" } }),
       L.Placeholder.configure({ placeholder: "Gõ ghi chú cho bài này… (có thể dán ảnh trực tiếp)" }),
       L.Table.configure({ resizable: false }), L.TableRow, L.TableCell, L.TableHeader,
     ],
@@ -271,6 +281,8 @@ function toolbarHTML() {
     ${b("table", "Bảng", "Chèn bảng 3×3")}${b("row", "+ Hàng", "Thêm hàng dưới")}${b("col", "+ Cột", "Thêm cột bên phải")}${b("deltable", "Xoá bảng", "Xoá bảng đang chọn")}
     <span class="nb-sep"></span>
     ${b("image", "Ảnh", "Chèn ảnh (tự nén trước khi tải lên)")}<input type="file" id="nb-file" accept="image/*" hidden>
+    <select class="nb-tsel" id="nb-imgsize" aria-label="Cỡ ảnh đang chọn" title="Bấm vào một ảnh rồi chọn cỡ">
+      <option value="">Cỡ ảnh</option><option value="25%">Nhỏ (25%)</option><option value="40%">Vừa (40%)</option><option value="60%">Lớn (60%)</option><option value="100%">Toàn khổ</option></select>
     ${b("clear", "Xoá định dạng", "Xoá định dạng")}${b("undo", "↶", "Hoàn tác (Ctrl+Z)")}${b("redo", "↷", "Làm lại (Ctrl+Y)")}
     <span class="nb-sep"></span>${listen}
   </div>`;
@@ -422,10 +434,12 @@ async function insertImage(file) {
   const c = ctx;
   try {
     setSave("upload");
-    const { blob, ext } = await compressImage(file);
+    const { blob, ext, w } = await compressImage(file);
     const url = await c.store.uploadImage(blob, ext);
     if (ctx !== c || !c.editor) return;
-    c.editor.chain().focus().setImage({ src: url, alt: file.name || "Ảnh ghi chú" }).run();
+    // cỡ mặc định: ảnh nhỏ giữ đúng cỡ thật, ảnh lớn chiếm 60% bề ngang trang
+    const width = w < 520 ? `${w}px` : "60%";
+    c.editor.chain().focus().setImage({ src: url, alt: file.name || "Ảnh ghi chú", width }).createParagraphNear().run();
     toast(`Đã chèn ảnh (đã nén còn ${Math.max(1, Math.round(blob.size / 1024))} KB).`);
   } catch (e) { setSave("error", "Chưa tải được ảnh"); toast("Chưa tải được ảnh: " + (e.message || e)); }
 }
@@ -452,6 +466,8 @@ function bindToolbar() {
   if (color) color.onchange = () => { color.value ? ed().setColor(color.value).run() : ed().unsetColor().run(); };
   const mark = document.getElementById("nb-mark");
   if (mark) mark.onchange = () => { mark.value ? ed().setHighlight({ color: mark.value }).run() : ed().unsetHighlight().run(); };
+  const size = document.getElementById("nb-imgsize");
+  if (size) size.onchange = () => { if (size.value) c.editor.chain().focus().updateAttributes("image", { width: size.value }).run(); };
   const file = document.getElementById("nb-file");
   if (file) file.onchange = () => { [...file.files].forEach(insertImage); file.value = ""; };
 }
@@ -466,6 +482,8 @@ function syncToolbar() {
   ["row", "col", "deltable"].forEach(k => { const b = tb.querySelector(`[data-cmd="${k}"]`); if (b) b.disabled = !inTable; });
   const ud = { undo: e.can().undo(), redo: e.can().redo() };
   Object.entries(ud).forEach(([k, v]) => { const b = tb.querySelector(`[data-cmd="${k}"]`); if (b) b.disabled = !v; });
+  const size = document.getElementById("nb-imgsize");
+  if (size) { const img = e.isActive("image"); size.disabled = !img; const wv = img ? e.getAttributes("image").width || "" : ""; size.value = [...size.options].some(o => o.value === wv) ? wv : ""; }
   const block = document.getElementById("nb-block");
   if (block) block.value = [1, 2, 3].find(l => e.isActive("heading", { level: l })) ? String([1, 2, 3].find(l => e.isActive("heading", { level: l }))) : "p";
   const color = document.getElementById("nb-color");
@@ -584,30 +602,35 @@ function injectStyle() {
 .nb-field input:focus-visible, .nb-search:focus-visible, .nb-tsel:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .nb-grow { flex: 1 1 220px; }
 .nb-danger { color: var(--bad); border-color: var(--bad); }
-.nb-tabs { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.nb-tabs { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; border-bottom: 1px solid var(--line); scrollbar-width: none; flex: none; }
+.nb-tabs::-webkit-scrollbar { display: none; }
 .nb-tab { font: inherit; font-size: 0.9rem; white-space: nowrap; padding: 8px 12px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); cursor: pointer; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
 .nb-tab:hover { color: var(--fg); }
 .nb-tab.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 .nb-tab-add { color: var(--accent); }
 .nb-toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .nb-toolbar.read { justify-content: flex-end; border: 0; padding: 0; position: static; }
-.nb-tb { font: inherit; font-size: 0.85rem; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 7px; border: 1px solid transparent; background: none; color: var(--fg); cursor: pointer; }
+.nb-tb { font: inherit; font-size: 0.9rem; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid transparent; background: none; color: var(--fg); cursor: pointer; }
 .nb-tb:hover:not(:disabled) { background: var(--accent-soft); }
 .nb-tb[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .nb-tb:disabled { opacity: 0.35; cursor: default; }
 .nb-tb-wide { border-color: var(--line); }
-.nb-tsel { font: inherit; font-size: 0.85rem; height: 32px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 0 6px; max-width: 150px; }
+.nb-tsel:disabled { opacity: 0.45; }
+.nb-tsel { font: inherit; font-size: 0.88rem; height: 34px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 0 6px; max-width: 150px; }
 .nb-sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
-.nb-paper { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 4px; }
-.nb-paper.read { border: 0; padding: 0; background: none; }
-.nb-doc { min-height: 360px; padding: 16px 18px; outline: none; font-size: 1rem; line-height: 1.75; background: var(--surface); border-radius: 8px; word-break: break-word; }
-.nb-paper.read .nb-doc { font-size: 1.06rem; min-height: 0; padding: 4px 0; }
-.nb-doc:focus-visible { box-shadow: 0 0 0 2px var(--accent-soft); }
-.nb-doc h1 { font-size: 1.45rem; margin: 18px 0 8px; } .nb-doc h2 { font-size: 1.22rem; margin: 16px 0 6px; } .nb-doc h3 { font-size: 1.05rem; margin: 14px 0 4px; }
-.nb-doc p { margin: 0 0 8px; } .nb-doc ul, .nb-doc ol { padding-left: 1.4em; margin: 0 0 8px; }
-.nb-doc blockquote { margin: 8px 0; padding: 4px 14px; border-left: 3px solid var(--accent); color: var(--muted); }
-.nb-doc img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 8px 0; }
-.nb-doc img.ProseMirror-selectednode { outline: 3px solid var(--accent); }
+/* trang giấy: khổ chữ lớn, đủ rộng để đọc và soạn thoải mái */
+.nb-paper { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.nb-paper.read { border: 0; background: none; }
+.nb-doc { min-height: 62vh; padding: 28px 36px 40px; outline: none; font-size: 1.12rem; line-height: 1.85; word-break: break-word; }
+.nb-paper.read .nb-doc { font-size: 1.15rem; min-height: 0; padding: 6px 2px; }
+.nb-doc:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-soft); border-radius: 12px; }
+.nb-doc h1 { font-size: 1.6rem; line-height: 1.35; margin: 22px 0 10px; } .nb-doc h2 { font-size: 1.35rem; line-height: 1.4; margin: 20px 0 8px; } .nb-doc h3 { font-size: 1.15rem; margin: 16px 0 6px; }
+.nb-doc > :first-child { margin-top: 0; }
+.nb-doc p { margin: 0 0 10px; } .nb-doc ul, .nb-doc ol { padding-left: 1.5em; margin: 0 0 10px; } .nb-doc li { margin: 2px 0; }
+.nb-doc blockquote { margin: 10px 0; padding: 6px 16px; border-left: 3px solid var(--accent); color: var(--muted); }
+/* ảnh: căn giữa, bo nhẹ, không méo; cỡ do giáo viên chọn (mặc định 60% bề ngang) */
+.nb-doc img { display: block; max-width: 100%; height: auto; margin: 14px auto; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.nb-doc img.ProseMirror-selectednode { outline: 2px solid var(--accent); outline-offset: 3px; }
 .nb-doc table { border-collapse: collapse; width: 100%; margin: 8px 0; table-layout: fixed; }
 .nb-doc td, .nb-doc th { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
 .nb-doc th { background: var(--accent-soft); text-align: left; }
@@ -636,7 +659,8 @@ function injectStyle() {
   .nb-list { display: none; }
   .nb-ssel { display: block; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
   .nb-main { padding: 16px 14px; }
-  .nb-doc { padding: 12px; }
+  .nb-doc { padding: 16px 14px 24px; font-size: 1.05rem; min-height: 50vh; }
+  .nb-doc img { width: auto !important; max-width: 100%; }
 }`;
   document.head.appendChild(st);
 }
