@@ -152,6 +152,7 @@ export function unmount() {
   clearTimeout(c.timer); clearTimeout(c.titleTimer); clearTimeout(c.retry); clearTimeout(c.reloadT); clearTimeout(c.cleanT);
   if (c.unsub) c.unsub();
   if (c.editor) c.editor.destroy();
+  if (c.ddOutside) document.removeEventListener("pointerdown", c.ddOutside);
   removeEventListener("online", c.onOnline); removeEventListener("pagehide", c.onLeave);
   ctx = null;
 }
@@ -237,7 +238,7 @@ async function render() {
 
   c.view.innerHTML = `
     ${c.store.demo ? `<div class="nb-demo"><b>Chế độ thử</b> · chưa kết nối Supabase nên ghi chú chỉ lưu trên trình duyệt này. Đăng nhập giáo viên bằng tên <b>${esc(TEACHER_USERNAME)}</b> (mật khẩu bất kỳ) để thử soạn.</div>` : ""}
-    <div class="nb">
+    <div class="nb${sideOpen() ? "" : " side-off"}">
       <aside class="nb-side">
         <input type="search" id="nb-q" class="nb-search" placeholder="Tìm trong ghi chú…" value="${esc(c.query)}" aria-label="Tìm trong ghi chú">
         ${c.teacher ? `<button type="button" class="btn sm nb-add" id="nb-addS">+ Buổi mới</button>` : ""}
@@ -255,58 +256,90 @@ function emptyHTML() {
     : `<div class="nb-empty"><h2>Chưa có ghi chú</h2><p>Giáo viên chưa tạo buổi học nào. Khi có, buổi của hôm nay sẽ tự mở ở đây.</p></div>`;
 }
 
+// biểu tượng nét mảnh cho thanh công cụ (kiểu Google Docs)
+const IC = {
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
+  bullet: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+  ordered: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4.5h1.2v4M3.8 8.5h2.6M3.8 14.2a1.2 1.2 0 0 1 2.4.2c0 1.1-2.4 1.6-2.4 3.1h2.6"/>',
+  quote: '<path d="M6 8h4v4c0 2.5-1.6 4.2-3.5 5M14 8h4v4c0 2.5-1.6 4.2-3.5 5"/>',
+  hr: '<path d="M3 12h18"/><path d="M8 7h8M8 17h8" opacity=".45"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/>',
+  clear: '<path d="M5 7V5h12v2M11 5 8 19M6 19h5"/><path d="m15 14 5 5m0-5-5 5"/>',
+  speak: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  more: '<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>',
+  marker: '<path d="m14 4 6 6-8.5 8.5H6v-5.5z"/><path d="M4 21h9"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+};
+const svg = (k, cls = "nb-ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const sideOpen = () => lsGet("minna36-nb-side", true);
+
 function sessionHTML(s) {
   const c = ctx, ns = notesOf(s), n = ns.find(x => x.id === c.curN), idx = c.sessions.findIndex(x => x.id === s.id);
-  const prev = c.sessions[idx - 1], next = c.sessions[idx + 1];
-  const tabs = ns.map((x, i) => `<button type="button" role="tab" class="nb-tab${x.id === c.curN ? " on" : ""}" data-n="${x.id}" aria-selected="${x.id === c.curN}">Bài ${i + 1}${x.title ? ` · ${esc(x.title)}` : ""}</button>`).join("");
-  const T = c.teacher;
+  const prev = c.sessions[idx - 1], next = c.sessions[idx + 1], T = c.teacher, ni = ns.findIndex(x => x.id === c.curN);
+  const tabs = ns.map((x, i) => `<button type="button" role="tab" class="nb-tab${x.id === c.curN ? " on" : ""}" data-n="${x.id}" aria-selected="${x.id === c.curN}"><span class="nb-tabno">${i + 1}</span><span class="nb-tabt">${x.title ? esc(x.title) : `Bài ${i + 1}`}</span></button>`).join("");
   return `
-    <header class="nb-head">
-      <div class="nb-kicker">Buổi ${numberOf(s.id)}${s.date === dayKey() ? " · hôm nay" : ""}</div>
-      <h2 class="nb-title">${fmtDate(s.date)}</h2>
-      ${T ? `<div class="nb-srow">
-          <label class="nb-field"><span>Ngày</span><input type="date" id="nb-sdate" value="${s.date}"></label>
-          <label class="nb-field nb-grow"><span>Chủ đề buổi</span><input type="text" id="nb-stitle" value="${esc(s.title)}" placeholder="Ví dụ: Ôn bài 14–15" maxlength="120"></label>
-          <button type="button" class="btn ghost sm nb-danger" id="nb-delS">${c.confirm === "s" ? "Bấm lần nữa để xoá buổi" : "Xoá buổi"}</button>
-        </div>` : s.title ? `<p class="nb-stopic">${esc(s.title)}</p>` : ""}
+    <header class="nb-docbar">
+      <button type="button" class="nb-icon" id="nb-sidebtn" aria-label="Ẩn hoặc hiện danh sách buổi" aria-pressed="${sideOpen()}" title="Danh sách buổi">${svg("menu")}</button>
+      <div class="nb-docmeta">
+        <div class="nb-kicker">Buổi ${numberOf(s.id)} · ${fmtDate(s.date)}${s.date === dayKey() ? " · hôm nay" : ""}</div>
+        ${T ? `<input type="text" id="nb-stitle" class="nb-topic" value="${esc(s.title)}" placeholder="Chủ đề buổi (ví dụ: Ôn bài 14–15)" maxlength="120" aria-label="Chủ đề buổi">`
+            : `<h2 class="nb-topic ro">${s.title ? esc(s.title) : fmtDate(s.date)}</h2>`}
+      </div>
+      <div class="nb-docact">
+        <button type="button" class="nb-icon" ${prev ? `data-s="${prev.id}" title="Buổi ${numberOf(prev.id)} · ${fmtShort(prev.date)}"` : "disabled"} aria-label="Buổi trước">${svg("left")}</button>
+        <button type="button" class="nb-icon" ${next ? `data-s="${next.id}" title="Buổi ${numberOf(next.id)} · ${fmtShort(next.date)}"` : "disabled"} aria-label="Buổi sau">${svg("right")}</button>
+        ${T ? `<label class="nb-datechip" title="Đổi ngày của buổi">${svg("cal")}<input type="date" id="nb-sdate" value="${s.date}" aria-label="Ngày của buổi"></label>
+          <details class="nb-more"${c.confirm === "s" ? " open" : ""}><summary class="nb-icon" aria-label="Tuỳ chọn buổi">${svg("more")}</summary>
+            <div class="nb-menu"><button type="button" class="nb-mi danger" id="nb-delS">${svg("trash")}${c.confirm === "s" ? "Bấm lần nữa để xoá buổi" : "Xoá buổi này"}</button></div></details>` : ""}
+      </div>
     </header>
-    <div class="nb-tabs" role="tablist" aria-label="Các bài trong buổi">${tabs}${T ? `<button type="button" class="nb-tab nb-tab-add" id="nb-addN">+ Thêm bài</button>` : ""}</div>
+    <div class="nb-tabbar">
+      <div class="nb-tabs" role="tablist" aria-label="Các bài trong buổi">${tabs}${T ? `<button type="button" class="nb-tab nb-tab-add" id="nb-addN">${svg("plus")}<span>Thêm bài</span></button>` : ""}</div>
+      ${T && n ? `<div class="nb-tabtools">
+        <button type="button" class="nb-icon" id="nb-left" ${ni === 0 ? "disabled" : ""} aria-label="Chuyển bài sang trái" title="Chuyển bài sang trái">${svg("left")}</button>
+        <button type="button" class="nb-icon" id="nb-right" ${ni === ns.length - 1 ? "disabled" : ""} aria-label="Chuyển bài sang phải" title="Chuyển bài sang phải">${svg("right")}</button>
+        <button type="button" class="nb-icon${c.confirm === "n" ? " nb-armed" : ""}" id="nb-delN" aria-label="Xoá bài" title="${c.confirm === "n" ? "Bấm lần nữa để xoá bài" : "Xoá bài"}">${svg("trash")}${c.confirm === "n" ? "<span>Xoá?</span>" : ""}</button>
+      </div>` : ""}
+    </div>
     ${n ? `
-      ${T ? `<div class="nb-nrow">
-          <label class="nb-field nb-grow"><span>Tên bài</span><input type="text" id="nb-ntitle" value="${esc(n.title)}" placeholder="Ví dụ: Thể て, Kanji chương 3" maxlength="120"></label>
-          <button type="button" class="btn ghost sm" id="nb-left" ${ns[0].id === n.id ? "disabled" : ""} aria-label="Chuyển bài sang trái">←</button>
-          <button type="button" class="btn ghost sm" id="nb-right" ${ns[ns.length - 1].id === n.id ? "disabled" : ""} aria-label="Chuyển bài sang phải">→</button>
-          <button type="button" class="btn ghost sm nb-danger" id="nb-delN">${c.confirm === "n" ? "Bấm lần nữa để xoá bài" : "Xoá bài"}</button>
-        </div>` : ""}
       ${toolbarHTML()}
-      <div class="nb-paper${T ? "" : " read"}"><div id="nb-editor" class="nb-editor"><div class="nb-loading">Đang mở bài…</div></div></div>`
-    : `<div class="nb-empty"><p>${T ? "Buổi này chưa có bài. Bấm <b>+ Thêm bài</b> để bắt đầu ghi chú." : "Buổi này chưa có bài nào."}</p></div>`}
-    <nav class="nb-pager">
-      ${prev ? `<button type="button" class="btn ghost sm" data-s="${prev.id}">‹ Buổi ${numberOf(prev.id)} · ${fmtShort(prev.date)}</button>` : "<span></span>"}
-      ${next ? `<button type="button" class="btn ghost sm" data-s="${next.id}">Buổi ${numberOf(next.id)} · ${fmtShort(next.date)} ›</button>` : "<span></span>"}
-    </nav>`;
+      <div class="nb-canvas"><article class="nb-paper${T ? "" : " read"}">
+        ${T ? `<input type="text" id="nb-ntitle" class="nb-ptitle" value="${esc(n.title)}" placeholder="Tên bài (ví dụ: Thể て, Kanji chương 3)" maxlength="120" aria-label="Tên bài">`
+            : `<h1 class="nb-ptitle ro">${n.title ? esc(n.title) : `Bài ${ni + 1}`}</h1>`}
+        <div id="nb-editor" class="nb-editor"><div class="nb-loading">Đang mở bài…</div></div>
+      </article></div>`
+    : `<div class="nb-canvas"><div class="nb-paper nb-empty"><p>${T ? "Buổi này chưa có bài. Bấm <b>Thêm bài</b> để bắt đầu ghi chú." : "Buổi này chưa có bài nào."}</p></div></div>`}`;
 }
 
 function toolbarHTML() {
-  const b = (cmd, label, title) => `<button type="button" class="nb-tb" data-cmd="${cmd}" title="${title}" aria-label="${title}">${label}</button>`;
-  const listen = `<button type="button" class="nb-tb nb-tb-wide" data-cmd="say" title="Bôi đen đoạn chữ Nhật rồi bấm để nghe phát âm">Nghe đoạn chọn</button>`;
-  if (!ctx.teacher) return `<div class="nb-toolbar read">${listen}</div>`;
+  const b = (cmd, inner, title, cls = "") => `<button type="button" class="nb-tb${cls}" data-cmd="${cmd}" title="${title}" aria-label="${title}">${inner}</button>`;
+  const sep = `<span class="nb-sep" aria-hidden="true"></span>`;
+  const listen = `<button type="button" class="nb-tb nb-tb-text" data-cmd="say" title="Bôi đen đoạn chữ Nhật rồi bấm để nghe phát âm">${svg("speak")}<span>Nghe đoạn chọn</span></button>`;
+  if (!ctx.teacher) return `<div class="nb-toolbar read"><div class="nb-tbrow">${listen}</div></div>`;
+  const swatches = (attr, list, label) => `<div class="nb-pop" role="menu" aria-label="${label}">${list.map(([v, l]) =>
+    `<button type="button" class="nb-sw${v ? "" : " none"}" data-${attr}="${v}" title="${l}" aria-label="${l}" style="${v ? `--sw:${v}` : ""}"></button>`).join("")}</div>`;
   return `<div class="nb-toolbar" role="toolbar" aria-label="Định dạng ghi chú">
-    <select class="nb-tsel" id="nb-block" aria-label="Kiểu đoạn"><option value="p">Đoạn văn</option><option value="1">Tiêu đề 1</option><option value="2">Tiêu đề 2</option><option value="3">Tiêu đề 3</option></select>
-    <span class="nb-sep"></span>
-    ${b("bold", "<b>B</b>", "Đậm (Ctrl+B)")}${b("italic", "<i>I</i>", "Nghiêng (Ctrl+I)")}${b("underline", "<u>U</u>", "Gạch chân (Ctrl+U)")}${b("strike", "<s>S</s>", "Gạch ngang")}
-    <select class="nb-tsel" id="nb-color" aria-label="Màu chữ">${TEXT_COLORS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>
-    <select class="nb-tsel" id="nb-mark" aria-label="Tô nền">${MARKS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>
-    <span class="nb-sep"></span>
-    ${b("bullet", "• Danh sách", "Danh sách gạch đầu dòng")}${b("ordered", "1. Danh sách", "Danh sách đánh số")}${b("quote", "❝", "Trích dẫn")}
-    <span class="nb-sep"></span>
-    ${b("table", "Bảng", "Chèn bảng 3×3")}${b("row", "+ Hàng", "Thêm hàng bên dưới ô đang chọn")}${b("delrow", "− Hàng", "Xoá hàng đang chọn")}${b("col", "+ Cột", "Thêm cột bên phải ô đang chọn")}${b("delcol", "− Cột", "Xoá cột đang chọn")}${b("deltable", "Xoá bảng", "Xoá cả bảng")}
-    <span class="nb-sep"></span>
-    ${b("image", "Ảnh", "Chèn ảnh (tự nén trước khi tải lên)")}<input type="file" id="nb-file" accept="image/*" hidden>
-    <select class="nb-tsel" id="nb-imgsize" aria-label="Cỡ ảnh đang chọn" title="Bấm vào một ảnh rồi chọn cỡ">
-      <option value="">Cỡ ảnh</option><option value="s">Nhỏ</option><option value="m">Vừa</option><option value="l">Lớn</option><option value="full">Toàn khổ</option></select>
-    ${b("clear", "Xoá định dạng", "Xoá định dạng")}${b("undo", "↶", "Hoàn tác (Ctrl+Z)")}${b("redo", "↷", "Làm lại (Ctrl+Y)")}
-    <span class="nb-sep"></span>${listen}
+    <div class="nb-tbrow">
+      ${b("undo", svg("undo"), "Hoàn tác (Ctrl+Z)")}${b("redo", svg("redo"), "Làm lại (Ctrl+Y)")}${sep}
+      <select class="nb-tsel" id="nb-block" aria-label="Kiểu đoạn" title="Kiểu đoạn"><option value="p">Văn bản thường</option><option value="1">Tiêu đề 1</option><option value="2">Tiêu đề 2</option><option value="3">Tiêu đề 3</option></select>${sep}
+      ${b("bold", "<b>B</b>", "Đậm (Ctrl+B)", " nb-tl")}${b("italic", "<i>I</i>", "Nghiêng (Ctrl+I)", " nb-tl")}${b("underline", "<u>U</u>", "Gạch chân (Ctrl+U)", " nb-tl")}${b("strike", "<s>S</s>", "Gạch ngang", " nb-tl")}
+      <details class="nb-dd"><summary class="nb-tb nb-tl" title="Màu chữ" aria-label="Màu chữ"><span class="nb-a">A<i id="nb-colorbar"></i></span></summary>${swatches("color", TEXT_COLORS, "Màu chữ")}</details>
+      <details class="nb-dd"><summary class="nb-tb" title="Tô nền chữ" aria-label="Tô nền chữ">${svg("marker")}<i class="nb-markbar" id="nb-markbar"></i></summary>${swatches("mark", MARKS, "Tô nền")}</details>${sep}
+      ${b("bullet", svg("bullet"), "Danh sách gạch đầu dòng")}${b("ordered", svg("ordered"), "Danh sách đánh số")}${b("quote", svg("quote"), "Trích dẫn")}${b("hr", svg("hr"), "Đường kẻ ngang")}${sep}
+      ${b("link", svg("link"), "Chèn đường link")}${b("image", svg("image"), "Chèn ảnh (tự nén trước khi tải lên)")}<input type="file" id="nb-file" accept="image/*" hidden>${b("table", svg("table"), "Chèn bảng 3×3")}${sep}
+      ${b("clear", svg("clear"), "Xoá định dạng")}${sep}${b("say", svg("speak"), "Nghe đoạn đã bôi đen (phát âm tiếng Nhật)")}
+    </div>
+    <div class="nb-ctx" id="nb-ctx-table" hidden><span class="nb-ctxl">Bảng</span>
+      ${b("row", "+ Hàng", "Thêm hàng bên dưới", " nb-tb-text")}${b("delrow", "− Hàng", "Xoá hàng đang chọn", " nb-tb-text")}${b("col", "+ Cột", "Thêm cột bên phải", " nb-tb-text")}${b("delcol", "− Cột", "Xoá cột đang chọn", " nb-tb-text")}${b("deltable", "Xoá bảng", "Xoá cả bảng", " nb-tb-text danger")}</div>
+    <div class="nb-ctx" id="nb-ctx-image" hidden><span class="nb-ctxl">Cỡ ảnh</span>
+      ${[["s", "Nhỏ"], ["m", "Vừa"], ["l", "Lớn"], ["full", "Toàn khổ"]].map(([v, l]) => `<button type="button" class="nb-tb nb-tb-text" data-size="${v}" aria-pressed="false">${l}</button>`).join("")}</div>
   </div>`;
 }
 
@@ -356,6 +389,8 @@ function bindPage() {
   v.querySelectorAll(".nb-tab[data-n]").forEach(b => b.onclick = async () => { if (b.dataset.n === c.curN) return; await flush(); c.curN = b.dataset.n; c.confirm = null; await render(); });
   const sel = $("nb-ssel"); if (sel) sel.onchange = async () => { await flush(); c.curS = sel.value; c.curN = notesOf(curSession())[0]?.id || null; await render(); };
   const q = $("nb-q"); if (q) q.oninput = () => { c.query = q.value; clearTimeout(c.qT); c.qT = setTimeout(async () => { const pos = q.selectionStart; await flush(); await render(); const q2 = $("nb-q"); q2.focus(); q2.setSelectionRange(pos, pos); }, 250); };
+  const sb = $("nb-sidebtn");
+  if (sb) sb.onclick = () => { const open = !sideOpen(); lsSet("minna36-nb-side", open); v.querySelector(".nb")?.classList.toggle("side-off", !open); sb.setAttribute("aria-pressed", String(open)); };
   if (!c.teacher) return;
   const s = curSession();
   if ($("nb-addS")) $("nb-addS").onclick = addSession;
@@ -371,7 +406,7 @@ function bindPage() {
   $("nb-ntitle").oninput = e => {
     n.title = e.target.value;
     const tab = v.querySelector(`.nb-tab[data-n="${n.id}"]`), i = notesOf(s).findIndex(x => x.id === n.id);
-    if (tab) tab.textContent = `Bài ${i + 1}${n.title ? ` · ${n.title}` : ""}`;
+    const tt = tab?.querySelector(".nb-tabt"); if (tt) tt.textContent = n.title || `Bài ${i + 1}`;
     clearTimeout(c.titleTimer); setSave("pending");
     c.titleTimer = setTimeout(async () => { await guard(() => c.store.updateNote(n.id, { title: n.title })); c.savedAt = new Date(); setSave("saved"); }, 800);
   };
@@ -400,7 +435,7 @@ async function addSession() {
   const n = await guard(() => c.store.addNote(s.id, 1));
   c.curN = n.id; c.query = "";
   await reload();
-  toast(`Đã tạo Buổi ${numberOf(s.id)} (${fmtShort(today)}). Có thể đổi ngày ở ô Ngày.`);
+  toast(`Đã tạo Buổi ${numberOf(s.id)} (${fmtShort(today)}). Bấm biểu tượng lịch để đổi ngày.`);
 }
 
 async function addNote() {
@@ -475,10 +510,18 @@ function bindToolbar() {
   const ed = () => c.editor.chain().focus();
   const run = {
     bold: () => ed().toggleBold().run(), italic: () => ed().toggleItalic().run(), underline: () => ed().toggleUnderline().run(), strike: () => ed().toggleStrike().run(),
-    bullet: () => ed().toggleBulletList().run(), ordered: () => ed().toggleOrderedList().run(), quote: () => ed().toggleBlockquote().run(),
+    bullet: () => ed().toggleBulletList().run(), ordered: () => ed().toggleOrderedList().run(), quote: () => ed().toggleBlockquote().run(), hr: () => ed().setHorizontalRule().run(),
     table: () => ed().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(), row: () => ed().addRowAfter().run(), col: () => ed().addColumnAfter().run(), deltable: () => ed().deleteTable().run(),
     delrow: () => ed().deleteRow().run(), delcol: () => ed().deleteColumn().run(),
     image: () => document.getElementById("nb-file").click(),
+    link: () => {
+      const cur = c.editor.getAttributes("link").href || "";
+      const url = prompt("Dán đường link (để trống để bỏ link):", cur);
+      if (url === null) return;
+      const u = url.trim();
+      if (!u) ed().extendMarkRange("link").unsetLink().run();
+      else ed().extendMarkRange("link").setLink({ href: /^https?:\/\//i.test(u) ? u : "https://" + u }).run();
+    },
     clear: () => ed().unsetAllMarks().clearNodes().run(), undo: () => ed().undo().run(), redo: () => ed().redo().run(),
     say: () => {
       const sel = c.editor.state.selection, text = c.editor.state.doc.textBetween(sel.from, sel.to, " ").trim() || String(getSelection() || "").trim();
@@ -487,36 +530,34 @@ function bindToolbar() {
     },
   };
   tb.querySelectorAll("[data-cmd]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => run[b.dataset.cmd]?.(); });
+  const closeDd = () => tb.querySelectorAll("details.nb-dd[open]").forEach(d => d.open = false);
+  tb.querySelectorAll("details.nb-dd").forEach(d => d.addEventListener("toggle", () => { if (d.open) tb.querySelectorAll("details.nb-dd").forEach(o => { if (o !== d) o.open = false; }); }));
+  tb.querySelectorAll("[data-color]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const v = b.dataset.color; v ? ed().setColor(v).run() : ed().unsetColor().run(); closeDd(); }; });
+  tb.querySelectorAll("[data-mark]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const v = b.dataset.mark; v ? ed().setHighlight({ color: v }).run() : ed().unsetHighlight().run(); closeDd(); }; });
+  tb.querySelectorAll("[data-size]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => c.editor.chain().focus().updateAttributes("image", { size: b.dataset.size, width: null }).run(); });
   const block = document.getElementById("nb-block");
   if (block) block.onchange = () => { block.value === "p" ? ed().setParagraph().run() : ed().toggleHeading({ level: +block.value }).run(); };
-  const color = document.getElementById("nb-color");
-  if (color) color.onchange = () => { color.value ? ed().setColor(color.value).run() : ed().unsetColor().run(); };
-  const mark = document.getElementById("nb-mark");
-  if (mark) mark.onchange = () => { mark.value ? ed().setHighlight({ color: mark.value }).run() : ed().unsetHighlight().run(); };
-  const size = document.getElementById("nb-imgsize");
-  if (size) size.onchange = () => { if (size.value) c.editor.chain().focus().updateAttributes("image", { size: size.value, width: null }).run(); };
   const file = document.getElementById("nb-file");
   if (file) file.onchange = () => { [...file.files].forEach(insertImage); file.value = ""; };
+  if (!c.ddOutside) { c.ddOutside = e => { if (!e.target.closest?.("details.nb-dd, details.nb-more")) document.querySelectorAll("details.nb-dd[open], details.nb-more[open]").forEach(d => d.open = false); }; document.addEventListener("pointerdown", c.ddOutside); }
 }
 
 function syncToolbar() {
   const c = ctx; if (!c?.editor || !c.teacher) return;
   const e = c.editor, tb = c.view.querySelector(".nb-toolbar"); if (!tb) return;
   const act = { bold: e.isActive("bold"), italic: e.isActive("italic"), underline: e.isActive("underline"), strike: e.isActive("strike"),
-    bullet: e.isActive("bulletList"), ordered: e.isActive("orderedList"), quote: e.isActive("blockquote") };
+    bullet: e.isActive("bulletList"), ordered: e.isActive("orderedList"), quote: e.isActive("blockquote"), link: e.isActive("link") };
   tb.querySelectorAll("[data-cmd]").forEach(b => { if (b.dataset.cmd in act) b.setAttribute("aria-pressed", String(act[b.dataset.cmd])); });
-  const inTable = e.isActive("table");
-  ["row", "col", "delrow", "delcol", "deltable"].forEach(k => { const b = tb.querySelector(`[data-cmd="${k}"]`); if (b) b.disabled = !inTable; });
   const ud = { undo: e.can().undo(), redo: e.can().redo() };
   Object.entries(ud).forEach(([k, v]) => { const b = tb.querySelector(`[data-cmd="${k}"]`); if (b) b.disabled = !v; });
-  const size = document.getElementById("nb-imgsize");
-  if (size) { const img = e.isActive("image"); size.disabled = !img; const sv = img ? e.getAttributes("image").size || "" : ""; size.value = [...size.options].some(o => o.value === sv) ? sv : ""; }
+  // thanh phụ theo ngữ cảnh: chỉ hiện khi con trỏ trong bảng / khi chọn ảnh
+  const tbl = document.getElementById("nb-ctx-table"); if (tbl) tbl.hidden = !e.isActive("table");
+  const img = e.isActive("image"), ib = document.getElementById("nb-ctx-image");
+  if (ib) { ib.hidden = !img; const sv = img ? e.getAttributes("image").size || "" : ""; ib.querySelectorAll("[data-size]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.size === sv))); }
   const block = document.getElementById("nb-block");
-  if (block) block.value = [1, 2, 3].find(l => e.isActive("heading", { level: l })) ? String([1, 2, 3].find(l => e.isActive("heading", { level: l }))) : "p";
-  const color = document.getElementById("nb-color");
-  if (color) { const v = e.getAttributes("textStyle").color || ""; color.value = TEXT_COLORS.some(x => x[0] === v) ? v : ""; }
-  const mark = document.getElementById("nb-mark");
-  if (mark) { const v = e.getAttributes("highlight").color || ""; mark.value = MARKS.some(x => x[0] === v) ? v : ""; }
+  if (block) { const h = [1, 2, 3].find(l => e.isActive("heading", { level: l })); block.value = h ? String(h) : "p"; }
+  const cb = document.getElementById("nb-colorbar"); if (cb) cb.style.background = e.getAttributes("textStyle").color || "currentColor";
+  const mb = document.getElementById("nb-markbar"); if (mb) mb.style.background = e.getAttributes("highlight").color || "transparent";
 }
 
 // ---------- tự lưu ----------
@@ -747,6 +788,109 @@ function injectStyle() {
   .nb-main { padding: 16px 14px; }
   .nb-doc { padding: 16px 14px 24px; font-size: 1.05rem; min-height: 50vh; }
   .nb-doc img[style] { width: auto !important; }
-}`;
+}
+/* ===== bố cục kiểu Google Docs: thanh tài liệu, thanh công cụ một hàng, trang giấy ở giữa ===== */
+.nb { grid-template-columns: 240px minmax(0, 1fr); transition: grid-template-columns 0.2s ease-out; }
+.nb.side-off { grid-template-columns: 0 minmax(0, 1fr); gap: 0; }
+.nb.side-off .nb-side { visibility: hidden; overflow: hidden; }
+.nb-main { background: none; border: 0; border-radius: 0; padding: 0; gap: 10px; box-shadow: none; }
+.nb-main::after { display: none; }
+.nb-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 36px; height: 36px; padding: 0 6px; border-radius: 8px;
+  border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; font-size: 0.85rem; }
+.nb-icon:hover:not(:disabled) { background: var(--accent-soft); color: var(--fg); }
+.nb-icon:disabled { opacity: 0.35; cursor: default; }
+.nb-icon[aria-pressed="true"] { color: var(--accent); }
+.nb-icon.nb-armed { color: #fff; background: var(--bad); }
+.nb-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nb-docbar { display: flex; flex-direction: row; text-align: left; align-items: center; gap: 10px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.nb-docmeta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nb-kicker { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.nb-topic { font: inherit; font-size: 1.2rem; font-weight: 700; color: var(--fg); margin: 0; padding: 2px 6px; margin-left: -6px; border: 1px solid transparent; border-radius: 6px; background: none; width: 100%; box-sizing: border-box; }
+.nb-topic:hover { border-color: var(--line); }
+.nb-topic:focus { outline: none; border-color: var(--accent); background: var(--bg); }
+.nb-topic.ro { padding-left: 0; margin-left: 0; }
+.nb-docact { display: flex; align-items: center; gap: 2px; }
+.nb-datechip { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 4px 0 8px; border-radius: 8px; color: var(--muted); cursor: pointer; }
+.nb-datechip:hover { background: var(--accent-soft); }
+.nb-datechip input { font: inherit; font-size: 0.875rem; color: var(--fg); background: none; border: 0; padding: 0; width: 8.6em; cursor: pointer; }
+.nb-datechip input:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
+.nb-more { position: relative; }
+.nb-more > summary { list-style: none; }
+.nb-more > summary::-webkit-details-marker { display: none; }
+.nb-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 200px; padding: 6px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow), 0 12px 28px -12px rgba(0, 0, 0, 0.35); }
+.nb-mi { display: flex; align-items: center; gap: 8px; width: 100%; font: inherit; font-size: 0.9rem; text-align: left; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--fg); cursor: pointer; }
+.nb-mi:hover { background: var(--accent-soft); }
+.nb-mi.danger { color: var(--bad); }
+.nb-mi .nb-ic { width: 18px; height: 18px; }
+/* bài trong buổi: như các tab tài liệu */
+.nb-tabbar { display: flex; align-items: center; gap: 8px; }
+.nb-tabs { flex: 1; min-width: 0; gap: 4px; border-bottom: 0; padding: 2px 0; }
+.nb-tab { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; margin: 0; background: var(--surface); color: var(--muted); max-width: 240px; }
+.nb-tab.on { color: var(--fg); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.nb-tabno { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); font-size: 0.75rem; font-weight: 700; }
+.nb-tab.on .nb-tabno { background: var(--accent); color: var(--on-accent); }
+.nb-tabt { overflow: hidden; text-overflow: ellipsis; }
+.nb-tab-add { border-style: dashed; color: var(--accent); padding-left: 10px; }
+.nb-tab-add .nb-ic { width: 16px; height: 16px; }
+.nb-tabtools { display: flex; gap: 2px; }
+/* thanh công cụ: một hàng, cuộn ngang nếu thiếu chỗ; thanh phụ cho bảng / ảnh hiện theo ngữ cảnh */
+.nb-toolbar { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; padding: 4px; border-radius: 999px; box-shadow: var(--shadow); }
+.nb-toolbar:has(.nb-ctx:not([hidden])) { border-radius: 16px; }
+.nb-toolbar.read { flex-direction: row; justify-content: flex-end; border-radius: 0; box-shadow: none; }
+.nb-tbrow { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 0 4px; }
+.nb-tbrow::-webkit-scrollbar { display: none; }
+.nb-ctx { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 6px 8px 4px; margin-top: 4px; border-top: 1px solid var(--line); }
+.nb-ctx[hidden] { display: none; }
+.nb-ctxl { font-size: 0.8125rem; font-weight: 600; color: var(--muted); margin-right: 4px; }
+.nb-tb { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 34px; padding: 0 7px; border-radius: 8px; border: 0; color: var(--fg); }
+.nb-tb[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border: 0; }
+.nb-tl { font-size: 1rem; font-family: Georgia, "Times New Roman", serif; }
+.nb-tb-text { font-size: 0.875rem; padding: 0 10px; }
+.nb-tb-text.danger { color: var(--bad); }
+.nb-tb .nb-ic { width: 19px; height: 19px; }
+.nb-tsel { border: 0; background: none; height: 34px; font-size: 0.9rem; padding: 0 4px; max-width: none; cursor: pointer; border-radius: 8px; }
+.nb-tsel:hover { background: var(--accent-soft); }
+.nb-sep { flex: none; height: 20px; margin: 0 4px; }
+.nb-a { position: relative; display: inline-flex; flex-direction: column; align-items: center; line-height: 1; font-weight: 700; }
+.nb-a i, .nb-markbar { display: block; width: 18px; height: 3px; border-radius: 2px; margin-top: 2px; background: currentColor; }
+.nb-dd { position: relative; flex: none; }
+.nb-dd > summary { list-style: none; flex-direction: column; gap: 0; }
+.nb-dd > summary::-webkit-details-marker { display: none; }
+.nb-dd[open] > summary { background: var(--accent-soft); }
+.nb-markbar { position: absolute; bottom: 5px; width: 16px; border: 1px solid var(--line); box-sizing: border-box; }
+.nb-pop { position: fixed; z-index: 25; margin-top: 6px; display: grid; grid-template-columns: repeat(6, 26px); gap: 6px; padding: 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow), 0 12px 28px -12px rgba(0, 0, 0, 0.35); }
+.nb-sw { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--sw); cursor: pointer; padding: 0; }
+.nb-sw:hover { transform: scale(1.12); }
+.nb-sw.none { background: linear-gradient(135deg, transparent 45%, var(--bad) 45%, var(--bad) 55%, transparent 55%), var(--surface); }
+/* trang giấy giữa nền */
+.nb-canvas { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 28px 20px 40px; }
+.nb-paper { max-width: 850px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 30px -16px rgba(0, 0, 0, 0.3); padding: 48px 64px 56px; min-height: 70vh; box-sizing: border-box; }
+.nb-paper.read { border: 1px solid var(--line); background: var(--surface); min-height: 50vh; }
+.nb-paper.nb-empty { min-height: 0; padding: 40px; color: var(--muted); text-align: center; }
+.nb-ptitle { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 1.9rem; font-weight: 700; line-height: 1.3; color: var(--fg); margin: 0 0 18px;
+  padding: 4px 0 10px; border: 0; border-bottom: 1px solid var(--line); background: none; border-radius: 0; }
+.nb-ptitle:focus { outline: none; border-bottom-color: var(--accent); }
+.nb-ptitle::placeholder { color: var(--muted); opacity: 0.6; }
+.nb-doc { min-height: 55vh; padding: 0; font-size: 1.08rem; line-height: 1.8; }
+.nb-paper.read .nb-doc { padding: 0; font-size: 1.12rem; }
+.nb-doc:focus-visible { box-shadow: none; }
+.nb-doc hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+.nb-doc hr.ProseMirror-selectednode { border-top-color: var(--accent); }
+.nb-doc h1 { font-size: 1.55rem; } .nb-doc h2 { font-size: 1.3rem; } .nb-doc h3 { font-size: 1.12rem; }
+@media (max-width: 1100px) { .nb-paper { padding: 36px 40px 44px; } }
+@media (max-width: 760px) {
+  .nb, .nb.side-off { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .nb.side-off .nb-side { visibility: visible; }
+  #nb-sidebtn { display: none; }
+  .nb-docbar { flex-wrap: wrap; }
+  .nb-docact { width: 100%; justify-content: flex-end; }
+  .nb-canvas { padding: 0; border: 0; background: none; }
+  .nb-paper { padding: 20px 16px 28px; border-radius: 10px; min-height: 55vh; }
+  .nb-ptitle { font-size: 1.45rem; }
+  .nb-tabbar { flex-wrap: wrap; }
+  .nb-toolbar { border-radius: 14px; }
+}
+`;
   document.head.appendChild(st);
 }
