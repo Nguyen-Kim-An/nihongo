@@ -223,7 +223,7 @@ async function showList() {
     if (done.length) html += `<section class="lesson kt-done"><h3>Bài bạn đã làm trên máy này</h3><ul class="kt-done-list">${done.slice(0, 20).map(d =>
       `<li><button type="button" class="kt-done-btn" data-view="${d.id}"><b>${esc(d.title)}</b><span>${esc(d.name)} · ${fmtDT(d.at)}</span><span class="kt-done-score">${fmtPts(d.score)}/${fmtPts(d.max)}</span></button></li>`).join("")}</ul></section>`;
   }
-  c.view.innerHTML = html;
+  c.view.innerHTML = `<div class="kt-page">${html}</div>`;
   const on = (sel, fn) => c.view.querySelectorAll(sel).forEach(b => b.onclick = () => fn(b.dataset[Object.keys(b.dataset)[0]], b));
   on("[data-take]", id => askName(c.tests.find(t => t.id === id)));
   on("[data-view]", id => showAttempt(id));
@@ -333,6 +333,11 @@ function takeTest(cur) {
       sending = false; btn.disabled = false; btn.textContent = "Nộp lại";
       err.textContent = (explain(e).replace(/<[^>]+>/g, "")) + " Bài làm vẫn được giữ trên máy này.";
       if (/đã nộp/i.test(String(e.message))) { lsSet(CUR_KEY, null); }
+      if (/không tìm thấy lượt/i.test(String(e.message))) {   // giáo viên đã xoá bài kiểm tra trong lúc đang làm
+        lsSet(CUR_KEY, null); clearInterval(c.timerT);
+        if (c.beforeUnload) removeEventListener("beforeunload", c.beforeUnload);
+        toast("Bài kiểm tra này đã bị giáo viên xoá nên không nộp được."); return showList();
+      }
     }
   };
   form.onsubmit = e => {
@@ -398,7 +403,16 @@ function showResult(r) {
 async function showAttempt(id) {
   const c = ctx; c.view.innerHTML = `<div class="kt-loading">Đang tải kết quả…</div>`;
   try { const r = await c.store.attempt(id); if (ctx === c) showResult(r); }
-  catch (e) { if (ctx !== c) return; c.view.innerHTML = errorCard("Chưa xem được kết quả", explain(e), true); c.view.querySelector("#kt-retry").onclick = () => showAttempt(id); }
+  catch (e) {
+    if (ctx !== c) return;
+    // bài kiểm tra (hoặc lượt làm) đã bị giáo viên xoá: bỏ khỏi danh sách trên máy này
+    if (/chưa có kết quả|không tìm thấy/i.test(String(e.message || e))) {
+      lsSet(DONE_KEY, lsGet(DONE_KEY, []).filter(d => d.id !== id));
+      toast("Bài này đã bị giáo viên xoá nên không xem lại được nữa. Đã bỏ khỏi danh sách.");
+      return showList();
+    }
+    c.view.innerHTML = errorCard("Chưa xem được kết quả", explain(e), true); c.view.querySelector("#kt-retry").onclick = () => showAttempt(id);
+  }
 }
 
 // ---------- giáo viên: soạn đề ----------
@@ -688,6 +702,10 @@ function injectStyle() {
   const st = document.createElement("style"); st.id = "kt-style";
   st.textContent = `
 .kt-loading { padding: 40px 0; text-align: center; color: var(--muted); }
+.kt-page { display: flex; flex-direction: column; gap: 16px; }
+.kt-page > .kt-demo { margin-bottom: 0; }
+.kt-q, .kt-card, .kt-rq, .kt-in, .kt-text, .kt-blank, .kt-field input, .kt-field textarea, .kt-opt, .kt-done-btn, .kt-cmp > div { box-sizing: border-box; }
+.kt-q > *, .kt-rq > * { min-width: 0; max-width: 100%; }
 .kt-demo { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 14px; }
 .kt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
 .kt-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
@@ -741,7 +759,9 @@ function injectStyle() {
 .kt-submit .foot, .kt-submit .kt-err { margin: 0; }
 .kt-timer { font-variant-numeric: tabular-nums; font-weight: 700; padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
 .kt-timer.warn { background: var(--bad-soft); color: var(--bad); }
-.kt-result { margin-bottom: 14px; }
+.kt-result { margin-bottom: 14px; min-height: 132px; }
+.kt-result .meta { padding-right: 110px; flex-wrap: wrap; }
+.kt-result .hanko { top: 22px; }
 .kt-review { display: flex; flex-direction: column; gap: 10px; }
 .kt-rq { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
 .kt-rq.right { border-left-color: var(--ok); }
