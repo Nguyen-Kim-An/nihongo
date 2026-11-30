@@ -669,6 +669,34 @@ label.bd-opt:has(input:checked) { border-color: var(--accent); background: var(-
 .bd-revq { display: flex; gap: 10px; align-items: baseline; font-size: 1.05rem; line-height: 1.8; }
 .bd-exp { margin: 0; color: var(--muted); font-size: 0.92rem; }
 .bd-miss { margin: 0; color: var(--bad); font-size: 0.9rem; }
+/* đồng bộ */
+.sy-code { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sy-code span { color: var(--muted); font-size: 0.9rem; }
+.sy-code b { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 1.15rem; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 8px; background: var(--bg); border: 1px dashed var(--line); }
+.sy-row { justify-content: flex-start; }
+.sy-join { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+.sy-join input { font: inherit; font-family: ui-monospace, Consolas, monospace; letter-spacing: 0.05em; text-transform: uppercase; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); width: 15em; max-width: 100%; }
+.sy-err { color: var(--bad); }
+/* luyện chia động từ */
+.cj-setup { gap: 14px; }
+.cj-field { display: flex; flex-direction: column; gap: 8px; }
+.cj-field > span { font-size: 0.9rem; color: var(--muted); }
+.cj-forms { display: flex; flex-wrap: wrap; gap: 6px; }
+.cj-forms .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.cj-forms .chip.on small { color: inherit; opacity: 0.85; }
+.cj-opts { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.cj-opts label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
+.cj-opts select { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.cj-card { max-width: 720px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.cj-verb { display: flex; align-items: baseline; justify-content: center; gap: 12px; flex-wrap: wrap; padding-top: 6px; }
+.cj-w { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 700; }
+.cj-r { font-size: 1.2rem; color: var(--muted); }
+.cj-info { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); }
+.cj-form { display: flex; flex-direction: column; gap: 8px; }
+.cj-ask { text-align: center; font-size: 1.05rem; }
+.cj-ask b { color: var(--shu); }
+.cj-row { display: flex; gap: 8px; }
+.cj-in { flex: 1; font-size: 1.25rem; padding: 10px 14px; font-family: var(--font-jp); min-height: 48px; box-sizing: border-box; }
 </style>
 
 <div class="wrap">
@@ -903,9 +931,12 @@ label.bd-opt:has(input:checked) { border-color: var(--accent); background: var(-
       <button class="btn ghost sm" id="bm-toggle" aria-expanded="false" aria-controls="bm-panel">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Đã đánh dấu <span class="bm-n" id="bm-n">0</span></button>
       <button class="btn ghost sm" id="sb-toggle" aria-expanded="false" aria-controls="sb-panel">Mục tiêu &amp; lịch sử</button>
+      <button class="btn ghost sm" id="sync-toggle" aria-expanded="false" aria-controls="sync-panel" title="Đồng bộ tiến độ giữa điện thoại và máy tính">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>Đồng bộ</button>
     </div>
     <div class="sb-panel" id="sb-panel" hidden></div>
     <div class="sb-panel" id="bm-panel" hidden></div>
+    <div class="sb-panel" id="sync-panel" hidden></div>
   </section>
 
   <div class="navbar" id="navbar">
@@ -2015,7 +2046,7 @@ const lessonsOf = wk => wk === "all" ? Array.from({ length: LAST_LESSON }, (_, i
 // =============== STORAGE ===============
 const KEY = "minna36-wrong", UIKEY = "minna36-ui";
 function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
-function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (window.__syncMark) window.__syncMark(k); }
 let wrongSet = new Set(load(KEY, []).filter(id => G_BY_ID[id] || V_BY_ID[id] || K_BY_ID[id]));
 const saveWrong = () => save(KEY, [...wrongSet]);
 
@@ -2054,7 +2085,7 @@ const saveUI = () => save(UIKEY, { week: ui.week, lesson: ui.lesson, ref: ui.ref
 let S = null; // quiz session
 
 const $bar = document.getElementById("toolbar"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
-const TABS = [["today", "Hôm nay"], ["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["bode", "Bộ đề"], ["wrong", "Ôn câu sai"], ["tests", "Kiểm tra"], ["notes", "Ghi chú buổi học"]];
+const TABS = [["today", "Hôm nay"], ["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["conj", "Chia động từ"], ["bode", "Bộ đề"], ["wrong", "Ôn câu sai"], ["tests", "Kiểm tra"], ["notes", "Ghi chú buổi học"]];
 // giữ lại bài đang học từ lần trước (mở lại trang là về đúng chỗ); bài không thuộc tuần đang chọn thì bỏ
 if (!ui.lesson || !lessonsOf(ui.week).includes(+ui.lesson)) ui.lesson = "";
 if (!["p", "f", "t", "g"].includes(ui.ref)) ui.ref = "p";
@@ -2064,7 +2095,7 @@ const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
 const GROUPS = [
   ["today", "Hôm nay", ["today"], '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>'],
   ["learn", "Học", ["theory", "vocab", "ref", "kanji"], '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>'],
-  ["practice", "Luyện", ["qg", "qv", "bode", "wrong"], '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>'],
+  ["practice", "Luyện", ["qg", "qv", "conj", "bode", "wrong"], '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>'],
   ["class", "Lớp", ["tests", "notes"], '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20l4-4 4 4"/><path d="M7 9h6M7 12h10"/>'],
 ];
 const groupOf = tab => (GROUPS.find(g => g[2].includes(tab)) || GROUPS[0])[0];
@@ -2128,6 +2159,8 @@ function renderToolbar() {
     right = tSeg("km", "Chế độ", [["list", "Bảng chữ"], ["rad", "Bộ thủ"], ["quiz", "Quiz"], ["write", "Luyện viết"]], ui.km);
   } else if (ui.tab === "ref") {
     left = tSeg("ref", "Mục", [["p", "Trợ từ"], ["f", "Các thể động từ"], ["t", "Bảng chia & so sánh"], ["g", "Tra nhóm động từ"]], ui.ref);
+  } else if (ui.tab === "conj") {
+    left = `<span class="tnote">${CJ ? "Gõ câu trả lời rồi nhấn Enter" : "Chọn thể và phạm vi bài rồi bấm Bắt đầu"}</span>`;
   } else if (ui.tab === "bode") {
     left = EX ? `<span class="tnote">Đang làm: ${BODE.find(s => s.id === EX.id)?.title || ""}</span>` : tSeg("bl", "Cấp độ", [["N5", "N5"], ["N4", "N4"], ["N3", "N3"]], ui.bl || "N5");
   } else if (ui.tab === "today") {
@@ -2370,6 +2403,8 @@ function go() {
   $view.innerHTML = "";   // xoá nội dung tab cũ (kể cả vùng quiz #qhost) trước khi vẽ tab mới
   $view.classList.remove("enter"); void $view.offsetWidth; $view.classList.add("enter");   // hiệu ứng hiện nội dung mới
   if (ui.tab !== "today") R = null;
+  if (ui.tab !== "conj") CJ = null;
+  if (ui.tab === "conj") { renderConj(); $foot.innerHTML = "Luyện chia động từ: chấp nhận câu trả lời bằng hiragana hoặc chữ Hán. Tỉ lệ đúng của từng thể lưu trên trình duyệt này."; return; }
   if (ui.tab === "bode") { renderBode(); $foot.innerHTML = "Bộ đề luyện thi theo dạng JLPT do trang tự soạn. Điểm cao nhất của mỗi đề lưu trên trình duyệt này."; return; }
   if (ui.tab === "today") { renderToday(); $foot.innerHTML = "Ôn tập ngắt quãng: từ nhớ chắc thì vài ngày, vài tuần sau mới hỏi lại; từ hay quên thì hỏi lại sớm. Tiến độ lưu trên trình duyệt này."; return; }
   if (ui.tab === "tests") { renderTests(); $foot.innerHTML = "Học sinh điền họ tên rồi làm bài; điểm và đáp án hiện ngay sau khi nộp. Đáp án được giữ trên máy chủ, không xem trước được."; return; }
@@ -3056,7 +3091,7 @@ function renderBmPanel() {
 }
 // hai bảng (mục tiêu / đánh dấu) dùng chung chỗ: mở bảng này thì đóng bảng kia
 function togglePanel(which) {
-  const ids = { bm: ["bm-panel", "bm-toggle", renderBmPanel], sb: ["sb-panel", "sb-toggle", renderPanel] };
+  const ids = { bm: ["bm-panel", "bm-toggle", renderBmPanel], sb: ["sb-panel", "sb-toggle", renderPanel], sync: ["sync-panel", "sync-toggle", renderSyncPanel] };
   for (const [k, [pid, bid, draw]] of Object.entries(ids)) {
     const p = document.getElementById(pid), open = k === which ? p.hidden : false;
     p.hidden = !open; document.getElementById(bid).setAttribute("aria-expanded", String(open));
@@ -3065,6 +3100,7 @@ function togglePanel(which) {
 }
 document.getElementById("bm-toggle").onclick = () => togglePanel("bm");
 document.getElementById("sb-toggle").onclick = () => togglePanel("sb");
+document.getElementById("sync-toggle").onclick = () => togglePanel("sync");
 renderBmCount();
 
 // chiều cao thanh điều hướng dính trên cùng, để các phần dính khác (cột ghi chú) nằm ngay bên dưới
@@ -3495,6 +3531,134 @@ function finishExam(auto) {
   if (auto) toast("Hết giờ, bài đã được nộp tự động.");
 }
 
+
+// =============== LUYỆN CHIA ĐỘNG TỪ ===============
+// Lấy động từ trong Minna 1–50, hỏi một thể, người học gõ câu trả lời (hiragana hoặc chữ Hán). Dùng chung bộ nhận nhóm ở phần Tra nhóm động từ.
+const CJ_KEY = "minna36-conj";
+const cjStats = load(CJ_KEY, {});                       // { thể: { ok, n } }
+const CJ_FORMS = [
+  ["dict", "Thể từ điển", 18], ["te", "Thể て", 14], ["ta", "Thể た", 19], ["nai", "Thể ない", 17], ["nakatta", "Thể なかった", 20],
+  ["pot", "Thể khả năng", 27], ["vol", "Thể ý chí", 31], ["imp", "Thể mệnh lệnh", 33], ["ba", "Thể điều kiện ば", 35], ["pass", "Thể bị động", 37], ["caus", "Thể sai khiến", 48],
+];
+const CJ_NAME = Object.fromEntries(CJ_FORMS.map(f => [f[0], f[1]]));
+const CJ_I2E = { い: "え", き: "け", ぎ: "げ", し: "せ", ち: "て", に: "ね", び: "べ", み: "め", り: "れ" };
+const CJ_I2O = { い: "お", き: "こ", ぎ: "ご", し: "そ", ち: "と", に: "の", び: "ぼ", み: "も", り: "ろ" };
+const CJ_TE = { う: ["って", "った"], つ: ["って", "った"], る: ["って", "った"], む: ["んで", "んだ"], ぶ: ["んで", "んだ"], ぬ: ["んで", "んだ"], く: ["いて", "いた"], ぐ: ["いで", "いだ"], す: ["して", "した"] };
+// chia mọi thể từ một chuỗi kết thúc bằng ます (kana hoặc chữ Hán). Trả null nếu không chia được.
+function cjForms(str, kana, g) {
+  if (g === 3) {
+    if (str.endsWith("来ます")) { const b = str.slice(0, -3); return { dict: b + "来る", te: b + "来て", ta: b + "来た", nai: b + "来ない", nakatta: b + "来なかった", pot: b + "来られる", vol: b + "来よう", imp: b + "来い", ba: b + "来れば", pass: b + "来られる", caus: b + "来させる" }; }
+    if (kana.endsWith("きます") && !kana.endsWith("します")) { const b = str.slice(0, -3); return { dict: b + "くる", te: b + "きて", ta: b + "きた", nai: b + "こない", nakatta: b + "こなかった", pot: b + "こられる", vol: b + "こよう", imp: b + "こい", ba: b + "くれば", pass: b + "こられる", caus: b + "こさせる" }; }
+    const b = str.slice(0, -3);
+    return { dict: b + "する", te: b + "して", ta: b + "した", nai: b + "しない", nakatta: b + "しなかった", pot: b + "できる", vol: b + "しよう", imp: b + "しろ", ba: b + "すれば", pass: b + "される", caus: b + "させる" };
+  }
+  const s = str.slice(0, -2);
+  if (g === 2) return { dict: s + "る", te: s + "て", ta: s + "た", nai: s + "ない", nakatta: s + "なかった", pot: s + "られる", vol: s + "よう", imp: s + "ろ", ba: s + "れば", pass: s + "られる", caus: s + "させる" };
+  const last = s.slice(-1), u = VG_I2U[last], b = s.slice(0, -1);
+  if (!u) return null;
+  const a = VG_U2A[u], iku = kana.endsWith("いきます") && (str.includes("行") || str === kana);
+  const [te, ta] = iku ? ["って", "った"] : CJ_TE[u];
+  const aru = kana === "あります";
+  return { dict: b + u, te: b + te, ta: b + ta, nai: aru ? "ない" : b + a + "ない", nakatta: aru ? "なかった" : b + a + "なかった",
+    pot: b + CJ_I2E[last] + "る", vol: b + CJ_I2O[last] + "う", imp: b + CJ_I2E[last], ba: b + CJ_I2E[last] + "ば", pass: b + a + "れる", caus: b + a + "せる" };
+}
+function cjRule(f, g, kana) {
+  if (g === 3) return kana.endsWith("きます") && !kana.endsWith("します") ? "来る (くる) bất quy tắc: くる · きて · きた · こない · こられる · こよう · こい · くれば · こさせる." : "する bất quy tắc: する · して · した · しない · できる · しよう · しろ · すれば · される · させる.";
+  if (g === 2) return { dict: "Nhóm II: bỏ ます + る.", te: "Nhóm II: bỏ ます + て.", ta: "Nhóm II: bỏ ます + た.", nai: "Nhóm II: bỏ ます + ない.", nakatta: "Nhóm II: bỏ ます + なかった.", pot: "Nhóm II: bỏ ます + られる.", vol: "Nhóm II: bỏ ます + よう.", imp: "Nhóm II: bỏ ます + ろ.", ba: "Nhóm II: bỏ ます + れば.", pass: "Nhóm II: bỏ ます + られる (giống thể khả năng).", caus: "Nhóm II: bỏ ます + させる." }[f];
+  const last = kana.slice(-3, -2), u = VG_I2U[last];
+  if (f === "te" || f === "ta") {
+    if (kana.endsWith("いきます")) return "行く là ngoại lệ: 行って / 行った (không phải 行いて).";
+    const grp = "うつる".includes(u) ? "う・つ・る → って / った" : "むぶぬ".includes(u) ? "む・ぶ・ぬ → んで / んだ" : u === "く" ? "く → いて / いた" : u === "ぐ" ? "ぐ → いで / いだ" : "す → して / した";
+    return `Nhóm I, thể từ điển đuôi ${u}: ${grp}.`;
+  }
+  return { dict: `Nhóm I: âm trước ます (${last}) đổi sang hàng う (${u}).`, nai: `Nhóm I: đổi sang hàng あ (${VG_U2A[u]}) + ない${u === "う" ? " (う → わ, không phải あ)" : ""}.`,
+    nakatta: `Nhóm I: đổi sang hàng あ (${VG_U2A[u]}) + なかった.`, pot: `Nhóm I: đổi sang hàng え (${CJ_I2E[last]}) + る.`, vol: `Nhóm I: đổi sang hàng お (${CJ_I2O[last]}) + う.`,
+    imp: `Nhóm I: đổi sang hàng え (${CJ_I2E[last]}).`, ba: `Nhóm I: đổi sang hàng え (${CJ_I2E[last]}) + ば.`, pass: `Nhóm I: đổi sang hàng あ (${VG_U2A[u]}) + れる.`, caus: `Nhóm I: đổi sang hàng あ (${VG_U2A[u]}) + せる.` }[f]
+    + (kana === "あります" && (f === "nai" || f === "nakatta") ? " Riêng ある: ない / なかった." : "");
+}
+const cjSet = load("minna36-conj-set", { forms: ["dict", "te", "ta", "nai"], max: 36, n: 20 });
+var CJ = null;   // lượt đang làm: { qs: [{ id, f }], i, ok, wrong: [], answered, last }
+function cjPool() {
+  return VERBS.filter(v => {
+    const kana = v.r || v.w;
+    if (v.l > cjSet.max || VG_HON[kana] || kana.includes("を") || (v.w.includes("が") && v.w !== kana) || kana.includes(" ")) return false;
+    return !!cjForms(kana, kana, verbGroup(v.w, kana).g);
+  });
+}
+function cjStart(retry) {
+  const pool = cjPool(), forms = cjSet.forms.length ? cjSet.forms : ["te"];
+  const qs = retry ? retry.map(q => ({ ...q })) : shuffle(pool).slice(0, cjSet.n).map(v => ({ id: v.id, f: forms[Math.floor(Math.random() * forms.length)] }));
+  if (!qs.length) { toast("Không có động từ nào trong phạm vi đã chọn."); return; }
+  CJ = { qs, i: 0, ok: 0, wrong: [], answered: false };
+  renderToolbar(); renderConj();
+}
+function renderConj() {
+  if (!CJ) return renderConjSetup();
+  if (CJ.i >= CJ.qs.length) return renderConjDone();
+  const q = CJ.qs[CJ.i], v = V_BY_ID[q.id], kana = v.r || v.w, G = verbGroup(v.w, kana);
+  $view.innerHTML = `<div class="sheet"><div class="card cj-card">
+    <div class="meta"><span class="tag">Chia động từ</span><span>Câu ${CJ.i + 1}/${CJ.qs.length} · đúng ${CJ.ok}</span></div>
+    <div class="bar"><i style="width:${Math.round(CJ.i / CJ.qs.length * 100)}%"></i></div>
+    <div class="cj-verb"><span class="cj-w jpf" lang="ja">${v.w}</span>${v.r ? `<span class="cj-r jpf" lang="ja">${v.r}</span>` : ""}${spk(kana)}</div>
+    <div class="cj-info"><span class="vg-badge g${G.g}">${VG_LABEL[G.g]}</span><span>${v.m}</span>${lb(v.l)}</div>
+    <form class="cj-form" id="cj-form" autocomplete="off">
+      <label for="cj-in" class="cj-ask">Chia sang <b>${CJ_NAME[q.f]}</b></label>
+      <div class="cj-row"><input id="cj-in" lang="ja" class="search cj-in" spellcheck="false" placeholder="Gõ bằng hiragana hoặc chữ Hán"${CJ.answered ? ` value="${CJ.last.given.replace(/"/g, "&quot;")}" disabled` : ""}>
+        <button type="submit" class="btn" id="cj-go">${CJ.answered ? "Câu tiếp" : "Kiểm tra"}</button></div>
+    </form>
+    ${CJ.answered ? `<div class="feedback ${CJ.last.ok ? "right" : "wrong"}"><b>${CJ.last.ok ? "Đúng" : "Chưa đúng"}</b>
+      <div class="ans jpf" lang="ja">${CJ.last.kanji !== CJ.last.kana ? `${CJ.last.kanji} · ` : ""}${CJ.last.kana}</div><p>${cjRule(q.f, G.g, kana)}</p></div>` : ""}
+    <div class="actions"><span class="hint">Enter: kiểm tra / sang câu tiếp</span><button type="button" class="btn ghost sm" id="cj-stop">Dừng</button></div>
+  </div></div>`;
+  const inp = document.getElementById("cj-in"), form = document.getElementById("cj-form");
+  form.onsubmit = e => {
+    e.preventDefault();
+    if (CJ.answered) { CJ.i++; CJ.answered = false; return renderConj(); }
+    const given = toHira(inp.value.replace(/[\s。、.]/g, "")); if (!given) { inp.focus(); return; }
+    const fk = cjForms(kana, kana, G.g)[q.f], fw = v.w !== kana ? cjForms(v.w, kana, G.g)?.[q.f] : fk;
+    const ok = given === fk || given === fw;
+    CJ.answered = true; CJ.last = { ok, given: inp.value, kana: fk, kanji: fw || fk };
+    if (ok) CJ.ok++; else CJ.wrong.push(q);
+    const st = cjStats[q.f] ||= { ok: 0, n: 0 }; st.n++; if (ok) st.ok++; save(CJ_KEY, cjStats);
+    studyCount(ok);
+    renderConj();
+  };
+  document.getElementById("cj-stop").onclick = () => { CJ = null; renderToolbar(); renderConj(); };
+  (CJ.answered ? document.getElementById("cj-go") : inp).focus();
+}
+function renderConjDone() {
+  const r = CJ, pct = r.ok / r.qs.length;
+  $view.innerHTML = `<div class="sheet"><div class="card srs-done">
+    <div class="hanko${pct >= 0.8 ? "" : " retry"}" aria-hidden="true">${pct >= 0.8 ? "合格" : "再挑戦"}</div>
+    <div class="meta"><span class="tag">Chia động từ</span><span>Xong lượt</span></div>
+    <div class="result-score"><strong>${r.ok}/${r.qs.length}</strong><span>${Math.round(pct * 100)}% đúng</span></div>
+    ${r.wrong.length ? `<div class="misses">${r.wrong.map(q => { const v = V_BY_ID[q.id], kana = v.r || v.w, g = verbGroup(v.w, kana).g, f = cjForms(v.w, kana, g)[q.f];
+      return `<div class="miss"><span class="l">${CJ_NAME[q.f]}</span><div><div class="t jpf">${v.w}${v.r ? ` <span class="rd">${v.r}</span>` : ""}</div><div class="a jpf">${f}${v.w !== kana ? ` (${cjForms(kana, kana, g)[q.f]})` : ""}</div></div></div>`; }).join("")}</div>` : `<p class="verdict">Không sai câu nào. Thử thêm thể khó hơn nhé.</p>`}
+    <div class="actions">${r.wrong.length ? `<button type="button" class="btn ghost" id="cj-retry">Làm lại ${r.wrong.length} câu sai</button>` : ""}<button type="button" class="btn ghost" id="cj-setup">Đổi cài đặt</button><button type="button" class="btn" id="cj-again">Lượt mới</button></div>
+  </div></div>`;
+  const wrong = r.wrong;
+  document.getElementById("cj-again").onclick = () => cjStart();
+  document.getElementById("cj-setup").onclick = () => { CJ = null; renderToolbar(); renderConj(); };
+  const rt = document.getElementById("cj-retry"); if (rt) rt.onclick = () => cjStart(wrong);
+}
+function renderConjSetup() {
+  const pool = cjPool().length;
+  $view.innerHTML = `<div class="sheet"><section class="lesson cj-setup"><h3>Luyện chia động từ</h3>
+      <p class="td-meta">Trang đưa ra một động từ ở thể ます và một thể cần chia; bạn gõ câu trả lời bằng hiragana hoặc chữ Hán. Sai thì có giải thích quy tắc.</p>
+      <div class="cj-field"><span>Các thể muốn luyện</span><div class="cj-forms">${CJ_FORMS.map(([k, name, l]) => {
+        const st = cjStats[k]; return `<button type="button" class="chip${cjSet.forms.includes(k) ? " on" : ""}" data-cf="${k}" aria-pressed="${cjSet.forms.includes(k)}">${name}<small>bài ${l}${st?.n ? ` · ${Math.round(st.ok / st.n * 100)}%` : ""}</small></button>`; }).join("")}</div></div>
+      <div class="cj-opts"><label>Động từ đến bài <select id="cj-max">${Array.from({ length: LAST_LESSON }, (_, i) => `<option value="${i + 1}"${i + 1 === cjSet.max ? " selected" : ""}>${i + 1}</option>`).join("")}</select></label>
+        <label>Số câu mỗi lượt <select id="cj-n">${[10, 20, 30, 50].map(n => `<option${n === cjSet.n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+        <span class="td-meta">${pool} động từ trong phạm vi</span></div>
+      <div><button type="button" class="btn" id="cj-start"${cjSet.forms.length && pool ? "" : " disabled"}>Bắt đầu</button></div>
+    </section></div>`;
+  const saveSet = () => save("minna36-conj-set", cjSet);
+  $view.querySelectorAll("[data-cf]").forEach(b => b.onclick = () => { const k = b.dataset.cf; cjSet.forms = cjSet.forms.includes(k) ? cjSet.forms.filter(x => x !== k) : [...cjSet.forms, k]; saveSet(); renderConjSetup(); });
+  document.getElementById("cj-max").onchange = e => { cjSet.max = +e.target.value; saveSet(); renderConjSetup(); };
+  document.getElementById("cj-n").onchange = e => { cjSet.n = +e.target.value; saveSet(); };
+  document.getElementById("cj-start").onclick = () => cjStart();
+}
+
 // =============== ÔN TẬP NGẮT QUÃNG (SRS) cho từ vựng ===============
 // Mỗi từ là một thẻ: { ivl: số ngày, ease: hệ số, reps, lapses, due: ngày đến hạn }. Thuật toán kiểu SM-2 rút gọn (giống Anki).
 const SRSKEY = "minna36-srs";
@@ -3518,7 +3682,7 @@ function srsNext(c, g, t) {   // g: 0 quên · 1 khó · 2 nhớ · 3 dễ — t
 const ivlLabel = d => d < 1 ? "ôn lại ngay" : d === 1 ? "1 ngày" : d < 30 ? `${d} ngày` : d < 365 ? `${Math.round(d / 30)} tháng` : `${(d / 365).toFixed(1)} năm`;
 function srsGrade(id, g) {
   const t = dayNum(), isNew = !srs.cards[id];
-  srs.cards[id] = srsNext(srs.cards[id], g, t);
+  srs.cards[id] = srsNext(srs.cards[id], g, t); srs.cards[id].t = Date.now();
   if (isNew) srs.newLog[t] = (srs.newLog[t] || 0) + 1;
   for (const k of Object.keys(srs.newLog)) if (+k < t - 30) delete srs.newLog[k];
   saveSrs();
@@ -3653,6 +3817,148 @@ function renderToday() {
     Object.assign(ui, bm.state, { tab: bm.tab }); setHeroCompact(true); go(); scrollTo({ top: 0 });
   });
 }
+
+
+// =============== ĐỒNG BỘ TIẾN ĐỘ GIỮA CÁC MÁY ===============
+// Mã đồng bộ ngẫu nhiên lưu trên trình duyệt; dữ liệu gửi lên Supabase qua hàm sync_pull / sync_push (supabase/sync.sql).
+// Gộp dữ liệu thay vì ghi đè: thời gian học lấy số lớn hơn mỗi ngày, thẻ SRS lấy lần ôn mới hơn, điểm lấy cao nhất…
+const SYNC_KEY = "minna36-sync";
+const SYNC_KEYS = [STKEY, SRSKEY, LPKEY, BD_RES, BKEY, KEY, CJ_KEY];
+const syncState = Object.assign({ code: "", last: 0, stamps: {} }, load(SYNC_KEY, {}));
+const saveSyncState = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncState)); } catch (e) {} };
+let syncCfg = null, syncTimer = 0, syncBusy = false, syncMsg = "";
+const SYNC_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const newSyncCode = () => { const a = new Uint32Array(16); crypto.getRandomValues(a); return [...a].map(x => SYNC_ABC[x % SYNC_ABC.length]).join(""); };
+const fmtCode = c => c.replace(/(.{4})(?=.)/g, "$1-");
+const cleanCode = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+async function syncConfig() {
+  if (syncCfg) return syncCfg;
+  let m;
+  try { m = await import("./notes-config.js"); } catch (e) { throw new Error("Đồng bộ chỉ dùng được trên trang web (Vercel), không dùng được trong bản xem của Claude."); }
+  if (!m.SUPABASE_URL || !m.SUPABASE_ANON_KEY) throw new Error("Chưa cấu hình Supabase.");
+  return (syncCfg = { url: m.SUPABASE_URL.replace(/\/+$/, ""), key: m.SUPABASE_ANON_KEY });
+}
+async function syncRpc(fn, body, keepalive) {
+  const c = await syncConfig();
+  const r = await fetch(`${c.url}/rest/v1/rpc/${fn}`, { method: "POST", keepalive: !!keepalive,
+    headers: { apikey: c.key, Authorization: `Bearer ${c.key}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) {
+    const m = j?.message || `Lỗi ${r.status}`;
+    throw new Error(/could not find the function|PGRST202/i.test(m + (j?.code || "")) ? "Supabase chưa có chức năng đồng bộ: chạy file supabase/sync.sql trong SQL Editor rồi thử lại." : m);
+  }
+  return j;
+}
+// đánh dấu khoá vừa đổi (gọi từ save()) và hẹn gửi lên sau 30 giây
+window.__syncMark = k => {
+  if (!SYNC_KEYS.includes(k)) return;
+  syncState.stamps[k] = Date.now(); saveSyncState();
+  if (syncState.code && !syncTimer) syncTimer = setTimeout(() => { syncTimer = 0; syncNow(false); }, 30000);
+};
+function syncSnapshot() {
+  const data = {}; for (const k of SYNC_KEYS) data[k] = load(k, null);
+  return { v: 1, stamps: { ...syncState.stamps }, data };
+}
+const maxBy = (a, b, f) => (f(b) > f(a) ? b : a);
+function syncMerge(loc, rem, ls, rs) {
+  const L = loc.data, R = rem.data || {}, out = {};
+  // thời gian học: mỗi ngày lấy số lớn hơn
+  { const a = L[STKEY] || {}, b = R[STKEY] || {}, days = { ...(b.days || {}) };
+    for (const [k, d] of Object.entries(a.days || {})) { const e = days[k]; days[k] = e ? { s: Math.max(d.s || 0, e.s || 0), q: Math.max(d.q || 0, e.q || 0), c: Math.max(d.c || 0, e.c || 0), g: d.g || e.g } : d; }
+    out[STKEY] = { ...b, ...a, days }; }
+  // SRS: mỗi thẻ lấy lần ôn mới hơn
+  { const a = L[SRSKEY] || {}, b = R[SRSKEY] || {}, cards = { ...(b.cards || {}) }, log = { ...(b.newLog || {}) };
+    for (const [id, c] of Object.entries(a.cards || {})) { const e = cards[id]; cards[id] = !e ? c : maxBy(e, c, x => (x.t || 0) * 1e3 + (x.reps || 0)); }
+    for (const [d, n] of Object.entries(a.newLog || {})) log[d] = Math.max(n, log[d] || 0);
+    out[SRSKEY] = { ...b, ...a, cards, newLog: log }; }
+  // tiến độ bài: lấy điểm cao nhất
+  { const a = L[LPKEY] || {}, b = R[LPKEY] || {}, o = { g: { ...(b.g || {}) }, v: { ...(b.v || {}) } };
+    for (const kind of ["g", "v"]) for (const [l, x] of Object.entries((a[kind]) || {})) { const e = o[kind][l]; o[kind][l] = !e || x.best > e.best ? x : e; }
+    out[LPKEY] = o; }
+  // điểm bộ đề và luyện chia động từ: cao nhất + lần mới hơn
+  for (const key of [BD_RES]) { const a = L[key] || {}, b = R[key] || {}, o = { ...b };
+    for (const [id, x] of Object.entries(a)) { const e = o[id]; o[id] = !e ? x : { best: Math.max(x.best || 0, e.best || 0), ...((x.at || 0) >= (e.at || 0) ? { last: x.last, at: x.at } : { last: e.last, at: e.at }) }; }
+    out[key] = o; }
+  { const a = L[CJ_KEY] || {}, b = R[CJ_KEY] || {}, o = { ...b };
+    for (const [f, x] of Object.entries(a)) { const e = o[f]; o[f] = !e ? x : { ok: Math.max(x.ok || 0, e.ok || 0), n: Math.max(x.n || 0, e.n || 0) }; }
+    out[CJ_KEY] = o; }
+  // chỗ đánh dấu: gộp theo id
+  { const m = new Map(); [...(R[BKEY] || []), ...(L[BKEY] || [])].forEach(b => b && m.set(b.id, b));
+    out[BKEY] = [...m.values()].sort((x, y) => (y.at || 0) - (x.at || 0)).slice(0, 60); }
+  // câu sai: lấy bản sửa sau cùng (để câu đã ôn đúng không quay lại)
+  out[KEY] = (rs[KEY] || 0) > (ls[KEY] || 0) ? (R[KEY] || []) : (L[KEY] || R[KEY] || []);
+  const stamps = { ...rs }; for (const [k, t] of Object.entries(ls)) stamps[k] = Math.max(t, stamps[k] || 0);
+  return { v: 1, stamps, data: out };
+}
+function syncApply(m) {
+  for (const k of SYNC_KEYS) if (m.data[k] != null) try { localStorage.setItem(k, JSON.stringify(m.data[k])); } catch (e) {}
+  const st = m.data[STKEY]; if (st) { study.days = st.days || {}; if (st.goal) study.goal = st.goal; }
+  const sr = m.data[SRSKEY]; if (sr) { srs.cards = sr.cards || {}; srs.newLog = sr.newLog || {}; }
+  const lp = m.data[LPKEY]; if (lp) { lprog.g = lp.g || {}; lprog.v = lp.v || {}; }
+  const bd = m.data[BD_RES]; if (bd) { for (const k of Object.keys(bdRes)) delete bdRes[k]; Object.assign(bdRes, bd); }
+  const cj = m.data[CJ_KEY]; if (cj) { for (const k of Object.keys(cjStats)) delete cjStats[k]; Object.assign(cjStats, cj); }
+  if (m.data[BKEY]) bookmarks = m.data[BKEY].filter(b => b && b.tab && b.state);
+  if (m.data[KEY]) wrongSet = new Set(m.data[KEY].filter(id => G_BY_ID[id] || V_BY_ID[id] || K_BY_ID[id]));
+  syncState.stamps = m.stamps; saveSyncState();
+}
+// kéo về → gộp → ghi máy này → đẩy bản đã gộp lên
+async function syncNow(manual, keepalive) {
+  if (!syncState.code || syncBusy) return;
+  syncBusy = true; clearTimeout(syncTimer); syncTimer = 0;
+  try {
+    if (keepalive) { await syncRpc("sync_push", { p_code: syncState.code, p_data: syncSnapshot() }, true); return; }
+    const remote = await syncRpc("sync_pull", { p_code: syncState.code });
+    const local = syncSnapshot();
+    const merged = remote?.data?.data ? syncMerge(local, remote.data, local.stamps, remote.data.stamps || {}) : local;
+    const changed = JSON.stringify(merged.data) !== JSON.stringify(local.data);
+    if (changed) syncApply(merged);
+    await syncRpc("sync_push", { p_code: syncState.code, p_data: merged });
+    syncState.last = Date.now(); saveSyncState(); syncMsg = "";
+    if (changed) {
+      renderStudyBar(); renderBmCount(); renderNav();
+      if (["today", "bode", "theory", "vocab", "conj"].includes(ui.tab) && !R && !EX && !CJ) go();
+      if (manual) toast("Đã đồng bộ và cập nhật tiến độ từ máy khác.");
+    } else if (manual) toast("Đã đồng bộ. Tiến độ trên hai máy đã giống nhau.");
+  } catch (e) { syncMsg = e.message || String(e); if (manual) toast("Chưa đồng bộ được: " + syncMsg); }
+  finally { syncBusy = false; if (!document.getElementById("sync-panel")?.hidden) renderSyncPanel(); }
+}
+function renderSyncPanel() {
+  const p = document.getElementById("sync-panel"), linked = !!syncState.code;
+  const when = syncState.last ? new Date(syncState.last).toLocaleString("vi-VN") : "chưa lần nào";
+  p.innerHTML = `<span class="sb-h">Đồng bộ tiến độ giữa các máy</span>
+    ${linked ? `<div class="sy-code"><span>Mã đồng bộ của bạn</span><b id="sy-code">${fmtCode(syncState.code)}</b>
+        <button type="button" class="btn ghost sm" id="sy-copy">Sao chép</button></div>
+      <p class="hint">Trên máy khác, mở mục này và nhập mã trên. Thời gian học, thẻ ôn, tiến độ bài, điểm bộ đề, chỗ đánh dấu và câu sai sẽ được gộp lại. Trang tự đồng bộ khi mở và khoảng nửa phút sau mỗi lần học.</p>
+      <p class="hint">Lần đồng bộ gần nhất: <b>${when}</b>${syncMsg ? ` · <span class="sy-err">${syncMsg}</span>` : ""}</p>
+      <div class="sb-actions sy-row"><button type="button" class="btn sm" id="sy-now"${syncBusy ? " disabled" : ""}>${syncBusy ? "Đang đồng bộ…" : "Đồng bộ ngay"}</button>
+        <button type="button" class="btn ghost sm" id="sy-off">Ngắt trên máy này</button></div>`
+    : `<p class="hint">Tiến độ hiện chỉ lưu trên trình duyệt này. Tạo một mã đồng bộ ở máy đang dùng nhiều nhất, rồi nhập mã đó trên các máy khác.</p>
+      <div class="sb-actions sy-row"><button type="button" class="btn sm" id="sy-new">Tạo mã đồng bộ</button></div>
+      <label class="sy-join"><span>Đã có mã từ máy khác?</span><input id="sy-in" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="24"><button type="button" class="btn ghost sm" id="sy-join">Kết nối</button></label>
+      ${syncMsg ? `<p class="hint sy-err">${syncMsg}</p>` : ""}`}
+    <p class="hint">Giữ kín mã này: ai có mã đều xem và sửa được tiến độ của bạn. Máy chủ chỉ lưu bản mã hoá một chiều của mã.</p>`;
+  const $ = id => document.getElementById(id);
+  if ($("sy-copy")) $("sy-copy").onclick = () => navigator.clipboard?.writeText(fmtCode(syncState.code)).then(() => toast("Đã sao chép mã đồng bộ."), () => toast("Hãy chép tay mã: " + fmtCode(syncState.code)));
+  if ($("sy-now")) $("sy-now").onclick = () => { syncNow(true); renderSyncPanel(); };
+  if ($("sy-off")) $("sy-off").onclick = () => { syncState.code = ""; syncState.last = 0; saveSyncState(); syncMsg = ""; renderSyncPanel(); toast("Đã ngắt đồng bộ trên máy này. Dữ liệu trên máy vẫn giữ nguyên."); };
+  if ($("sy-new")) $("sy-new").onclick = async () => {
+    syncMsg = ""; const code = newSyncCode();
+    try { await syncRpc("sync_push", { p_code: code, p_data: syncSnapshot() }); syncState.code = code; syncState.last = Date.now(); saveSyncState(); toast("Đã tạo mã đồng bộ. Nhập mã này trên máy khác."); }
+    catch (e) { syncMsg = e.message; }
+    renderSyncPanel();
+  };
+  if ($("sy-join")) $("sy-join").onclick = async () => {
+    const code = cleanCode($("sy-in").value); syncMsg = "";
+    if (code.length !== 16) { syncMsg = "Mã gồm 16 ký tự (chữ và số), ví dụ ABCD-EFGH-JKLM-NPQR."; return renderSyncPanel(); }
+    try {
+      const r = await syncRpc("sync_pull", { p_code: code });
+      if (!r) { syncMsg = "Không tìm thấy mã này. Kiểm tra lại từng ký tự."; return renderSyncPanel(); }
+      syncState.code = code; saveSyncState(); await syncNow(true);
+    } catch (e) { syncMsg = e.message; renderSyncPanel(); }
+  };
+}
+if (syncState.code) setTimeout(() => syncNow(false), 1500);
+addEventListener("visibilitychange", () => { if (document.hidden && syncState.code && syncTimer) { clearTimeout(syncTimer); syncTimer = 0; syncNow(false, true); } });
 
 go();
 </script>

@@ -93,3 +93,13 @@ Cách dùng:
 - **Học sinh:** mở tab **Kiểm tra**, chọn bài, điền họ tên, làm bài, nộp. Điểm và đáp án đúng hiện ngay. Bài đã làm được lưu trên máy để mở lại xem điểm, kể cả điểm giáo viên sửa sau.
 - **Chấm điểm:** câu điền và câu tự luận được so khớp mà không phân biệt khoảng trắng, dấu câu, chữ hoa/thường hay chữ toàn/nửa độ rộng. Nhiều đáp án chấp nhận thì ngăn bằng dấu `;`. Câu tự luận không có đáp án mẫu sẽ chờ giáo viên chấm tay.
 - **Lưu ý:** học sinh không đăng nhập, nên một người có thể làm lại bằng tên khác sau khi đã xem đáp án. Giáo viên thấy mọi lượt làm, kèm giờ nộp, trong phần **Kết quả**.
+
+## Đồng bộ tiến độ giữa các máy (nút **Đồng bộ** trên thanh học hôm nay)
+
+Chạy thêm **một lần**: Supabase → **SQL Editor** → **New query** → dán toàn bộ file [`supabase/sync.sql`](../supabase/sync.sql) → **Run**.
+
+- Máy đầu tiên: bấm **Đồng bộ** → **Tạo mã đồng bộ**. Trang hiện một mã 16 ký tự, ví dụ `ABCD-EFGH-JKLM-NPQR`.
+- Các máy khác: bấm **Đồng bộ**, nhập mã đó, rồi bấm **Kết nối**.
+- Những gì được đồng bộ: thời gian học và chuỗi ngày, thẻ ôn SRS, tiến độ bài, điểm bộ đề, chỗ đánh dấu, câu sai, tỉ lệ đúng khi luyện chia động từ.
+- Cách gộp: dữ liệu của các máy được **gộp lại**, không ghi đè nhau. Mỗi ngày lấy số phút lớn hơn, mỗi thẻ SRS lấy lần ôn mới hơn, điểm lấy mức cao nhất. Trang tự đồng bộ khi mở và khoảng nửa phút sau mỗi lần học.
+- Bảo mật: máy chủ chỉ lưu bản băm SHA-256 của mã. Không ai đọc được bảng trực tiếp; muốn đọc hay ghi phải đưa đúng mã. **Giữ kín mã**, vì ai có mã đều xem và sửa được tiến độ.
