@@ -510,6 +510,8 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 .vg-rule b { font-family: var(--font-jp); }
 .vg-note { color: var(--muted); font-size: 0.85rem; }
 @media (max-width: 560px) { .vg-row { grid-template-columns: 1fr; } }
+.fx-toggle { gap: 6px; align-self: stretch; }
+.fx-toggle[aria-pressed="true"] { color: var(--muted); }
 </style>
 
 <div class="wrap">
@@ -557,6 +559,7 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
           <button type="button" data-season-set="autumn" aria-label="Mùa thu" title="Mùa thu">秋</button>
           <button type="button" data-season-set="winter" aria-label="Mùa đông" title="Mùa đông">冬</button>
         </div>
+        <button type="button" class="tbtn fx-toggle" id="fx-toggle" aria-pressed="false"></button>
       </div>
     </div>
     <figure class="print">
@@ -604,7 +607,7 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
       const COUNT = { spring: 22, summer: 16, autumn: 16, winter: 46 };
       const PETAL = ["#F6C3CE", "#F2ABBD", "#FBDDE4"], LEAF = ["#C8402E", "#D9822B", "#B5522B", "#E2A03A"];
       const GUST = { spring: 26, summer: 14, autumn: 18, winter: 60 };
-      let W = 0, H = 0, kind = "", parts = [], raf = 0, last = 0, onScreen = true, timer = 0;
+      let W = 0, H = 0, kind = "", parts = [], raf = 0, last = 0, onScreen = true, timer = 0, enabled = true;
       const isDark = () => root.dataset.theme === "dark" || (!root.dataset.theme && darkMq.matches);
       function size() {
         const r = gust ? { width: innerWidth, height: innerHeight } : cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
@@ -634,7 +637,7 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
         ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
       }
       function frame(t) {
-        raf = 0; if (!kind) return;
+        raf = 0; if (!kind || !enabled) return;
         const dt = Math.min(3, (t - (last || t)) / 16.67); last = t;
         ctx.clearRect(0, 0, W, H);
         const dark = isDark();
@@ -656,10 +659,10 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
         if (gust) { parts = parts.filter(p => !p.dead); if (!parts.length) { ctx.clearRect(0, 0, W, H); last = 0; return; } }
         loop();
       }
-      function loop() { if (!raf && kind && onScreen && !document.hidden && !reduce.matches && (!gust || parts.length)) raf = requestAnimationFrame(frame); }
+      function loop() { if (!raf && enabled && kind && onScreen && !document.hidden && !reduce.matches && (!gust || parts.length)) raf = requestAnimationFrame(frame); }
       // cả trang: thỉnh thoảng một đợt hoa / lá / tuyết bay qua rồi thôi (mỗi 35–70 giây)
       function burst() {
-        if (!kind || document.hidden || reduce.matches) return;
+        if (!kind || !enabled || document.hidden || reduce.matches) return;
         if (kind === "summer" && !isDark()) return;   // mùa hạ ban ngày: không có gì bay
         size();
         parts = parts.concat(Array.from({ length: GUST[kind] || 0 }, () => {
@@ -684,7 +687,12 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
       }
       document.addEventListener("visibilitychange", loop);
       if (reduce.addEventListener) reduce.addEventListener("change", () => set(kind));
-      return { set, burst };
+      function setEnabled(v) {
+        enabled = v;
+        if (!v) { if (raf) cancelAnimationFrame(raf); raf = 0; parts = gust ? [] : parts; size(); ctx.clearRect(0, 0, W, H); }
+        else if (kind) set(kind);
+      }
+      return { set, burst, setEnabled };
     }
     const fxCanvas = document.getElementById("fx");
     const fx = makeFx(fxCanvas, fxCanvas.parentElement, false);
@@ -709,6 +717,17 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
     }
     let saved = "auto"; try { saved = localStorage.getItem(KEY) || "auto"; } catch (e) {}
     apply(saved);
+    // nút bật/tắt hiệu ứng rơi (hoa, lá, tuyết, đom đóm)
+    const FXKEY = "minna36-fx-off", fxBtn = document.getElementById("fx-toggle");
+    function setFx(off) {
+      fx.setEnabled(!off); pageFx.setEnabled(!off);
+      fxBtn.setAttribute("aria-pressed", String(off));
+      fxBtn.innerHTML = off ? '<span aria-hidden="true">❄</span><span>Bật hiệu ứng</span>' : '<span aria-hidden="true">✕</span><span class="fx-lbl">Tắt hiệu ứng</span>';
+      fxBtn.title = off ? "Bật lại hoa, lá, tuyết rơi" : "Tắt hoa, lá, tuyết rơi";
+    }
+    let fxOff = false; try { fxOff = localStorage.getItem(FXKEY) === "1"; } catch (e) {}
+    setFx(fxOff);
+    fxBtn.addEventListener("click", () => { fxOff = !fxOff; setFx(fxOff); try { localStorage.setItem(FXKEY, fxOff ? "1" : "0"); } catch (e) {} });
     document.querySelector(".season-seg").addEventListener("click", e => {
       const b = e.target.closest("[data-season-set]"); if (!b) return;
       manual = true; apply(b.dataset.seasonSet); manual = false; try { localStorage.setItem(KEY, b.dataset.seasonSet); } catch (e) {}
