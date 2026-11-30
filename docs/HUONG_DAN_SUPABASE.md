@@ -70,3 +70,26 @@ Commit và push → Vercel tự deploy. Mở <https://nihongo-4mij.vercel.app> �
 - Gói miễn phí của Supabase **tạm dừng project nếu 7 ngày không có ai truy cập**. Để tránh việc này, trang đã có **Vercel Cron** (file `vercel.json`) tự gọi [`/api/keepalive`](https://nihongo-4mij.vercel.app/api/keepalive) **mỗi ngày lúc 10:00 sáng giờ Việt Nam**; hàm này chỉ đọc thử 1 dòng. Mở đường link đó bất cứ lúc nào để xem Supabase còn hoạt động không (`"ok": true`). Lịch sử các lần chạy xem ở Vercel → project → **Settings → Cron Jobs**. Nếu project vẫn bị tạm dừng, vào Supabase bấm **Restore project**, dữ liệu vẫn còn.
 - Ghi chú trong **chế độ thử** (trước khi kết nối) chỉ nằm trên trình duyệt đã dùng thử, không tự chuyển lên Supabase.
 - Bản xem trong Claude (Artifact) không mở được tab ghi chú; chỉ bản web Vercel mở được.
+
+## Bài kiểm tra (tab **Kiểm tra**)
+
+Chạy thêm **một lần**: Supabase → **SQL Editor** → **New query** → dán toàn bộ file [`supabase/tests.sql`](../supabase/tests.sql) → **Run**. (Cần chạy `setup.sql` trước, vì file đó tạo hàm `is_teacher()`.)
+
+File này tạo:
+
+- `tests`: đề bài. Học sinh chỉ đọc được bài **đang mở**.
+- `test_keys`: đáp án. **Chỉ giáo viên** đọc được, học sinh không xem trước được.
+- `submissions`: bài làm (họ tên, câu trả lời, điểm). Chỉ giáo viên xem được.
+- Ba hàm `start_attempt`, `submit_attempt`, `get_attempt`: học sinh bắt đầu, nộp và xem lại bài qua các hàm này. Điểm được chấm **trên máy chủ** bằng bảng đáp án, rồi mới trả điểm và đáp án đúng cho học sinh.
+
+Cách dùng:
+
+- **Giáo viên:**
+  1. Đăng nhập (`hanghang`), bấm **+ Bài kiểm tra mới**.
+  2. Thêm câu: chọn đáp án (A–E, một hoặc nhiều đáp án đúng, mỗi đáp án đúng một số điểm), điền chỗ trống (gõ `___` ở chỗ cần điền), hoặc tự luận.
+  3. Bấm **Lưu đề**, rồi **Mở bài**.
+  4. Khi hết giờ, bấm **Đóng bài**: học sinh không nộp được nữa.
+  5. Vào **Kết quả** để xem điểm, sửa điểm câu tự luận và tải bảng điểm CSV.
+- **Học sinh:** mở tab **Kiểm tra**, chọn bài, điền họ tên, làm bài, nộp. Điểm và đáp án đúng hiện ngay. Bài đã làm được lưu trên máy để mở lại xem điểm, kể cả điểm giáo viên sửa sau.
+- **Chấm điểm:** câu điền và câu tự luận được so khớp mà không phân biệt khoảng trắng, dấu câu, chữ hoa/thường hay chữ toàn/nửa độ rộng. Nhiều đáp án chấp nhận thì ngăn bằng dấu `;`. Câu tự luận không có đáp án mẫu sẽ chờ giáo viên chấm tay.
+- **Lưu ý:** học sinh không đăng nhập, nên một người có thể làm lại bằng tên khác sau khi đã xem đáp án. Giáo viên thấy mọi lượt làm, kèm giờ nộp, trong phần **Kết quả**.

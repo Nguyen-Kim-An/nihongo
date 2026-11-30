@@ -1842,7 +1842,7 @@ const saveUI = () => save(UIKEY, { week: ui.week, lesson: ui.lesson, ref: ui.ref
 let S = null; // quiz session
 
 const $bar = document.getElementById("toolbar"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
-const TABS = [["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"], ["notes", "Ghi chú buổi học"]];
+const TABS = [["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"], ["tests", "Kiểm tra"], ["notes", "Ghi chú buổi học"]];
 // giữ lại bài đang học từ lần trước (mở lại trang là về đúng chỗ); bài không thuộc tuần đang chọn thì bỏ
 if (!ui.lesson || !lessonsOf(ui.week).includes(+ui.lesson)) ui.lesson = "";
 if (!["p", "f", "t", "g"].includes(ui.ref)) ui.ref = "p";
@@ -2075,6 +2075,21 @@ function renderRef() {
 // ---------- ghi chú buổi học: module riêng notes.js, chỉ chạy trên bản web (Vercel) ----------
 let notesMod = null;
 const WEB_URL = "https://nihongo-4mij.vercel.app";
+// ---------- bài kiểm tra: module riêng tests.js, chỉ chạy trên bản web (Vercel) ----------
+let testsMod = null;
+function renderTests() {
+  $bar.innerHTML = "";
+  $view.innerHTML = `<div style="padding:40px 0;text-align:center;color:var(--muted)"><span class="ua ua-load" aria-hidden="true"></span>Đang tải bài kiểm tra…</div>`;
+  uaMount($view.querySelector(".ua-load"), "loading", { loop: true, autoplay: true });
+  import("./tests.js")
+    .then(m => { testsMod = m; if (ui.tab === "tests") return m.mount($view, $bar, { toast }); })
+    .catch(() => {
+      if (ui.tab !== "tests") return;
+      $view.innerHTML = `<div class="card"><h2>Bài kiểm tra chỉ mở được trên bản web</h2>
+        <p class="foot">Bản xem trong Claude không kết nối được máy chủ chấm bài. Mở trang web để làm hoặc soạn bài kiểm tra:</p>
+        <p><a class="btn" href="${WEB_URL}" target="_blank" rel="noopener">Mở ${WEB_URL.replace("https://", "")} ↗</a></p></div>`;
+    });
+}
 function renderNotes() {
   $bar.innerHTML = "";
   $view.innerHTML = `<div class="nb-loading" style="padding:40px 0;text-align:center;color:var(--muted)"><span class="ua ua-load" aria-hidden="true"></span>Đang tải ghi chú…</div>`;
@@ -2091,9 +2106,11 @@ function renderNotes() {
 
 function go() {
   if (notesMod) notesMod.unmount();   // rời tab ghi chú: lưu nốt và đóng trình soạn thảo
+  if (testsMod) testsMod.unmount();   // rời tab kiểm tra: dừng đồng hồ (bài làm dở vẫn lưu trên máy)
   saveUI(); S = null; renderNav();
   $view.innerHTML = "";   // xoá nội dung tab cũ (kể cả vùng quiz #qhost) trước khi vẽ tab mới
   $view.classList.remove("enter"); void $view.offsetWidth; $view.classList.add("enter");   // hiệu ứng hiện nội dung mới
+  if (ui.tab === "tests") { renderTests(); $foot.innerHTML = "Học sinh điền họ tên rồi làm bài; điểm và đáp án hiện ngay sau khi nộp. Đáp án được giữ trên máy chủ, không xem trước được."; return; }
   if (ui.tab === "notes") { renderNotes(); $foot.innerHTML = "Ghi chú do giáo viên soạn, tự lưu khi gõ. Học viên chỉ cần mở tab này: buổi của hôm nay tự hiện ra."; return; }
   if (ui.tab === "theory") renderTheory();
   else if (ui.tab === "vocab") renderVocab();
