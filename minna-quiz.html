@@ -2174,7 +2174,7 @@ const onGroupClick = e => {
   const g = GROUPS.find(x => x[0] === b.dataset.group);
   const next = lastTab[g[0]] && g[2].includes(lastTab[g[0]]) ? lastTab[g[0]] : g[2][0];
   if (next === ui.tab) return;
-  ui.tab = next; setHeroCompact(true); go(); scrollTo({ top: 0, behavior: "smooth" });
+  ui.tab = next; setHeroCompact(true); go();
 };
 $bnav.addEventListener("click", onGroupClick);
 $gnav.addEventListener("click", onGroupClick);
@@ -2245,7 +2245,7 @@ $bar.addEventListener("change", e => {
   else if (t.id === "t-kg") { ui.kg = t.value; ui.kwi = 0; }
   else if (t.id === "t-kqt") ui.kqt = t.value;
   else return;
-  go();
+  go({ top: true });   // bài khác: hiện từ đầu bài (ngay dưới thanh công cụ), không kéo lên tận đầu trang
 });
 $bar.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -2455,7 +2455,32 @@ function renderNotes() {
     });
 }
 
-function go() {
+// Giữ vị trí cuộn: mỗi tab nhớ chỗ đang xem; vẽ lại cùng tab (đồng bộ, đổi chế độ…) thì đứng yên tại chỗ.
+// { top: true }: nội dung mới hẳn (mở bài khác, mở chỗ đánh dấu) → đưa phần đầu nội dung lên ngay dưới thanh điều hướng.
+const tabScroll = {}; let shownTab = null;
+function contentTop() {
+  const nav = document.getElementById("navbar"), y = scrollY;
+  return getComputedStyle(nav).position === "sticky"
+    ? Math.max(0, $view.getBoundingClientRect().top + y - nav.offsetHeight - 12)
+    : Math.max(0, nav.getBoundingClientRect().top + y - 8);
+}
+function go(opt) {
+  const y = scrollY, same = shownTab === ui.tab, fresh = opt && opt.top;
+  if (shownTab && !same) tabScroll[shownTab] = y;
+  $view.style.minHeight = $view.offsetHeight + "px";   // giữ chiều cao khi xoá nội dung cũ để trình duyệt không tự kéo lên đầu
+  renderTab(); shownTab = ui.tab;
+  const target = fresh ? Math.min(y, contentTop()) : same ? y : tabScroll[ui.tab] ?? Math.min(y, contentTop());
+  if (fresh) delete tabScroll[ui.tab];
+  const apply = () => scrollTo({ top: target, behavior: "instant" });
+  apply();
+  requestAnimationFrame(() => {
+    $view.style.minHeight = ""; apply();
+    // tab tải nội dung bất đồng bộ (ghi chú, kiểm tra): thử lại khi nội dung đã có, nếu người dùng chưa tự cuộn
+    const at = scrollY;
+    if (at < target - 2) setTimeout(() => { if (Math.abs(scrollY - at) < 2) apply(); }, 700);
+  });
+}
+function renderTab() {
   if (window.dock && dock.open && ui.tab === "notes") closeDock();   // mở tab Ghi chú thì đóng khung ghi chú bên cạnh
   if (notesMod && !(window.dock && dock.open)) notesMod.unmount();   // rời tab ghi chú: lưu nốt và đóng trình soạn thảo
   if (testsMod) testsMod.unmount();   // rời tab kiểm tra: dừng đồng hồ (bài làm dở vẫn lưu trên máy)
@@ -3146,7 +3171,7 @@ function renderBmPanel() {
     const b = bookmarks.find(x => x.id === el.dataset.bm); if (!b) return;
     Object.assign(ui, b.state, { tab: b.tab });
     panel.hidden = true; document.getElementById("bm-toggle").setAttribute("aria-expanded", "false");
-    go(); document.getElementById("navbar").scrollIntoView({ block: "start" });
+    go({ top: true });
   });
   panel.querySelectorAll("[data-bmdel]").forEach(el => el.onclick = () => {
     bookmarks = bookmarks.filter(x => x.id !== el.dataset.bmdel); saveBookmarks(); renderBmPanel(); renderBmCount(); renderToolbar();
@@ -3869,15 +3894,15 @@ function renderToday() {
   v.querySelectorAll("[data-lesson]").forEach(b => b.onclick = () => {   // bấm một bài: bài xong rồi thì mở lý thuyết, chưa thì mở quiz còn thiếu
     const l = +b.dataset.lesson; ui.week = wk; ui.lesson = String(l);
     ui.tab = !lessonPass("g", l) ? "qg" : !lessonPass("v", l) ? "qv" : "theory";
-    setHeroCompact(true); go(); scrollTo({ top: 0 });
+    setHeroCompact(true); go({ top: true });
   });
   v.querySelector("#td-new").onchange = e => { srs.newPerDay = +e.target.value; saveSrs(); renderToday(); };
   v.querySelector("#td-max").onchange = e => { srs.maxLesson = +e.target.value; saveSrs(); renderToday(); };
   v.querySelector("#td-wk").onchange = e => { ui.week = e.target.value; ui.lesson = ""; saveUI(); renderToday(); };
-  v.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { ui.tab = b.dataset.go; setHeroCompact(true); go(); scrollTo({ top: 0 }); });
+  v.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { ui.tab = b.dataset.go; setHeroCompact(true); go(); });
   v.querySelectorAll("[data-bm]").forEach(b => b.onclick = () => {
     const bm = bookmarks.find(x => x.id === b.dataset.bm); if (!bm) return;
-    Object.assign(ui, bm.state, { tab: bm.tab }); setHeroCompact(true); go(); scrollTo({ top: 0 });
+    Object.assign(ui, bm.state, { tab: bm.tab }); setHeroCompact(true); go({ top: true });
   });
 }
 
@@ -4166,6 +4191,10 @@ document.getElementById("ndock-close").onclick = closeDock;
 $gnav.addEventListener("click", e => { if (e.target.closest("#dock-btn")) dock.open ? closeDock() : openDock(); });
 addEventListener("resize", () => { if (dock.open) setDockW(dock.w); });
 
+// tải lại trang (F5) thì quay về đúng chỗ đang xem của các tab
+try { Object.assign(tabScroll, JSON.parse(sessionStorage.getItem("minna36-scroll") || "{}")); } catch (e) {}
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+addEventListener("pagehide", () => { tabScroll[ui.tab] = scrollY; try { sessionStorage.setItem("minna36-scroll", JSON.stringify(tabScroll)); } catch (e) {} });
 go();
 if (dock.open) openDock();
 </script>
