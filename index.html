@@ -370,7 +370,7 @@ h1 .jp { display: none; }
   display: grid; grid-template-columns: auto minmax(0, 1fr) var(--print-w); align-items: start; gap: 8px 18px;
   padding: 28px 28px 64px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(var(--sky-top), var(--sky-bot) 80%); }
 .hero > .scene, .hero > .orb, .hero > .fx, .hero > .season-kanji { position: absolute; }
-.hero > :not(.scene):not(.orb):not(.fx):not(.season-kanji) { position: relative; z-index: 1; }
+.hero > :not(.scene):not(.orb):not(.fx):not(.season-kanji):not(.hero-toggle) { position: relative; z-index: 1; }
 .scene { inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .scene.hills { inset: auto 0 0 0; height: 84px; }
 .fx { inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
@@ -523,6 +523,42 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 @media (max-width: 560px) { .vg-row { grid-template-columns: 1fr; } }
 .fx-toggle { gap: 6px; align-self: stretch; }
 .fx-toggle[aria-pressed="true"] { color: var(--muted); }
+/* đầu trang thu gọn */
+.hero-toggle { position: absolute; right: 14px; bottom: 12px; z-index: 4; gap: 4px; }
+.hero.compact { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 12px 140px 12px 18px; }
+.hero.compact .sub, .hero.compact .season-line, .hero.compact .hero-ctrls, .hero.compact .print figcaption, .hero.compact .vtext,
+.hero.compact .season-kanji, .hero.compact .orb, .hero.compact .scene.hills { display: none; }
+.hero.compact .seal { width: 40px; height: 40px; font-size: 0.85rem; align-self: center; }
+.hero.compact h1 { font-size: 1.25rem; padding-right: 0; }
+.hero.compact .print { grid-column: 3; grid-row: 1; width: 92px; margin: 0; }
+.hero.compact .print .mat { padding: 4px; transform: none; }
+.hero.compact .hero-toggle { top: 50%; bottom: auto; transform: translateY(-50%); }
+.hero.compact .hero-toggle:active { transform: translateY(-50%) scale(0.97); }
+/* thanh dưới cùng: chỉ trên điện thoại */
+.bnav { display: none; }
+@media (max-width: 700px) {
+  .bnav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 14; gap: 6px; padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -8px 20px -14px rgba(0, 0, 0, 0.35); }
+  .bnav button { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px;
+    font: inherit; font-size: 0.8125rem; font-weight: 600; color: var(--muted); background: none; border: 0; border-radius: 12px; cursor: pointer;
+    transition: background-color 0.15s ease-out, color 0.15s ease-out; }
+  .bnav button[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .bnav button:active { transform: scale(0.97); }
+  .bnav button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .bnav svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bnav .n { position: absolute; top: 4px; left: calc(50% + 8px); font-size: 0.75rem; font-weight: 700; background: var(--bad); color: #fff; border-radius: 999px; padding: 0 6px; line-height: 1.5; }
+  .wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  /* hàng tab phía trên chỉ còn các tab của nhóm đang mở */
+  .tabs .tab:not(.in) { display: none; }
+  .tabs { justify-content: space-between; }
+  .tab { padding: 10px 8px; font-size: 0.9rem; flex: 1 1 auto; justify-content: center; }
+  .hero.compact { padding: 10px 112px 10px 12px; gap: 4px 10px; }
+  .hero.compact .print { width: 64px; }
+  .hero.compact .seal { width: 36px; height: 36px; }
+  .hero.compact h1 { font-size: 1.05rem; }
+  .hero-toggle { right: 10px; bottom: 10px; }
+}
 </style>
 </head>
 <body>
@@ -580,6 +616,7 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
       <figcaption id="print-cap"></figcaption>
     </figure>
     <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+    <button type="button" class="tbtn hero-toggle" id="hero-toggle" aria-expanded="true" aria-controls="hero-more"></button>
   </header>
   <canvas class="fx-page" id="fx-page" aria-hidden="true"></canvas>
   <script>
@@ -768,6 +805,7 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
   </div>
 
   <main id="view" aria-live="polite"></main>
+  <nav class="bnav" id="bnav" aria-label="Mục chính"></nav>
 
   <p class="foot" id="foot"></p>
   <p class="foot credits">Icon động: <a href="https://useanimations.com" target="_blank" rel="noopener">useAnimations</a> (giấy phép MIT).</p>
@@ -1879,8 +1917,44 @@ if (!ui.lesson || !lessonsOf(ui.week).includes(+ui.lesson)) ui.lesson = "";
 if (!["p", "f", "t", "g"].includes(ui.ref)) ui.ref = "p";
 const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
 
+// nhóm tab cho thanh dưới cùng trên điện thoại: Học / Luyện / Lớp
+const GROUPS = [
+  ["learn", "Học", ["theory", "vocab", "ref", "kanji"], '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>'],
+  ["practice", "Luyện", ["qg", "qv", "wrong"], '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>'],
+  ["class", "Lớp", ["tests", "notes"], '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20l4-4 4 4"/><path d="M7 9h6M7 12h10"/>'],
+];
+const groupOf = tab => (GROUPS.find(g => g[2].includes(tab)) || GROUPS[0])[0];
+const LASTKEY = "minna36-lasttab";
+const lastTab = (() => { try { return JSON.parse(localStorage.getItem(LASTKEY)) || {}; } catch (e) { return {}; } })();
+const $bnav = document.getElementById("bnav");
+function renderBottomNav() {
+  const cur = groupOf(ui.tab);
+  lastTab[cur] = ui.tab; try { localStorage.setItem(LASTKEY, JSON.stringify(lastTab)); } catch (e) {}
+  $bnav.innerHTML = GROUPS.map(([g, label, , icon]) => `<button type="button" data-group="${g}" aria-current="${g === cur}">
+    <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span>${g === "practice" && wrongSet.size ? `<span class="n">${wrongSet.size}</span>` : ""}</button>`).join("");
+}
+$bnav.addEventListener("click", e => {
+  const b = e.target.closest("[data-group]"); if (!b) return;
+  const g = GROUPS.find(x => x[0] === b.dataset.group);
+  const next = lastTab[g[0]] && g[2].includes(lastTab[g[0]]) ? lastTab[g[0]] : g[2][0];
+  if (next === ui.tab) return;
+  ui.tab = next; setHeroCompact(true); go(); scrollTo({ top: 0, behavior: "smooth" });
+});
+// đầu trang: lúc mở trang hiện đầy đủ; chuyển tab thì thu gọn thành một dải mỏng (bấm "Mở rộng" để xem lại)
+const $hero = document.querySelector(".hero"), $heroBtn = document.getElementById("hero-toggle");
+function setHeroCompact(on) {
+  $hero.classList.toggle("compact", on);
+  $heroBtn.setAttribute("aria-expanded", String(!on));
+  $heroBtn.innerHTML = on ? 'Mở rộng <span aria-hidden="true">▾</span>' : 'Thu gọn <span aria-hidden="true">▴</span>';
+}
+// điện thoại: người đã từng mở trang thì vào thẳng bản thu gọn để thấy nội dung ngay
+setHeroCompact(matchMedia("(max-width: 700px)").matches && Object.keys(lastTab).length > 0);
+$heroBtn.addEventListener("click", () => setHeroCompact(!$hero.classList.contains("compact")));
+
 function renderNav() {
-  $tabs.innerHTML = TABS.map(([id, label]) => `<button class="tab" role="tab" id="tab-${id}" data-tab="${id}" aria-selected="${ui.tab === id}">${label}${id === "wrong" && wrongSet.size ? ` <span class="n">${wrongSet.size}</span>` : ""}</button>`).join("");
+  const grp = (GROUPS.find(g => g[0] === groupOf(ui.tab)) || GROUPS[0])[2];
+  $tabs.innerHTML = TABS.map(([id, label]) => `<button class="tab${grp.includes(id) ? " in" : ""}" role="tab" id="tab-${id}" data-tab="${id}" aria-selected="${ui.tab === id}">${label}${id === "wrong" && wrongSet.size ? ` <span class="n">${wrongSet.size}</span>` : ""}</button>`).join("");
+  renderBottomNav();
   renderToolbar();
 }
 // Thanh công cụ dùng chung cho mọi tab: bên trái chọn phạm vi (tuần/bài, cấp độ/bài), bên phải chọn chế độ.
@@ -1918,7 +1992,7 @@ function renderToolbar() {
   // icon bookmark động: đứng ở khung cuối (đã tô) nếu chỗ này đang được đánh dấu
   bmAnim = uaMount($bar.querySelector(".ua-bm"), "bookmark", { endFrame: currentBmSafe() ? "last" : 0 });
 }
-$tabs.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; ui.tab = b.dataset.tab; go(); });
+$tabs.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b || b.dataset.tab === ui.tab) return; ui.tab = b.dataset.tab; setHeroCompact(true); go(); });
 $bar.addEventListener("change", e => {
   const t = e.target;
   if (t.id === "t-week") { ui.week = t.value; ui.lesson = ""; }
