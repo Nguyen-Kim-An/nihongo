@@ -551,6 +551,7 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
   .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
   /* hàng tab phía trên chỉ còn các tab của nhóm đang mở */
   .tabs .tab:not(.in) { display: none; }
+  .tabs.single { display: none; }
   .tabs { justify-content: space-between; }
   .tab { padding: 10px 8px; font-size: 0.9rem; flex: 1 1 auto; justify-content: center; }
   .hero.compact { padding: 10px 112px 10px 12px; gap: 4px 10px; }
@@ -559,6 +560,51 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
   .hero.compact h1 { font-size: 1.05rem; }
   .hero-toggle { right: 10px; bottom: 10px; }
 }
+/* trang Hôm nay */
+.today { display: flex; flex-direction: column; gap: 14px; }
+.today .lesson::after { display: none; }   /* trang tổng quan: bỏ hình núi trên từng thẻ cho đỡ rối */
+.td-head h3 { font-size: 1.3rem; align-items: baseline; }
+.td-date { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+.td-sub { margin: 0; color: var(--muted); }
+.td-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.td-card { position: relative; gap: 10px; }
+.td-card > .btn { align-self: flex-start; }
+.td-step { position: absolute; top: 16px; right: 18px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 0.8125rem; font-weight: 700; color: var(--shu); border: 1.5px solid var(--shu); opacity: 0.8; }
+.td-big { display: flex; align-items: baseline; gap: 8px; }
+.td-big b { font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.td-big span { color: var(--muted); }
+.td-meta { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+.td-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.td-week, .td-set label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.9rem; color: var(--muted); }
+.td-week select, .td-set select { font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; max-width: 70%; }
+.td-set { font-size: 0.9rem; }
+.td-set summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.td-set[open] { display: flex; flex-direction: column; gap: 8px; }
+/* thẻ ôn tập */
+.srs-done { min-height: 132px; max-width: 720px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.srs-done .meta { padding-right: 110px; }
+.srs-done .hanko { top: 22px; }
+.srs-card { max-width: 720px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.srs-face { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 10px 0; }
+.srs-word { font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 700; line-height: 1.2; word-break: break-word; }
+.srs-back { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: enter 0.2s var(--ease-out) both; }
+.srs-read { font-size: 1.35rem; color: var(--muted); }
+.srs-mean { font-size: 1.25rem; font-weight: 600; }
+.srs-extra { display: flex; align-items: center; gap: 8px; }
+.srs-hint { margin: 0; }
+.srs-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.srs-flip { grid-column: 1 / -1; min-height: 52px; font-size: 1.05rem; }
+.srs-g { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; position: relative; }
+.srs-g small { font-weight: 500; opacity: 0.85; font-size: 0.8125rem; }
+.srs-g.again { background: var(--bad); border-color: var(--bad); color: #fff; }
+.srs-g.hard { background: var(--surface); border-color: var(--line); color: var(--fg); }
+.srs-g.good { background: var(--ok); border-color: var(--ok); color: #fff; }
+.srs-g.easy { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.srs-actions kbd, .srs-flip kbd { font: inherit; font-size: 0.75rem; opacity: 0.7; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-left: 6px; }
+.srs-g kbd { position: absolute; top: 4px; right: 6px; margin: 0; }
+@media (pointer: coarse) { .srs-actions kbd, .srs-flip kbd { display: none; } }
+@media (max-width: 480px) { .srs-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -1901,7 +1947,7 @@ function qHTML(q, filled) {
 }
 
 // =============== UI STATE ===============
-const ui = Object.assign({ week: "1", tab: "theory", hideJp: false, hideVi: false, slow: false, kl: "N5", kg: "", km: "list", kguide: true, khide: false }, load(UIKEY, {}));
+const ui = Object.assign({ week: "1", tab: "today", hideJp: false, hideVi: false, slow: false, kl: "N5", kg: "", km: "list", kguide: true, khide: false }, load(UIKEY, {}));
 if (!["N5", "N4"].includes(ui.kl)) ui.kl = "N5";
 if (!["list", "rad", "quiz", "write"].includes(ui.km)) ui.km = "list";
 if (!["all", "hv", "read", "word", "bo"].includes(ui.kqt)) ui.kqt = "all";
@@ -1911,7 +1957,7 @@ const saveUI = () => save(UIKEY, { week: ui.week, lesson: ui.lesson, ref: ui.ref
 let S = null; // quiz session
 
 const $bar = document.getElementById("toolbar"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
-const TABS = [["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"], ["tests", "Kiểm tra"], ["notes", "Ghi chú buổi học"]];
+const TABS = [["today", "Hôm nay"], ["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"], ["tests", "Kiểm tra"], ["notes", "Ghi chú buổi học"]];
 // giữ lại bài đang học từ lần trước (mở lại trang là về đúng chỗ); bài không thuộc tuần đang chọn thì bỏ
 if (!ui.lesson || !lessonsOf(ui.week).includes(+ui.lesson)) ui.lesson = "";
 if (!["p", "f", "t", "g"].includes(ui.ref)) ui.ref = "p";
@@ -1919,6 +1965,7 @@ const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
 
 // nhóm tab cho thanh dưới cùng trên điện thoại: Học / Luyện / Lớp
 const GROUPS = [
+  ["today", "Hôm nay", ["today"], '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>'],
   ["learn", "Học", ["theory", "vocab", "ref", "kanji"], '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>'],
   ["practice", "Luyện", ["qg", "qv", "wrong"], '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>'],
   ["class", "Lớp", ["tests", "notes"], '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20l4-4 4 4"/><path d="M7 9h6M7 12h10"/>'],
@@ -1954,6 +2001,7 @@ $heroBtn.addEventListener("click", () => setHeroCompact(!$hero.classList.contain
 function renderNav() {
   const grp = (GROUPS.find(g => g[0] === groupOf(ui.tab)) || GROUPS[0])[2];
   $tabs.innerHTML = TABS.map(([id, label]) => `<button class="tab${grp.includes(id) ? " in" : ""}" role="tab" id="tab-${id}" data-tab="${id}" aria-selected="${ui.tab === id}">${label}${id === "wrong" && wrongSet.size ? ` <span class="n">${wrongSet.size}</span>` : ""}</button>`).join("");
+  $tabs.classList.toggle("single", grp.length === 1);   // điện thoại: nhóm chỉ có một tab thì ẩn hàng tab
   renderBottomNav();
   renderToolbar();
 }
@@ -1979,6 +2027,8 @@ function renderToolbar() {
     right = tSeg("km", "Chế độ", [["list", "Bảng chữ"], ["rad", "Bộ thủ"], ["quiz", "Quiz"], ["write", "Luyện viết"]], ui.km);
   } else if (ui.tab === "ref") {
     left = tSeg("ref", "Mục", [["p", "Trợ từ"], ["f", "Các thể động từ"], ["t", "Bảng chia & so sánh"], ["g", "Tra nhóm động từ"]], ui.ref);
+  } else if (ui.tab === "today") {
+    left = `<span class="tnote">${R ? "Đang ôn từ vựng · Phím cách: lật thẻ · 1–4: chấm" : "Việc nên làm hôm nay, xếp theo thứ tự ưu tiên."}</span>`;
   } else if (ui.tab === "wrong") {
     left = `<span class="tnote">${wrongSet.size ? `${wrongSet.size} câu sai từ ngữ pháp, từ vựng và kanji. Trả lời đúng thì câu tự rời danh sách.` : "Chưa có câu sai nào."}</span>`;
   }
@@ -2215,6 +2265,8 @@ function go() {
   saveUI(); S = null; renderNav();
   $view.innerHTML = "";   // xoá nội dung tab cũ (kể cả vùng quiz #qhost) trước khi vẽ tab mới
   $view.classList.remove("enter"); void $view.offsetWidth; $view.classList.add("enter");   // hiệu ứng hiện nội dung mới
+  if (ui.tab !== "today") R = null;
+  if (ui.tab === "today") { renderToday(); $foot.innerHTML = "Ôn tập ngắt quãng: từ nhớ chắc thì vài ngày, vài tuần sau mới hỏi lại; từ hay quên thì hỏi lại sớm. Tiến độ lưu trên trình duyệt này."; return; }
   if (ui.tab === "tests") { renderTests(); $foot.innerHTML = "Học sinh điền họ tên rồi làm bài; điểm và đáp án hiện ngay sau khi nộp. Đáp án được giữ trên máy chủ, không xem trước được."; return; }
   if (ui.tab === "notes") { renderNotes(); $foot.innerHTML = "Ghi chú do giáo viên soạn, tự lưu khi gõ. Học viên chỉ cần mở tab này: buổi của hôm nay tự hiện ra."; return; }
   if (ui.tab === "theory") renderTheory();
@@ -2914,6 +2966,156 @@ if ("ResizeObserver" in window) new ResizeObserver(setNavH).observe($navbar); el
 addEventListener("resize", setNavH);
 // bóng mờ dưới thanh điều hướng khi nó đang dính trên đầu trang
 addEventListener("scroll", () => $navbar.classList.toggle("stuck", $navbar.getBoundingClientRect().top <= 1 && scrollY > 0), { passive: true });
+
+// =============== ÔN TẬP NGẮT QUÃNG (SRS) cho từ vựng ===============
+// Mỗi từ là một thẻ: { ivl: số ngày, ease: hệ số, reps, lapses, due: ngày đến hạn }. Thuật toán kiểu SM-2 rút gọn (giống Anki).
+const SRSKEY = "minna36-srs";
+const srs = Object.assign({ cards: {}, newPerDay: 10, maxLesson: 36, newLog: {} }, load(SRSKEY, {}));
+const saveSrs = () => save(SRSKEY, srs);
+const dayNum = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);   // số ngày theo giờ máy
+const srsPool = () => VALL.filter(v => v.l <= srs.maxLesson && v.w && !v.w.startsWith("～"));
+const srsDue = (t = dayNum()) => Object.entries(srs.cards).filter(([id, c]) => c.due <= t && V_BY_ID[id]).sort((a, b) => a[1].due - b[1].due).map(([id]) => id);
+const srsNewLeft = () => Math.max(0, srs.newPerDay - (srs.newLog[dayNum()] || 0));
+const srsNewToday = () => { const n = srsNewLeft(); return n ? srsPool().filter(v => !srs.cards[v.id]).slice(0, n).map(v => v.id) : []; };
+function srsNext(c, g, t) {   // g: 0 quên · 1 khó · 2 nhớ · 3 dễ — trả về thẻ mới (không ghi)
+  const n = { ...(c || { ivl: 0, ease: 2.5, reps: 0, lapses: 0 }) };
+  if (g === 0) { n.ease = Math.max(1.3, n.ease - 0.2); if (n.reps) n.lapses++; n.ivl = 0; }
+  else if (g === 1) { n.ease = Math.max(1.3, n.ease - 0.15); n.ivl = Math.max(1, Math.round(n.ivl * 1.2)); }
+  else if (g === 2) n.ivl = n.ivl < 1 ? 1 : n.ivl < 3 ? 3 : Math.round(n.ivl * n.ease);
+  else { n.ease += 0.15; n.ivl = n.ivl < 1 ? 4 : Math.round(n.ivl * n.ease * 1.3); }
+  if (g > 0) n.reps++;
+  n.due = t + n.ivl;
+  return n;
+}
+const ivlLabel = d => d < 1 ? "ôn lại ngay" : d === 1 ? "1 ngày" : d < 30 ? `${d} ngày` : d < 365 ? `${Math.round(d / 30)} tháng` : `${(d / 365).toFixed(1)} năm`;
+function srsGrade(id, g) {
+  const t = dayNum(), isNew = !srs.cards[id];
+  srs.cards[id] = srsNext(srs.cards[id], g, t);
+  if (isNew) srs.newLog[t] = (srs.newLog[t] || 0) + 1;
+  for (const k of Object.keys(srs.newLog)) if (+k < t - 30) delete srs.newLog[k];
+  saveSrs();
+}
+function srsStats() {
+  const t = dayNum(), cs = Object.values(srs.cards);
+  return { total: cs.length, mature: cs.filter(c => c.ivl >= 21).length, tomorrow: cs.filter(c => c.due === t + 1).length,
+    week: cs.filter(c => c.due > t && c.due <= t + 7).length, pool: srsPool().length };
+}
+
+var R = null;   // lượt ôn đang chạy: { queue, total, done, right, again: Set }
+function startReview() {
+  const q = [...srsDue(), ...srsNewToday()];
+  if (!q.length) { toast("Hôm nay không còn thẻ nào cần ôn."); return; }
+  R = { queue: q, total: q.length, done: 0, right: 0, again: new Set(), shown: false, fresh: new Set(q.filter(id => !srs.cards[id])) };
+  renderToolbar(); renderCard();
+}
+function renderCard() {
+  if (!R) return renderToday();
+  if (!R.queue.length) return renderReviewDone();
+  const id = R.queue[0], v = V_BY_ID[id], c = srs.cards[id], t = dayNum();
+  const pct = Math.round(R.done / R.total * 100);
+  const grades = [["Quên", "again"], ["Khó", "hard"], ["Nhớ", "good"], ["Dễ", "easy"]];
+  $view.innerHTML = `<div class="card srs-card">
+    <div class="meta"><span class="tag">Ôn từ vựng${R.fresh.has(id) && !c ? " · từ mới" : ""}</span><span>${R.done}/${R.total} · còn ${R.queue.length} thẻ</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="srs-face">
+      <div class="srs-word jpf" lang="ja">${v.w}</div>
+      ${R.shown ? `<div class="srs-back">
+        ${v.r ? `<div class="srs-read jpf" lang="ja">${v.r}</div>` : ""}
+        <div class="srs-mean">${v.m}</div>
+        <div class="srs-extra">${spk(v.r || v.w, "Nghe")}${lb(v.l)}</div></div>` : `<p class="hint srs-hint">Nhớ lại nghĩa (và cách đọc) rồi lật thẻ.</p>`}
+    </div>
+    <div class="srs-actions">${R.shown
+      ? grades.map(([label, cls], g) => `<button type="button" class="btn srs-g ${cls}" data-g="${g}"><b>${label}</b><small>${ivlLabel(srsNext(c, g, t).ivl)}</small><kbd>${g + 1}</kbd></button>`).join("")
+      : `<button type="button" class="btn srs-flip" id="srs-flip">Lật thẻ <kbd>Space</kbd></button>`}</div>
+    <div class="actions"><button type="button" class="btn ghost sm" id="srs-stop">Dừng, lưu tiến độ</button></div>
+  </div>`;
+  const flip = document.getElementById("srs-flip");
+  if (flip) flip.onclick = () => { R.shown = true; renderCard(); say(v.r || v.w, $view.querySelector(".srs-extra .say")); };
+  $view.querySelectorAll("[data-g]").forEach(b => b.onclick = () => gradeCard(+b.dataset.g));
+  document.getElementById("srs-stop").onclick = () => { R = null; renderToolbar(); renderToday(); toast("Đã lưu. Các thẻ chưa ôn vẫn chờ ở trang Hôm nay."); };
+  (flip || $view.querySelector('[data-g="2"]'))?.focus({ preventScroll: true });
+}
+function gradeCard(g) {
+  if (!R || !R.shown) return;
+  const id = R.queue.shift();
+  srsGrade(id, g); studyCount(g >= 2);
+  if (g === 0) { R.again.add(id); R.queue.splice(Math.min(3, R.queue.length), 0, id); }   // quên: hỏi lại sau vài thẻ
+  else { R.done++; if (g >= 2 && !R.again.has(id)) R.right++; }
+  R.shown = false; renderCard();
+}
+function renderReviewDone() {
+  const st = srsStats(), r = R; R = null; renderToolbar();
+  $view.innerHTML = `<div class="card srs-done">
+    <div class="hanko" aria-hidden="true">完了</div>
+    <div class="meta"><span class="tag">Ôn từ vựng</span><span>Xong lượt hôm nay</span></div>
+    <div class="result-score"><strong>${r.done}</strong><span>thẻ · nhớ ngay ${r.right}/${r.done}${r.again.size ? ` · ${r.again.size} từ phải ôn lại` : ""}</span></div>
+    <p class="verdict">Ngày mai có ${st.tomorrow} thẻ đến hạn. Bạn đang nhớ ${st.total} từ, trong đó ${st.mature} từ đã nhớ chắc (khoảng cách ôn từ 3 tuần trở lên).</p>
+    <div class="actions"><button type="button" class="btn" id="srs-home">Về trang Hôm nay</button></div></div>`;
+  document.getElementById("srs-home").onclick = renderToday;
+}
+document.addEventListener("keydown", e => {
+  if (ui.tab !== "today" || !R || e.target.closest?.("input, textarea, select")) return;
+  if (!R.shown && (e.key === " " || e.key === "Enter")) { e.preventDefault(); document.getElementById("srs-flip")?.click(); }
+  else if (R.shown && /^[1-4]$/.test(e.key)) { e.preventDefault(); gradeCard(+e.key - 1); }
+});
+
+// =============== TRANG HÔM NAY ===============
+const WEEKDAY_VI = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+function renderToday() {
+  if (R) return renderCard();
+  const now = new Date(), t = dayNum(), due = srsDue(t).length, fresh = Math.min(srsNewLeft(), srsPool().filter(v => !srs.cards[v.id]).length);
+  const st = srsStats(), d = todayRec(), streak = streakInfo(), mins = Math.floor(d.s / 60);
+  const greet = now.getHours() < 11 ? "Chào buổi sáng" : now.getHours() < 18 ? "Chào buổi chiều" : "Chào buổi tối";
+  const wk = WEEKS[ui.week] ? ui.week : "1";
+  const lastLearn = ["learn", "practice"].map(g => lastTab[g]).filter(Boolean);
+  const bms = bookmarks.slice(0, 3);
+  const opt = (n, cur) => `<option value="${n}"${n === cur ? " selected" : ""}>${n}</option>`;
+  $view.innerHTML = `<div class="today">
+    <section class="lesson td-head"><h3>${greet}! <span class="td-date">${WEEKDAY_VI[now.getDay()]}, ${now.getDate()}/${now.getMonth() + 1}</span></h3>
+      <p class="td-sub">${mins >= study.goal ? "Bạn đã đạt mục tiêu hôm nay. Ôn thêm một chút nếu còn sức nhé." : `Hôm nay đã học ${mins}/${study.goal} phút${streak.n ? ` · chuỗi ${streak.n} ngày` : ""}. Làm lần lượt các mục dưới đây.`}</p></section>
+    <div class="td-grid">
+      <section class="lesson td-card td-srs">
+        <span class="td-step">1</span><h3>Ôn từ vựng</h3>
+        <div class="td-big"><b>${due + fresh}</b><span>thẻ hôm nay</span></div>
+        <p class="td-meta">${due} thẻ đến hạn · ${fresh} từ mới</p>
+        <button type="button" class="btn" id="td-review"${due + fresh ? "" : " disabled"}>${due + fresh ? "Bắt đầu ôn" : "Đã ôn xong hôm nay"}</button>
+        <p class="td-meta">Ngày mai: ${st.tomorrow} thẻ · 7 ngày tới: ${st.week} thẻ<br>Đang nhớ ${st.total}/${st.pool} từ (bài 1–${srs.maxLesson}) · ${st.mature} từ đã chắc</p>
+        <details class="td-set"><summary>Cài đặt</summary>
+          <label>Từ mới mỗi ngày <select id="td-new">${[0, 5, 10, 15, 20, 30].map(n => opt(n, srs.newPerDay)).join("")}</select></label>
+          <label>Lấy từ mới đến bài <select id="td-max">${Array.from({ length: LAST_LESSON }, (_, i) => opt(i + 1, srs.maxLesson)).join("")}</select></label>
+        </details>
+      </section>
+      <section class="lesson td-card">
+        <span class="td-step">2</span><h3>Câu sai cần ôn</h3>
+        <div class="td-big"><b>${wrongSet.size}</b><span>câu</span></div>
+        <p class="td-meta">${wrongSet.size ? "Làm đúng thì câu tự rời danh sách." : "Chưa có câu sai nào. Làm quiz để kiểm tra."}</p>
+        <button type="button" class="btn ${wrongSet.size ? "" : "ghost"}" data-go="${wrongSet.size ? "wrong" : "qg"}">${wrongSet.size ? "Ôn câu sai" : "Làm quiz ngữ pháp"}</button>
+      </section>
+      <section class="lesson td-card">
+        <span class="td-step">3</span><h3>Tuần ${wk} · ${WEEKS[wk].name}</h3>
+        <p class="td-meta">Theo kế hoạch: đọc lý thuyết, xem từ vựng, rồi làm quiz.</p>
+        <div class="td-links">${[["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"]].map(([tab, l]) => `<button type="button" class="btn ghost sm" data-go="${tab}">${l}</button>`).join("")}</div>
+        <label class="td-week">Đổi tuần <select id="td-wk">${Object.keys(WEEKS).map(w => `<option value="${w}"${w === wk ? " selected" : ""}>Tuần ${w} · ${WEEKS[w].name}</option>`).join("")}</select></label>
+      </section>
+      <section class="lesson td-card">
+        <span class="td-step">4</span><h3>Học tiếp</h3>
+        ${bms.length || lastLearn.length ? `<ul class="bm-list">${bms.map(b => `<li class="bm-item"><button type="button" class="bm-open" data-bm="${b.id}"><span class="bm-label">${scopeLabel(b.tab, b.state)}</span><span class="bm-meta">${bmProgress(b) || "Chỗ đã đánh dấu"}</span></button></li>`).join("")}
+          ${lastLearn.filter(x => !bms.some(b => b.tab === x)).map(x => `<li class="bm-item"><button type="button" class="bm-open" data-go="${x}"><span class="bm-label">${scopeLabel(x)}</span><span class="bm-meta">Mở gần nhất</span></button></li>`).join("")}</ul>`
+          : `<p class="td-meta">Chưa có chỗ nào. Bấm nút Đánh dấu ở bài đang học để quay lại nhanh.</p>`}
+        <button type="button" class="btn ghost sm" data-go="tests">Bài kiểm tra của lớp</button>
+      </section>
+    </div></div>`;
+  const v = $view;
+  v.querySelector("#td-review").onclick = startReview;
+  v.querySelector("#td-new").onchange = e => { srs.newPerDay = +e.target.value; saveSrs(); renderToday(); };
+  v.querySelector("#td-max").onchange = e => { srs.maxLesson = +e.target.value; saveSrs(); renderToday(); };
+  v.querySelector("#td-wk").onchange = e => { ui.week = e.target.value; ui.lesson = ""; saveUI(); renderToday(); };
+  v.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { ui.tab = b.dataset.go; setHeroCompact(true); go(); scrollTo({ top: 0 }); });
+  v.querySelectorAll("[data-bm]").forEach(b => b.onclick = () => {
+    const bm = bookmarks.find(x => x.id === b.dataset.bm); if (!bm) return;
+    Object.assign(ui, bm.state, { tab: bm.tab }); setHeroCompact(true); go(); scrollTo({ top: 0 });
+  });
+}
 
 go();
 </script>
