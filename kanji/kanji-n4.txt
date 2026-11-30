@@ -7,6 +7,24 @@
 妹|MUỘI|em gái|マイ|いもうと|妹:いもうと:em gái;姉妹:しまい:chị em gái
 私|TƯ|tôi, riêng tư|シ|わたし・わたくし|私:わたし:tôi;私立:しりつ:tư thục
 育|DỤC|nuôi dưỡng|イク|そだ(つ)・そだ(てる)|育てる:そだてる:nuôi dạy;教育:きょういく:giáo dục;子育て:こそだて:nuôi con
+# N4 1-2 マンション · Chung cư
+部|BỘ|bộ phận, phần|ブ|へ|部屋:へや:căn phòng;全部:ぜんぶ:toàn bộ;部長:ぶちょう:trưởng phòng
+屋|ỐC|nhà, cửa hàng|オク|や|部屋:へや:căn phòng;本屋:ほんや:hiệu sách;屋上:おくじょう:sân thượng
+広|QUẢNG|rộng|コウ|ひろ(い)|広い:ひろい:rộng;広場:ひろば:quảng trường;広告:こうこく:quảng cáo
+低|ĐÊ|thấp|テイ|ひく(い)|低い:ひくい:thấp;最低:さいてい:thấp nhất, tệ nhất
+緑|LỤC|màu xanh lá|リョク|みどり|緑:みどり:màu xanh lá;緑茶:りょくちゃ:trà xanh
+静|TĨNH|yên tĩnh|セイ|しず(か)|静か:しずか:yên tĩnh;安静:あんせい:nghỉ ngơi yên tĩnh
+近|CẬN|gần|キン|ちか(い)|近い:ちかい:gần;近く:ちかく:gần đây;最近:さいきん:gần đây
+遠|VIỄN|xa|エン|とお(い)|遠い:とおい:xa;遠足:えんそく:dã ngoại
+# N4 1-3 しごと · Công việc
+会|HỘI|gặp, hội|カイ|あ(う)|会う:あう:gặp;会社:かいしゃ:công ty;会議:かいぎ:cuộc họp
+社|XÃ|công ty, xã hội|シャ|やしろ|会社:かいしゃ:công ty;社長:しゃちょう:giám đốc;社会:しゃかい:xã hội
+働|ĐỘNG|làm việc|ドウ|はたら(く)|働く:はたらく:làm việc;労働:ろうどう:lao động
+作|TÁC|làm, chế tạo|サク・サ|つく(る)|作る:つくる:làm, nấu;作文:さくぶん:bài văn;作家:さっか:nhà văn
+工|CÔNG|công nghiệp, thợ|コウ・ク||工場:こうじょう:nhà máy;工事:こうじ:công trình;大工:だいく:thợ mộc
+場|TRƯỜNG|nơi, chỗ|ジョウ|ば|場所:ばしょ:địa điểm;工場:こうじょう:nhà máy;会場:かいじょう:hội trường
+始|THỦY|bắt đầu|シ|はじ(まる)・はじ(める)|始まる:はじまる:bắt đầu;始める:はじめる:bắt đầu (làm);開始:かいし:khởi đầu
+終|CHUNG|kết thúc|シュウ|お(わる)・お(える)|終わる:おわる:kết thúc;終電:しゅうでん:chuyến tàu cuối;最終:さいしゅう:cuối cùng
 # N4 2-1 レジ · Quầy thu ngân
 店|ĐIẾM|cửa hàng|テン|みせ|店:みせ:cửa hàng;喫茶店:きっさてん:quán cà phê;店員:てんいん:nhân viên cửa hàng
 客|KHÁCH|khách|キャク・カク||お客さん:おきゃくさん:khách;客室:きゃくしつ:phòng khách

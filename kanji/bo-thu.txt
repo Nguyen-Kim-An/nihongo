@@ -311,3 +311,19 @@
 羽|羽|Tượng hình đôi cánh chim
 鳴|鳥|Miệng (口) con chim (鳥): hót, kêu
 馬|馬|Tượng hình con ngựa có bờm và chân
+部|邑|Bộ ấp (阝 bên phải) + phần bên trái: một phần, bộ phận
+屋|尸|Mái nhà (尸) che chỗ đến ở (至): ngôi nhà, cửa hàng
+広|广|Mái hiên (广) che khoảng đất rộng: rộng
+低|亻|Người (亻) + 氐 (đáy, gốc thấp): thấp
+緑|糸|Sợi tơ (糸) nhuộm màu cây cỏ: màu xanh lá
+静|青|Màu xanh trong (青) + 争 (tranh giành) lắng xuống: yên tĩnh
+近|辶|Bước đi (辶) + 斤 (cái rìu ở gần tay): gần
+遠|辶|Bước đi (辶) + 袁 (áo dài, đường dài): xa
+会|人|Người (人) tụ lại dưới một mái: gặp gỡ, hội họp
+社|示|Bàn thờ thần (礻/示) + đất (土): nơi thờ thổ thần, xã hội, công ty
+働|亻|Người (亻) + 動 (chuyển động): người làm việc
+作|亻|Người (亻) + 乍 (bắt tay vào làm): làm, chế tạo
+工|工|Thước thợ, dụng cụ của người thợ: công việc, công nghiệp
+場|土|Đất (土) + 昜 (nơi nắng chiếu): bãi đất, nơi chốn
+始|女|Người nữ (女) + 台 (thai, khởi đầu): bắt đầu
+終|糸|Sợi chỉ (糸) + 冬 (mùa đông, cuối năm): kết thúc
