@@ -3,6 +3,7 @@
 // kanji-n5.txt, kanji-n4.txt — mỗi dòng: chữ|Hán Việt|nghĩa|On|Kun|từ:cách đọc:nghĩa;…   Dòng nhóm: # N5 1 Tên
 // bo-thu.txt — mỗi dòng: chữ|bộ thủ|giải nghĩa
 import fs from "fs";
+import { missing } from "./kanji/check-readings.mjs";
 
 const read = f => fs.readFileSync(new URL("./" + f, import.meta.url), "utf8").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 const problems = [];
