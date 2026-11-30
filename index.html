@@ -550,10 +550,8 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
   .wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
   .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
   /* hàng tab phía trên chỉ còn các tab của nhóm đang mở */
-  .tabs .tab:not(.in) { display: none; }
-  .tabs.single { display: none; }
   .tabs { justify-content: space-between; }
-  .tab { padding: 10px 8px; font-size: 0.9rem; flex: 1 1 auto; justify-content: center; }
+  .tab { padding: 10px 4px; font-size: 0.875rem; flex: 1 1 0; min-width: 0; white-space: normal; text-align: center; line-height: 1.3; justify-content: center; }
   .hero.compact { padding: 10px 112px 10px 12px; gap: 4px 10px; }
   .hero.compact .print { width: 64px; }
   .hero.compact .seal { width: 36px; height: 36px; }
@@ -630,6 +628,58 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 .ls-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .ls-legend i { width: 12px; }
 @media (max-width: 560px) { .ls-map { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+/* thanh nhóm trên máy tính */
+.gnav { display: flex; gap: 6px; flex-wrap: wrap; }
+.gnav button { position: relative; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px 7px 12px; cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out; }
+.gnav button:hover { color: var(--fg); border-color: var(--accent); }
+.gnav button[aria-current="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.gnav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gnav svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gnav .n { font-size: 0.75rem; font-weight: 700; background: var(--bad); color: #fff; border-radius: 999px; padding: 0 6px; line-height: 1.5; }
+.tabs .tab:not(.in) { display: none; }
+.tabs.single { display: none; }
+@media (max-width: 700px) { .gnav { display: none; } }
+/* bộ đề */
+.bd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.bd-card { gap: 10px; }
+.bd-card h3 { flex-wrap: wrap; }
+.bd-timed { font-size: 0.9rem; color: var(--muted); }
+.bd-head .meta #bd-timer { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+.bd-head .meta #bd-timer.warn { color: var(--bad); }
+.bd-sec { gap: 16px; }
+.bd-part { display: flex; flex-direction: column; gap: 12px; }
+.bd-ptitle { margin: 0; font-weight: 700; padding: 6px 10px; border-left: 3px solid var(--shu); background: var(--bg); border-radius: 0 6px 6px 0; }
+.bd-passage { padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); line-height: 2; font-size: 1.05rem; }
+.bd-q { margin: 0; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bd-q legend { float: left; width: 100%; padding: 0; display: flex; gap: 10px; align-items: baseline; font-size: 1.08rem; line-height: 1.8; }
+.bd-q legend + * { clear: both; }
+.bd-no { flex: none; display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+.bd-q u, .bd-rev u { text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--shu); }
+.bd-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 6px; }
+.bd-opt { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-height: 44px; box-sizing: border-box; }
+label.bd-opt { cursor: pointer; }
+label.bd-opt:hover { border-color: var(--accent); }
+label.bd-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.bd-opt input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; margin: 0; }
+.bd-on { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); font-size: 0.8125rem; font-weight: 700; }
+.bd-opt b { margin-left: auto; font-size: 0.8125rem; }
+.bd-opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.bd-opt.right b { color: var(--ok); }
+.bd-opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.bd-opt.wrong b { color: var(--bad); }
+.bd-submit { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.bd-submit .foot { margin: 0; }
+.bd-result .kt-stats, .bd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.bd-stats div { background: var(--bg); border-radius: 8px; padding: 10px 14px; }
+.bd-stats small { display: block; color: var(--muted); font-size: 0.8125rem; }
+.bd-stats b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.bd-rev { display: flex; flex-direction: column; gap: 8px; padding: 0 0 12px 12px; border-left: 3px solid var(--ok); border-bottom: 1px solid var(--line); }
+.bd-rev.bad { border-left-color: var(--bad); }
+.bd-revq { display: flex; gap: 10px; align-items: baseline; font-size: 1.05rem; line-height: 1.8; }
+.bd-exp { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.bd-miss { margin: 0; color: var(--bad); font-size: 0.9rem; }
 </style>
 </head>
 <body>
@@ -871,6 +921,7 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
   </section>
 
   <div class="navbar" id="navbar">
+    <nav class="gnav" id="gnav" aria-label="Mục chính"></nav>
     <div class="tabs" id="tabs" role="tablist" aria-label="Phần ôn tập"></div>
     <div class="toolbar" id="toolbar" role="toolbar" aria-label="Chọn phạm vi và chế độ"></div>
   </div>
@@ -2011,11 +2062,11 @@ if (!["list", "rad", "quiz", "write"].includes(ui.km)) ui.km = "list";
 if (!["all", "hv", "read", "word", "bo"].includes(ui.kqt)) ui.kqt = "all";
 if (!["read", "listen"].includes(ui.qvm)) ui.qvm = "read";
 if (!Object.keys(WEEKS).concat("all").includes(ui.week)) ui.week = "1";
-const saveUI = () => save(UIKEY, { week: ui.week, lesson: ui.lesson, ref: ui.ref, tab: ui.tab, hideJp: ui.hideJp, hideVi: ui.hideVi, slow: ui.slow, kl: ui.kl, kg: ui.kg, km: ui.km, kguide: ui.kguide, khide: ui.khide, kqt: ui.kqt, qvm: ui.qvm });
+const saveUI = () => save(UIKEY, { week: ui.week, lesson: ui.lesson, ref: ui.ref, tab: ui.tab, hideJp: ui.hideJp, hideVi: ui.hideVi, slow: ui.slow, kl: ui.kl, kg: ui.kg, km: ui.km, kguide: ui.kguide, khide: ui.khide, kqt: ui.kqt, qvm: ui.qvm, bl: ui.bl });
 let S = null; // quiz session
 
 const $bar = document.getElementById("toolbar"), $tabs = document.getElementById("tabs"), $view = document.getElementById("view"), $foot = document.getElementById("foot");
-const TABS = [["today", "Hôm nay"], ["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["wrong", "Ôn câu sai"], ["tests", "Kiểm tra"], ["notes", "Ghi chú buổi học"]];
+const TABS = [["today", "Hôm nay"], ["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["ref", "Trợ từ & Thể"], ["kanji", "Kanji"],["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"], ["bode", "Bộ đề"], ["wrong", "Ôn câu sai"], ["tests", "Kiểm tra"], ["notes", "Ghi chú buổi học"]];
 // giữ lại bài đang học từ lần trước (mở lại trang là về đúng chỗ); bài không thuộc tuần đang chọn thì bỏ
 if (!ui.lesson || !lessonsOf(ui.week).includes(+ui.lesson)) ui.lesson = "";
 if (!["p", "f", "t", "g"].includes(ui.ref)) ui.ref = "p";
@@ -2025,26 +2076,30 @@ const LESSON_TABS = ["theory", "vocab", "qg", "qv"];
 const GROUPS = [
   ["today", "Hôm nay", ["today"], '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>'],
   ["learn", "Học", ["theory", "vocab", "ref", "kanji"], '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>'],
-  ["practice", "Luyện", ["qg", "qv", "wrong"], '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>'],
+  ["practice", "Luyện", ["qg", "qv", "bode", "wrong"], '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>'],
   ["class", "Lớp", ["tests", "notes"], '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20l4-4 4 4"/><path d="M7 9h6M7 12h10"/>'],
 ];
 const groupOf = tab => (GROUPS.find(g => g[2].includes(tab)) || GROUPS[0])[0];
 const LASTKEY = "minna36-lasttab";
 const lastTab = (() => { try { return JSON.parse(localStorage.getItem(LASTKEY)) || {}; } catch (e) { return {}; } })();
-const $bnav = document.getElementById("bnav");
+const $bnav = document.getElementById("bnav"), $gnav = document.getElementById("gnav");
 function renderBottomNav() {
   const cur = groupOf(ui.tab);
   lastTab[cur] = ui.tab; try { localStorage.setItem(LASTKEY, JSON.stringify(lastTab)); } catch (e) {}
+  $gnav.innerHTML = GROUPS.map(([g, label, , icon]) => `<button type="button" data-group="${g}" aria-current="${g === cur}">
+    <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span>${g === "practice" && wrongSet.size ? `<span class="n">${wrongSet.size}</span>` : ""}</button>`).join("");
   $bnav.innerHTML = GROUPS.map(([g, label, , icon]) => `<button type="button" data-group="${g}" aria-current="${g === cur}">
     <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span>${g === "practice" && wrongSet.size ? `<span class="n">${wrongSet.size}</span>` : ""}</button>`).join("");
 }
-$bnav.addEventListener("click", e => {
+const onGroupClick = e => {
   const b = e.target.closest("[data-group]"); if (!b) return;
   const g = GROUPS.find(x => x[0] === b.dataset.group);
   const next = lastTab[g[0]] && g[2].includes(lastTab[g[0]]) ? lastTab[g[0]] : g[2][0];
   if (next === ui.tab) return;
   ui.tab = next; setHeroCompact(true); go(); scrollTo({ top: 0, behavior: "smooth" });
-});
+};
+$bnav.addEventListener("click", onGroupClick);
+$gnav.addEventListener("click", onGroupClick);
 // đầu trang: lúc mở trang hiện đầy đủ; chuyển tab thì thu gọn thành một dải mỏng (bấm "Mở rộng" để xem lại)
 const $hero = document.querySelector(".hero"), $heroBtn = document.getElementById("hero-toggle");
 function setHeroCompact(on) {
@@ -2085,6 +2140,8 @@ function renderToolbar() {
     right = tSeg("km", "Chế độ", [["list", "Bảng chữ"], ["rad", "Bộ thủ"], ["quiz", "Quiz"], ["write", "Luyện viết"]], ui.km);
   } else if (ui.tab === "ref") {
     left = tSeg("ref", "Mục", [["p", "Trợ từ"], ["f", "Các thể động từ"], ["t", "Bảng chia & so sánh"], ["g", "Tra nhóm động từ"]], ui.ref);
+  } else if (ui.tab === "bode") {
+    left = EX ? `<span class="tnote">Đang làm: ${BODE.find(s => s.id === EX.id)?.title || ""}</span>` : tSeg("bl", "Cấp độ", [["N5", "N5"], ["N4", "N4"], ["N3", "N3"]], ui.bl || "N5");
   } else if (ui.tab === "today") {
     left = `<span class="tnote">${R ? "Đang ôn từ vựng · Phím cách: lật thẻ · 1–4: chấm" : "Việc nên làm hôm nay, xếp theo thứ tự ưu tiên."}</span>`;
   } else if (ui.tab === "wrong") {
@@ -2119,6 +2176,7 @@ $bar.addEventListener("click", e => {
   else if (d.kl) { if (ui.kl !== d.kl) { ui.kl = d.kl; ui.kg = ""; ui.kwi = 0; } }
   else if (d.km) ui.km = d.km;
   else if (d.ref) ui.ref = d.ref;
+  else if (d.bl) ui.bl = d.bl;
   else return;
   go();
 });
@@ -2324,6 +2382,7 @@ function go() {
   $view.innerHTML = "";   // xoá nội dung tab cũ (kể cả vùng quiz #qhost) trước khi vẽ tab mới
   $view.classList.remove("enter"); void $view.offsetWidth; $view.classList.add("enter");   // hiệu ứng hiện nội dung mới
   if (ui.tab !== "today") R = null;
+  if (ui.tab === "bode") { renderBode(); $foot.innerHTML = "Bộ đề luyện thi theo dạng JLPT do trang tự soạn. Điểm cao nhất của mỗi đề lưu trên trình duyệt này."; return; }
   if (ui.tab === "today") { renderToday(); $foot.innerHTML = "Ôn tập ngắt quãng: từ nhớ chắc thì vài ngày, vài tuần sau mới hỏi lại; từ hay quên thì hỏi lại sớm. Tiến độ lưu trên trình duyệt này."; return; }
   if (ui.tab === "tests") { renderTests(); $foot.innerHTML = "Học sinh điền họ tên rồi làm bài; điểm và đáp án hiện ngay sau khi nộp. Đáp án được giữ trên máy chủ, không xem trước được."; return; }
   if (ui.tab === "notes") { renderNotes(); $foot.innerHTML = "Ghi chú do giáo viên soạn, tự lưu khi gõ. Học viên chỉ cần mở tab này: buổi của hôm nay tự hiện ra."; return; }
@@ -3027,6 +3086,214 @@ if ("ResizeObserver" in window) new ResizeObserver(setNavH).observe($navbar); el
 addEventListener("resize", setNavH);
 // bóng mờ dưới thanh điều hướng khi nó đang dính trên đầu trang
 addEventListener("scroll", () => $navbar.classList.toggle("stuck", $navbar.getBoundingClientRect().top <= 1 && scrollY > 0), { passive: true });
+
+// =============== BỘ ĐỀ LUYỆN THI (định dạng JLPT) ===============
+// Câu hỏi do trang tự soạn theo đúng dạng bài của JLPT (không chép đề thi thật). Mỗi câu 1 điểm.
+// q: đề (HTML; <u> = phần gạch chân), o: 4 lựa chọn, a: vị trí đáp án đúng (0–3), e: giải thích.
+const BODE = [
+{ id: "n5-1", level: "N5", title: "Đề luyện N5 · số 1", time: 45, sections: [
+  { name: "文字・語彙 (Chữ & từ vựng)", parts: [
+    { title: "問題1　＿＿＿の ことばは ひらがなで どう かきますか。", qs: [
+      { q: "<u>大きい</u> かばんを かいました。", o: ["おきい", "おおきい", "おうきい", "おおぎい"], a: 1, e: "大きい đọc là おおきい (to, lớn)." },
+      { q: "まいあさ <u>九時</u>に がっこうへ いきます。", o: ["きゅうじ", "くじ", "くうじ", "ここのじ"], a: 1, e: "Giờ 9 giờ đọc là くじ, không đọc きゅうじ." },
+      { q: "<u>電車</u>で かいしゃへ いきます。", o: ["でんしゃ", "てんしゃ", "でんじゃ", "でんしや"], a: 0, e: "電車 = でんしゃ (tàu điện). しゃ là âm ghép nhỏ." },
+      { q: "この みせは <u>水曜日</u>が やすみです。", o: ["もくようび", "かようび", "すいようび", "みずようび"], a: 2, e: "水曜日 = すいようび (thứ Tư). 水 đọc âm On すい." },
+      { q: "<u>先週</u> ともだちに あいました。", o: ["せんしゅ", "さきしゅう", "せんじゅう", "せんしゅう"], a: 3, e: "先週 = せんしゅう (tuần trước), có trường âm う." },
+    ]},
+    { title: "問題2　＿＿＿の ことばは どう かきますか。", qs: [
+      { q: "にちようびに <u>やま</u>に のぼりました。", o: ["川", "山", "田", "出"], a: 1, e: "やま = 山 (núi). 川 là sông, 田 là ruộng." },
+      { q: "<u>しろい</u> シャツを かいました。", o: ["白い", "百い", "自い", "日い"], a: 0, e: "しろい = 白い (màu trắng)." },
+      { q: "あしたは がっこうが <u>やすみ</u>です。", o: ["体み", "休み", "伏み", "林み"], a: 1, e: "やすみ = 休み: bộ nhân 亻 + chữ 木 (người tựa gốc cây nghỉ). 体 là thân thể." },
+      { q: "よる <u>てれび</u>を みます。", o: ["テルビ", "デレビ", "テレヒ", "テレビ"], a: 3, e: "Từ ngoại lai viết bằng katakana: テレビ." },
+    ]},
+    { title: "問題3　（　）に なにを いれますか。", qs: [
+      { q: "さむいですから、まどを（　）ください。", o: ["あけて", "しめて", "つけて", "けして"], a: 1, e: "Trời lạnh nên đóng cửa sổ: しめます. あけます là mở." },
+      { q: "わたしは まいばん おふろに（　）。", o: ["あびます", "はいります", "あらいます", "いれます"], a: 1, e: "おふろに はいります = vào bồn tắm (tắm). シャワーを あびます mới dùng あびます." },
+      { q: "この りんごは ひとつ 100（　）です。", o: ["えん", "まい", "ほん", "こ"], a: 0, e: "Giá tiền: 100えん (100 yên)." },
+      { q: "としょかんで ほんを 3さつ（　）。", o: ["かしました", "かりました", "かえりました", "かいました"], a: 1, e: "Ở thư viện: mượn sách = かります. かします là cho mượn." },
+      { q: "きのうは（　）が いたかったので、くすりを のみました。", o: ["めがね", "くつ", "あたま", "かさ"], a: 2, e: "あたまが いたい = đau đầu." },
+    ]},
+    { title: "問題4　＿＿＿の ぶんと だいたい おなじ いみの ぶんが あります。", qs: [
+      { q: "<u>この へやは くらいです。</u>", o: ["この へやは あかるくないです。", "この へやは しずかです。", "この へやは ひろくないです。", "この へやは あたらしいです。"], a: 0, e: "くらい (tối) = あかるくない (không sáng)." },
+      { q: "<u>おととい ともだちと えいがを みました。</u>", o: ["きのう ともだちと えいがを みました。", "あさって ともだちと えいがを みます。", "ふつかまえに ともだちと えいがを みました。", "いっしゅうかんまえに ともだちと えいがを みました。"], a: 2, e: "おととい = hôm kia = ふつかまえ (2 ngày trước)." },
+      { q: "<u>たなかさんは りょうりが じょうずです。</u>", o: ["たなかさんは りょうりが へたです。", "たなかさんは りょうりを よく たべます。", "たなかさんは りょうりを つくるのが うまいです。", "たなかさんは りょうりが きらいです。"], a: 2, e: "じょうず (giỏi) ≈ うまい." },
+    ]},
+  ]},
+  { name: "文法 (Ngữ pháp)", parts: [
+    { title: "問題1　（　）に 何を 入れますか。", qs: [
+      { q: "わたしは まいにち バス（　）かいしゃへ いきます。", o: ["を", "で", "に", "が"], a: 1, e: "Phương tiện + で: バスで (đi bằng xe buýt)." },
+      { q: "つくえの うえに ほん（　）ノート（　）あります。", o: ["を／に", "と／が", "で／も", "に／へ"], a: 1, e: "N1 と N2 が あります: có N1 và N2." },
+      { q: "A「にちようび、どこ（　）いきませんか。」B「ええ、いきましょう。」", o: ["も", "が", "か", "を"], a: 2, e: "どこか = đâu đó. どこも đi với phủ định nghĩa là “không đâu cả”." },
+      { q: "この かばんは（　）です。たかくないです。", o: ["やすく", "やすかった", "やすいの", "やすい"], a: 3, e: "Tính từ い + です ở hiện tại: やすいです." },
+      { q: "ごはんを たべた（　）、はを みがきます。", o: ["まえに", "あとで", "ながら", "から"], a: 1, e: "Vた + あとで: sau khi. Trước Vた không dùng まえに (まえに đi với Vる)." },
+      { q: "A「コーヒー、もう いっぱい いかがですか。」B「いいえ、（　）。」", o: ["けっこうです", "いただきます", "そうです", "おねがいします"], a: 0, e: "Từ chối lịch sự: いいえ、けっこうです (thôi, đủ rồi ạ)." },
+    ]},
+    { title: "問題2　★ に 入る ものは どれですか。", qs: [
+      { q: "わたしの へやに ＿＿ ＿＿ ★ ＿＿ あります。", o: ["が", "いす", "と", "つくえ"], a: 1, e: "Câu đúng: つくえ と いす が あります → ô ★ là いす." },
+      { q: "きのう ＿＿ ＿＿ ★ ＿＿ かいました。", o: ["シャツを", "で", "デパート", "あかい"], a: 3, e: "Câu đúng: デパート で あかい シャツを かいました → ô ★ là あかい." },
+      { q: "A「その ＿＿ ＿＿ ★ ＿＿ か。」B「スイスの とけいです。」", o: ["どこ", "とけいです", "の", "とけいは"], a: 2, e: "Câu đúng: その とけいは どこ の とけいですか → ô ★ là の." },
+    ]},
+  ]},
+  { name: "読解 (Đọc hiểu)", parts: [
+    { title: "問題3　つぎの ぶんを よんで、しつもんに こたえて ください。",
+      passage: "わたしは 先週の 日曜日、ともだちの マリアさんと 山へ 行きました。朝 7時に 駅で 会って、電車に 1時間 乗りました。山は 天気が よくて、とても きれいでした。ひるごはんは マリアさんが 作った サンドイッチを 食べました。おいしかったです。来月は うみへ 行きたいです。",
+      qs: [
+      { q: "二人は 何で 山へ 行きましたか。", o: ["バスで", "電車で", "車で", "あるいて"], a: 1, e: "“電車に 1時間 乗りました” → đi bằng tàu điện." },
+      { q: "ひるごはんは どう しましたか。", o: ["レストランで 食べました。", "わたしが 作りました。", "マリアさんが 作った ものを 食べました。", "食べませんでした。"], a: 2, e: "“マリアさんが 作った サンドイッチを 食べました”." },
+      { q: "「わたし」は 来月 何を したいですか。", o: ["山へ 行きたい", "うみへ 行きたい", "電車に 乗りたい", "サンドイッチを 作りたい"], a: 1, e: "“来月は うみへ 行きたいです”." },
+    ]},
+  ]},
+]},
+{ id: "n4-1", level: "N4", title: "Đề luyện N4 · số 1", time: 55, sections: [
+  { name: "文字・語彙 (Chữ & từ vựng)", parts: [
+    { title: "問題1　＿＿＿の ことばは ひらがなで どう かきますか。", qs: [
+      { q: "来週 <u>会議</u>が あります。", o: ["かいき", "かいぎ", "あいぎ", "かいご"], a: 1, e: "会議 = かいぎ (cuộc họp)." },
+      { q: "この 町は <u>交通</u>が べんりです。", o: ["こうずう", "こつう", "こうつ", "こうつう"], a: 3, e: "交通 = こうつう (giao thông), cả hai âm đều dài." },
+      { q: "かぜを ひいたので、<u>病院</u>へ 行きました。", o: ["びょういん", "びよういん", "びょうえん", "ぴょういん"], a: 0, e: "病院 = びょういん (bệnh viện). びよういん (美容院) là tiệm làm tóc." },
+      { q: "毎朝 <u>新聞</u>を 読みます。", o: ["しんもん", "しんぷん", "しんぶん", "じんぶん"], a: 2, e: "新聞 = しんぶん (báo)." },
+      { q: "ここに 名前を <u>書いて</u> ください。", o: ["かいて", "きいて", "ひいて", "おいて"], a: 0, e: "書く → 書いて (かいて)." },
+    ]},
+    { title: "問題2　＿＿＿の ことばは どう かきますか。", qs: [
+      { q: "しゅくだいを <u>わすれ</u>ないで ください。", o: ["忙れ", "忘れ", "応れ", "志れ"], a: 1, e: "わすれる = 忘れる. 忙しい (いそがしい) dễ nhầm." },
+      { q: "あの <u>みせ</u>は 9時に しまります。", o: ["庁", "広", "店", "点"], a: 2, e: "みせ = 店 (cửa hàng)." },
+      { q: "<u>おもい</u> にもつを もちました。", o: ["動い", "思い", "量い", "重い"], a: 3, e: "おもい (nặng) = 重い. 思い là suy nghĩ." },
+      { q: "日本の <u>れきし</u>を べんきょうして います。", o: ["歴史", "暦史", "歴吏", "歴使"], a: 0, e: "れきし = 歴史 (lịch sử)." },
+    ]},
+    { title: "問題3　（　）に なにを いれますか。", qs: [
+      { q: "道が わからなかったので、けいかんに（　）。", o: ["ききました", "しらべました", "おしえました", "こたえました"], a: 0, e: "Không biết đường nên hỏi cảnh sát: ききました." },
+      { q: "レポートは あしたまでに（　）ください。", o: ["とって", "かして", "だして", "はらって"], a: 2, e: "レポートを だす = nộp báo cáo." },
+      { q: "この スープは ちょっと（　）です。しおを 入れすぎました。", o: ["あまい", "からい", "にがい", "すっぱい"], a: 1, e: "Cho nhiều muối → mặn: からい (cũng dùng cho mặn)." },
+      { q: "へやが くらいので、でんきを（　）ください。", o: ["つけて", "けして", "しめて", "あけて"], a: 0, e: "でんきを つける = bật đèn. けす là tắt." },
+      { q: "しけんに（　）ために、まいにち べんきょうして います。", o: ["しっぱいする", "にゅうがくする", "ごうかくする", "そつぎょうする"], a: 2, e: "しけんに ごうかくする = thi đỗ." },
+    ]},
+    { title: "問題4　＿＿＿の ぶんと だいたい おなじ いみの ぶんが あります。", qs: [
+      { q: "<u>この ケーキは 母が つくって くれました。</u>", o: ["母は この ケーキを つくって もらいました。", "母は わたしに この ケーキを つくって あげました。", "わたしは 母に この ケーキを つくって あげました。", "わたしは 母に この ケーキを つくって もらいました。"], a: 3, e: "母が Vて くれました = わたしは 母に Vて もらいました." },
+      { q: "<u>きのうは いそがしかったです。</u>", o: ["きのうは ひまでした。", "きのうは じかんが ありませんでした。", "きのうは つかれませんでした。", "きのうは やすみでした。"], a: 1, e: "いそがしい (bận) ≈ じかんが ない." },
+      { q: "<u>へやを かたづけて おきました。</u>", o: ["へやを まだ かたづけて いません。", "へやを かたづける つもりです。", "へやは もう きれいに して あります。", "へやが きたなく なりました。"], a: 2, e: "Vて おきました (đã làm sẵn) → căn phòng đã được dọn sạch." },
+    ]},
+  ]},
+  { name: "文法 (Ngữ pháp)", parts: [
+    { title: "問題1　（　）に 何を 入れますか。", qs: [
+      { q: "毎日 れんしゅうして、日本語が 話せる（　）なりました。", o: ["ために", "ように", "ことに", "ほうが"], a: 1, e: "V(khả năng) + ように なりました: đã trở nên có thể." },
+      { q: "しゅくだいを わすれて、先生に（　）。", o: ["しかりました", "しかられました", "しからせました", "しかって いました"], a: 1, e: "Bị động: 先生に しかられました (bị thầy mắng)." },
+      { q: "母は 子どもに やさいを（　）。", o: ["たべられます", "たべて もらいます", "たべたがります", "たべさせます"], a: 3, e: "Sai khiến: 子どもに たべさせます (bắt/cho con ăn)." },
+      { q: "空が くらく なりました。雨が（　）そうです。", o: ["ふる", "ふった", "ふり", "ふって"], a: 2, e: "Vます (bỏ ます) + そうです: trông có vẻ sắp…: ふりそうです." },
+      { q: "社長は もう（　）か。", o: ["おかえりします", "おかえりに なりました", "おかえりいたしました", "かえらせました"], a: 1, e: "Tôn kính: お + Vます + に なります. お～します / いたします là khiêm nhường, không dùng cho sếp." },
+      { q: "ドアが（　）います。だれが あけたのでしょう。", o: ["あいて", "あけて", "しめて", "しまって"], a: 0, e: "Tự động từ + て います chỉ trạng thái: ドアが あいて います (cửa đang mở)." },
+    ]},
+    { title: "問題2　★ に 入る ものは どれですか。", qs: [
+      { q: "わたしは ＿＿ ＿＿ ★ ＿＿ ことが あります。", o: ["のぼった", "に", "日本で", "ふじさん"], a: 1, e: "Câu đúng: 日本で ふじさん に のぼった ことが あります → ô ★ là に." },
+      { q: "ねる ＿＿ ＿＿ ★ ＿＿ ください。", o: ["はを", "みがいて", "まえに", "ちゃんと"], a: 3, e: "Câu đúng: ねる まえに はを ちゃんと みがいて ください → ô ★ là ちゃんと." },
+      { q: "きのう 買った ＿＿ ＿＿ ★ ＿＿ です。", o: ["とても", "はきやすい", "かるくて", "くつは"], a: 2, e: "Câu đúng: くつは とても かるくて はきやすい です → ô ★ là かるくて." },
+    ]},
+  ]},
+  { name: "読解 (Đọc hiểu)", parts: [
+    { title: "問題3　つぎの ぶんを 読んで、しつもんに こたえて ください。",
+      passage: "先月から 駅の 近くの パン屋で アルバイトを して います。朝 6時から 9時まで はたらいて、その あと 大学へ 行きます。朝 早く 起きるのは 大変ですが、店長が やさしいし、売れのこった パンを もらえるので、うれしいです。でも、来月から しけんが あるので、しばらく アルバイトを 休もうと 思って います。",
+      qs: [
+      { q: "この 人は いつ アルバイトを して いますか。", o: ["大学の あとで", "朝 6時から 9時まで", "夜", "週末だけ"], a: 1, e: "“朝 6時から 9時まで はたらいて”." },
+      { q: "アルバイトの いい ところは 何ですか。", o: ["朝 早く 起きられること", "大学に 近いこと", "しけんが ないこと", "店長が やさしくて、パンが もらえること"], a: 3, e: "“店長が やさしいし、売れのこった パンを もらえる”." },
+      { q: "この 人は これから どう しますか。", o: ["しばらく アルバイトを 休む", "アルバイトを やめる", "もっと はたらく", "大学を 休む"], a: 0, e: "“しばらく アルバイトを 休もうと 思って います” (định nghỉ một thời gian, không phải nghỉ hẳn)." },
+    ]},
+  ]},
+]},
+];
+
+// ---- chạy đề: làm hết rồi nộp (như thi thật), chấm theo phần, xem lại có giải thích ----
+const BD_CUR = "minna36-bode-cur", BD_RES = "minna36-bode-res", BD_PASS = 0.6;
+const bdRes = load(BD_RES, {});
+var EX = null;   // { id, ans: {qid: idx}, deadline, timed }
+const bdFlat = set => { const out = []; set.sections.forEach((s, si) => s.parts.forEach((p, pi) => p.qs.forEach((q, qi) => out.push({ ...q, qid: `${si}-${pi}-${qi}`, si })))); return out; };
+const bdCount = set => bdFlat(set).length;
+function renderBode() {
+  if (!EX) { const cur = load(BD_CUR, null); if (cur && BODE.find(s => s.id === cur.id)) EX = cur; }
+  if (EX) return renderExam();
+  const lv = ui.bl || "N5", sets = BODE.filter(s => s.level === lv);
+  $view.innerHTML = `<div class="sheet">
+    <p class="hint">Đề do trang tự soạn theo đúng dạng bài thi JLPT (không chép đề thi thật): chữ &amp; từ vựng, ngữ pháp, đọc hiểu. Làm hết rồi mới nộp; đúng từ ${Math.round(BD_PASS * 100)}% là đạt.</p>
+    ${sets.length ? `<div class="bd-grid">${sets.map(s => {
+      const r = bdRes[s.id], n = bdCount(s);
+      return `<article class="lesson bd-card"><h3>${s.title}${r ? `<span class="ls-badge ${r.best / n >= BD_PASS ? "done" : "half"}">Cao nhất ${r.best}/${n}</span>` : ""}</h3>
+        <p class="td-meta">${n} câu · ${s.time} phút · ${s.sections.map(x => x.name.split(" ")[0]).join(" · ")}</p>
+        ${r ? `<p class="td-meta">Lần gần nhất: ${r.last}/${n} (${new Date(r.at).toLocaleDateString("vi-VN")})</p>` : ""}
+        <label class="kt-check bd-timed"><input type="checkbox" data-timed="${s.id}" checked> Bấm giờ như thi thật (hết giờ tự nộp)</label>
+        <div><button type="button" class="btn" data-start="${s.id}">${r ? "Làm lại" : "Làm đề"}</button></div></article>`;
+    }).join("")}</div>`
+    : `<div class="card"><h2>Bộ đề ${lv} đang được soạn</h2><p class="foot">Hiện có đề N5 và N4. Đề ${lv} và đề theo chủ đề sẽ được thêm sau.</p></div>`}</div>`;
+  $view.querySelectorAll("[data-start]").forEach(b => b.onclick = () => {
+    const s = BODE.find(x => x.id === b.dataset.start), timed = $view.querySelector(`[data-timed="${s.id}"]`).checked;
+    EX = { id: s.id, ans: {}, timed, deadline: timed ? Date.now() + s.time * 60000 : null };
+    save(BD_CUR, EX); renderToolbar(); renderExam(); scrollTo({ top: 0 });
+  });
+}
+let bdTimer = null;
+function renderExam() {
+  const set = BODE.find(s => s.id === EX.id), flat = bdFlat(set);
+  let k = 0;
+  $view.innerHTML = `<form class="sheet bd-exam" novalidate>
+    <div class="card bd-head"><div class="meta"><span class="tag">${set.title}</span><span id="bd-timer"></span></div>
+      <p class="foot">Chọn đáp án cho từng câu; bài làm được lưu trên máy, tải lại trang vẫn còn. Xong thì bấm <b>Nộp bài</b> ở cuối trang.</p></div>
+    ${set.sections.map((sec, si) => `<section class="lesson bd-sec"><h3>${sec.name}</h3>
+      ${sec.parts.map((p, pi) => `<div class="bd-part"><p class="bd-ptitle jpf">${p.title}</p>
+        ${p.passage ? `<div class="bd-passage jpf" lang="ja">${p.passage}</div>` : ""}
+        ${p.qs.map((q, qi) => { const qid = `${si}-${pi}-${qi}`, no = ++k; return `<fieldset class="bd-q" data-qid="${qid}"><legend><span class="bd-no">${no}</span><span class="jpf" lang="ja">${q.q}</span></legend>
+          <div class="bd-opts">${q.o.map((o, oi) => `<label class="bd-opt"><input type="radio" name="q${qid}" value="${oi}"${EX.ans[qid] === oi ? " checked" : ""}><span class="bd-on">${oi + 1}</span><span class="jpf" lang="ja">${o}</span></label>`).join("")}</div></fieldset>`; }).join("")}
+      </div>`).join("")}</section>`).join("")}
+    <div class="card bd-submit"><p class="foot" id="bd-left"></p><div class="actions"><button type="button" class="btn ghost" id="bd-quit">Bỏ bài</button><button type="submit" class="btn" id="bd-send">Nộp bài</button></div></div>
+  </form>`;
+  const form = $view.querySelector("form"), left = () => flat.length - Object.keys(EX.ans).length;
+  const upd = () => { document.getElementById("bd-left").textContent = left() ? `Còn ${left()}/${flat.length} câu chưa chọn.` : `Đã chọn đủ ${flat.length} câu.`; };
+  upd();
+  form.addEventListener("change", e => { const fs = e.target.closest("[data-qid]"); if (!fs) return; EX.ans[fs.dataset.qid] = +e.target.value; save(BD_CUR, EX); upd(); });
+  form.onsubmit = e => {
+    e.preventDefault();
+    const b = document.getElementById("bd-send");
+    if (left() && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = `Còn ${left()} câu chưa chọn — bấm lần nữa để nộp`; return; }
+    finishExam(false);
+  };
+  const quit = document.getElementById("bd-quit");
+  quit.onclick = () => { if (!quit.dataset.sure) { quit.dataset.sure = "1"; quit.textContent = "Bấm lần nữa để bỏ bài (không lưu điểm)"; return; } clearInterval(bdTimer); EX = null; save(BD_CUR, null); renderToolbar(); renderBode(); };
+  clearInterval(bdTimer);
+  const tEl = document.getElementById("bd-timer");
+  if (EX.deadline) {
+    const tick = () => {
+      if (!EX || ui.tab !== "bode") return clearInterval(bdTimer);
+      const ms = Math.max(0, EX.deadline - Date.now()), m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60;
+      tEl.textContent = `Còn ${m}:${String(sec).padStart(2, "0")}`; tEl.classList.toggle("warn", ms < 120000);
+      if (!ms) { clearInterval(bdTimer); finishExam(true); }
+    };
+    tick(); bdTimer = setInterval(tick, 1000);
+  } else tEl.textContent = "Không bấm giờ";
+}
+function finishExam(auto) {
+  clearInterval(bdTimer);
+  const set = BODE.find(s => s.id === EX.id), flat = bdFlat(set), ans = EX.ans;
+  const per = set.sections.map(() => ({ ok: 0, n: 0 }));
+  let score = 0;
+  for (const q of flat) { per[q.si].n++; if (ans[q.qid] === q.a) { per[q.si].ok++; score++; studyCount(true); } else studyCount(false); }
+  const prev = bdRes[set.id];
+  bdRes[set.id] = { best: Math.max(score, prev?.best || 0), last: score, at: Date.now() }; save(BD_RES, bdRes);
+  EX = null; save(BD_CUR, null); renderToolbar();
+  const pct = score / flat.length, pass = pct >= BD_PASS;
+  let k = 0;
+  $view.innerHTML = `<div class="sheet">
+    <div class="card srs-done bd-result"><div class="hanko${pass ? "" : " retry"}" aria-hidden="true">${pass ? "合格" : "再挑戦"}</div>
+      <div class="meta"><span class="tag">${set.title}</span><span>${auto ? "Hết giờ, đã tự nộp" : "Đã nộp"}</span></div>
+      <div class="result-score"><strong>${score}/${flat.length}</strong><span>${Math.round(pct * 100)}% · ${pass ? "Đạt" : `cần ${Math.ceil(flat.length * BD_PASS)} câu để đạt`}</span></div>
+      <div class="kt-stats bd-stats">${set.sections.map((s, i) => `<div><small>${s.name}</small><b>${per[i].ok}/${per[i].n}</b></div>`).join("")}</div>
+      <div class="actions"><button type="button" class="btn ghost" id="bd-back">Danh sách đề</button><button type="button" class="btn" id="bd-again">Làm lại đề này</button></div></div>
+    ${set.sections.map((sec, si) => `<section class="lesson"><h3>${sec.name}</h3>${sec.parts.map((p, pi) => `<div class="bd-part"><p class="bd-ptitle jpf">${p.title}</p>
+      ${p.passage ? `<div class="bd-passage jpf" lang="ja">${p.passage}</div>` : ""}
+      ${p.qs.map((q, qi) => { const qid = `${si}-${pi}-${qi}`, got = ans[qid], ok = got === q.a; k++; return `<div class="bd-rev ${ok ? "ok" : "bad"}">
+        <div class="bd-revq"><span class="bd-no">${k}</span><span class="jpf" lang="ja">${q.q}</span></div>
+        <div class="bd-opts">${q.o.map((o, oi) => `<div class="bd-opt${oi === q.a ? " right" : ""}${oi === got && !ok ? " wrong" : ""}"><span class="bd-on">${oi + 1}</span><span class="jpf" lang="ja">${o}</span>${oi === q.a ? "<b>Đáp án</b>" : oi === got ? "<b>Bạn chọn</b>" : ""}</div>`).join("")}</div>
+        ${got == null ? `<p class="bd-miss">Bạn chưa chọn câu này.</p>` : ""}<p class="bd-exp">${q.e}</p></div>`; }).join("")}</div>`).join("")}</section>`).join("")}
+  </div>`;
+  document.getElementById("bd-back").onclick = () => { renderBode(); scrollTo({ top: 0 }); };
+  document.getElementById("bd-again").onclick = () => { EX = { id: set.id, ans: {}, timed: !!set.time, deadline: Date.now() + set.time * 60000 }; save(BD_CUR, EX); renderToolbar(); renderExam(); scrollTo({ top: 0 }); };
+  scrollTo({ top: 0 });
+  if (auto) toast("Hết giờ, bài đã được nộp tự động.");
+}
 
 // =============== ÔN TẬP NGẮT QUÃNG (SRS) cho từ vựng ===============
 // Mỗi từ là một thẻ: { ivl: số ngày, ease: hệ số, reps, lapses, due: ngày đến hạn }. Thuật toán kiểu SM-2 rút gọn (giống Anki).
