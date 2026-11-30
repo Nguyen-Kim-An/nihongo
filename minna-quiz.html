@@ -594,6 +594,31 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 .srs-g kbd { position: absolute; top: 4px; right: 6px; margin: 0; }
 @media (pointer: coarse) { .srs-actions kbd, .srs-flip kbd { display: none; } }
 @media (max-width: 480px) { .srs-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* tiến độ từng bài */
+.ls-badge { display: inline-flex; align-items: center; padding: 1px 9px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.ls-badge.done { background: var(--ok-soft); color: var(--ok); }
+.ls-badge.half { background: var(--accent-soft); color: var(--accent); }
+.ls-news { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--ok-soft); }
+.ls-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; }
+.ls-chip { font: inherit; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.ls-chip b { font-size: 1.05rem; }
+.ls-chip span { font-size: 0.75rem; color: var(--muted); }
+.ls-chip.half { border-color: var(--accent); background: var(--accent-soft); }
+.ls-chip.done { border-color: var(--ok); background: var(--ok-soft); }
+.ls-chip.done span { color: var(--ok); }
+.ls-chip:hover { border-color: var(--accent); }
+.td-prog { gap: 10px; }
+.td-prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.td-prog-head h3 { margin: 0; }
+.ls-map { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 4px; }
+.ls-map i, .ls-legend i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--line); }
+.ls-map i.half, .ls-legend i.half { background: var(--accent); opacity: 0.55; }
+.ls-map i.done, .ls-legend i.done { background: var(--ok); }
+.ls-legend { display: flex; gap: 14px; font-size: 0.8125rem; color: var(--muted); }
+.ls-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ls-legend i { width: 12px; }
+@media (max-width: 560px) { .ls-map { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
 </style>
 
 <div class="wrap">
@@ -1901,6 +1926,39 @@ const KANJI = [], KGROUPS = [];
 const K_BY_ID = Object.fromEntries(KANJI.map(k => ["k:" + k.k, k]));
 const weekOf = l => Math.ceil(l / 6);
 const LAST_LESSON = 50;   // Minna no Nihongo I + II (N5 + N4)
+// =============== TIẾN ĐỘ TỪNG BÀI ===============
+// Đạt quiz = làm quiz THEO TỪNG BÀI (chọn "Bài N" ở thanh công cụ) và đúng từ 80%. Lượt cả tuần chỉ lấy ngẫu nhiên vài câu mỗi bài nên không tính.
+// Đạt cả quiz ngữ pháp lẫn quiz từ vựng → "Đã xong"; đạt một trong hai → "Gần xong".
+const LPKEY = "minna36-lessons", PASS = 0.8;
+const lprog = Object.assign({ g: {}, v: {} }, load(LPKEY, {}));
+const lessonPass = (kind, l) => (lprog[kind][l]?.best || 0) >= PASS;
+const lessonState = l => { const g = lessonPass("g", l), v = lessonPass("v", l); return g && v ? "done" : g || v ? "half" : "none"; };
+const lessonMark = l => ({ done: "✓ ", half: "◐ ", none: "" })[lessonState(l)];
+function lessonBadge(l) {
+  const st = lessonState(l);
+  if (st === "done") return `<span class="ls-badge done" title="Đã đạt cả quiz ngữ pháp và quiz từ vựng">✓ Đã xong</span>`;
+  if (st === "half") return `<span class="ls-badge half" title="Đạt một trong hai quiz">◐ Gần xong · còn quiz ${lessonPass("g", l) ? "từ vựng" : "ngữ pháp"}</span>`;
+  return "";
+}
+function lessonCounts(ls = Array.from({ length: LAST_LESSON }, (_, i) => i + 1)) {
+  const c = { done: 0, half: 0, none: 0 }; ls.forEach(l => c[lessonState(l)]++); return c;
+}
+// gọi khi xong một lượt quiz ngữ pháp / từ vựng; trả về các bài vừa đổi trạng thái
+function recordLessons() {
+  if (!S || !(ui.tab === "qg" || ui.tab === "qv") || !ui.lesson || S.recorded) return [];
+  S.recorded = true;
+  const kind = ui.tab === "qg" ? "g" : "v", per = {};
+  for (const q of S.list) { const p = per[q.l] ||= { n: 0, wrong: 0 }; p.n++; }
+  for (const q of S.misses) if (per[q.l]) per[q.l].wrong++;
+  const changed = [];
+  for (const [l, p] of Object.entries(per)) {
+    const acc = Math.max(0, (p.n - p.wrong) / p.n), before = lessonState(+l), old = lprog[kind][l];
+    if (!old || acc > old.best) lprog[kind][l] = { best: acc, at: Date.now() };
+    if (lessonState(+l) !== before) changed.push(+l);
+  }
+  save(LPKEY, lprog);
+  return changed;
+}
 const lessonsOf = wk => wk === "all" ? Array.from({ length: LAST_LESSON }, (_, i) => i + 1) : Array.from({ length: 6 }, (_, i) => (+wk - 1) * 6 + i + 1).filter(l => l <= LAST_LESSON);
 
 // =============== STORAGE ===============
@@ -2000,10 +2058,10 @@ function renderToolbar() {
   let left = "", right = "";
   if (LESSON_TABS.includes(ui.tab)) {
     const quiz = ui.tab === "qg" || ui.tab === "qv";
-    const weeks = Object.keys(WEEKS).map(w => [w, `Tuần ${w} · ${WEEKS[w].name}`]).concat([["all", "Cả 50 bài"]]);
+    const weeks = Object.keys(WEEKS).map(w => { const ls = lessonsOf(w), c = lessonCounts(ls); return [w, `Tuần ${w} · ${WEEKS[w].name}${c.done ? ` · xong ${c.done}/${ls.length}` : ""}`]; }).concat([["all", `Cả 50 bài · xong ${lessonCounts().done}/50`]]);
     const count = l => ui.tab === "qg" ? ` · ${GALL.filter(q => q.l === l).length} câu` : ui.tab === "theory" ? "" : ` · ${VOCAB[l].length} từ`;
     const first = (ui.week === "all" ? "Tất cả 50 bài" : "Cả tuần") + (quiz ? " · 20 câu ngẫu nhiên" : "");
-    left = tSel("t-week", "Tuần", weeks, ui.week) + tSel("t-lesson", "Bài", [["", first]].concat(lessonsOf(ui.week).map(l => [String(l), `Bài ${l}${count(l)}`])), ui.lesson);
+    left = tSel("t-week", "Tuần", weeks, ui.week) + tSel("t-lesson", "Bài", [["", first]].concat(lessonsOf(ui.week).map(l => [String(l), `${lessonMark(l)}Bài ${l}${count(l)}`])), ui.lesson);
     // nút "Đọc chậm" nằm trong nội dung (dòng hướng dẫn), để thanh công cụ không đổi bề rộng khi chuyển chế độ
     if (ui.tab === "qv") right = tSeg("qvm", "Dạng quiz", [["read", "Đọc chữ"], ["listen", "Luyện nghe"]], ui.qvm);
   } else if (ui.tab === "kanji") {
@@ -2539,7 +2597,7 @@ function noteHTML(key) {
 function renderTheory() {
   $view.innerHTML = `<div class="sheet">` + selLessons().map(l => {
     const [title, note, pats] = THEORY[l];
-    return `<section class="lesson" id="lesson-${l}"><h3><span class="ln">Bài ${l}</span>${title}</h3>
+    return `<section class="lesson" id="lesson-${l}"><h3><span class="ln">Bài ${l}</span>${title}${lessonBadge(l)}</h3>
       ${note ? noteHTML(note) : ""}
       <div class="pats">${pats.map(p => `<div class="pat"><div class="pp">${p[0]}</div><div><div class="pm">${p[1]}</div>${p[2] ? `<div class="ex">${p[2]} ${spk(p[2])}</div>` : ""}${p[3] ? `<div class="exvi">${p[3]}</div>` : ""}</div></div>`).join("")}</div>
     </section>`;
@@ -2562,7 +2620,7 @@ function renderVocab() {
       <button class="btn ghost sm" id="hide-vi" aria-pressed="${ui.hideVi}">Che nghĩa</button>
       <button class="btn ghost sm" id="slow" aria-pressed="${ui.slow}">Đọc chậm</button></div>
     <p class="hint">${qn ? `${n} kết quả` : `${n} từ`} · Che một cột rồi tự nhớ, bấm vào ô để xem</p>
-    <div id="vlist">${ls.map(([l, vs]) => `<section class="lesson"><h3><span class="ln">Bài ${l}</span>${THEORY[l][0]}<span class="cnt">${vs.length} từ</span></h3>
+    <div id="vlist">${ls.map(([l, vs]) => `<section class="lesson"><h3><span class="ln">Bài ${l}</span>${THEORY[l][0]}${lessonBadge(l)}<span class="cnt">${vs.length} từ</span></h3>
       <div class="scroll"><table class="vt${cls}">${vs.map(v => `<tr><td class="w cell" tabindex="0"><span>${v.w}</span></td><td class="r cell" tabindex="0"><span>${v.r || ""}</span></td><td class="m cell" tabindex="0"><span>${v.m}</span></td><td class="s">${spk(v.r || v.w)}</td></tr>`).join("")}</table></div>
     </section>`).join("") || `<p class="hint">Không tìm thấy từ nào.</p>`}</div></div>`;
   const inp = document.getElementById("vsearch");
@@ -2706,6 +2764,7 @@ function render() {
 function pickOpt(k) { if (S.answered) return; const q = S.list[S.i]; S.pick = k; grade(S.opts[k].idx === q.a); }
 function checkOrder() { const q = S.list[S.i]; const got = S.line.map(t => t.text).join(" "); grade(got === q.tiles.join(" ") || q.alts.includes(got)); }
 function renderResult() {
+  const changedLessons = recordLessons();
   const n = S.list.length, pct = Math.round(S.score / n * 100);
   const verdict = pct >= 90 ? "Rất chắc. Chuyển sang phần tiếp theo được rồi."
     : pct >= 70 ? "Khá tốt. Xem lại các câu sai bên dưới rồi làm thêm một lượt."
@@ -2717,6 +2776,8 @@ function renderResult() {
     <div class="hanko${pct >= 70 ? "" : " retry"}" aria-hidden="true">${pct >= 70 ? "合格" : "再挑戦"}</div>
     <div class="result-score"><strong>${S.score}/${n}</strong><span>${pct}% đúng</span></div>
     <p class="verdict">${verdict}</p>
+    ${(ui.tab === "qg" || ui.tab === "qv") && !ui.lesson ? `<p class="hint">Lượt cả tuần không tính vào tiến độ bài. Muốn đánh dấu bài đã xong, chọn từng bài ở ô “Bài” rồi làm quiz.</p>` : ""}
+    ${changedLessons.length ? `<p class="ls-news">${changedLessons.map(l => `Bài ${l}: ${lessonState(l) === "done" ? "<b>đã xong</b> 🎉" : `<b>gần xong</b>, còn quiz ${lessonPass("g", l) ? "từ vựng" : "ngữ pháp"}`}`).join(" · ")}</p>` : ""}
     ${S.misses.length ? `<h2>Câu cần xem lại</h2><div class="misses">${misses}</div>` : ""}
     <div class="actions">
       <button class="btn ghost" id="again">Làm lượt mới</button>
@@ -3061,6 +3122,9 @@ function renderToday() {
   $view.innerHTML = `<div class="today">
     <section class="lesson td-head"><h3>${greet}! <span class="td-date">${WEEKDAY_VI[now.getDay()]}, ${now.getDate()}/${now.getMonth() + 1}</span></h3>
       <p class="td-sub">${mins >= study.goal ? "Bạn đã đạt mục tiêu hôm nay. Ôn thêm một chút nếu còn sức nhé." : `Hôm nay đã học ${mins}/${study.goal} phút${streak.n ? ` · chuỗi ${streak.n} ngày` : ""}. Làm lần lượt các mục dưới đây.`}</p></section>
+    ${(() => { const c = lessonCounts(); return `<section class="lesson td-prog"><div class="td-prog-head"><h3>Tiến độ 50 bài</h3><span class="td-meta">${c.done} bài đã xong · ${c.half} bài gần xong</span></div>
+      <div class="ls-map" role="img" aria-label="${c.done} bài đã xong, ${c.half} bài gần xong trên 50 bài">${Array.from({ length: LAST_LESSON }, (_, i) => `<i class="${lessonState(i + 1)}" title="Bài ${i + 1}"></i>`).join("")}</div>
+      <div class="ls-legend"><span><i class="done"></i>Đã xong</span><span><i class="half"></i>Gần xong</span><span><i class="none"></i>Chưa</span></div></section>`; })()}
     <div class="td-grid">
       <section class="lesson td-card td-srs">
         <span class="td-step">1</span><h3>Ôn từ vựng</h3>
@@ -3081,7 +3145,8 @@ function renderToday() {
       </section>
       <section class="lesson td-card">
         <span class="td-step">3</span><h3>Tuần ${wk} · ${WEEKS[wk].name}</h3>
-        <p class="td-meta">Theo kế hoạch: đọc lý thuyết, xem từ vựng, rồi làm quiz.</p>
+        <p class="td-meta">Theo kế hoạch: đọc lý thuyết, xem từ vựng, rồi làm quiz. Làm quiz ngữ pháp và quiz từ vựng theo từng bài, đúng từ 80% là đạt; đạt cả hai thì bài tính là xong. Bấm số bài để làm phần còn thiếu.</p>
+        <div class="ls-chips">${lessonsOf(wk).map(l => `<button type="button" class="ls-chip ${lessonState(l)}" data-lesson="${l}" title="${{ done: "Đã xong", half: "Gần xong", none: "Chưa xong" }[lessonState(l)]}"><b>${l}</b><span>${lessonPass("g", l) ? "NP ✓" : "NP"} · ${lessonPass("v", l) ? "TV ✓" : "TV"}</span></button>`).join("")}</div>
         <div class="td-links">${[["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"]].map(([tab, l]) => `<button type="button" class="btn ghost sm" data-go="${tab}">${l}</button>`).join("")}</div>
         <label class="td-week">Đổi tuần <select id="td-wk">${Object.keys(WEEKS).map(w => `<option value="${w}"${w === wk ? " selected" : ""}>Tuần ${w} · ${WEEKS[w].name}</option>`).join("")}</select></label>
       </section>
@@ -3095,6 +3160,11 @@ function renderToday() {
     </div></div>`;
   const v = $view;
   v.querySelector("#td-review").onclick = startReview;
+  v.querySelectorAll("[data-lesson]").forEach(b => b.onclick = () => {   // bấm một bài: bài xong rồi thì mở lý thuyết, chưa thì mở quiz còn thiếu
+    const l = +b.dataset.lesson; ui.week = wk; ui.lesson = String(l);
+    ui.tab = !lessonPass("g", l) ? "qg" : !lessonPass("v", l) ? "qv" : "theory";
+    setHeroCompact(true); go(); scrollTo({ top: 0 });
+  });
   v.querySelector("#td-new").onchange = e => { srs.newPerDay = +e.target.value; saveSrs(); renderToday(); };
   v.querySelector("#td-max").onchange = e => { srs.maxLesson = +e.target.value; saveSrs(); renderToday(); };
   v.querySelector("#td-wk").onchange = e => { ui.week = e.target.value; ui.lesson = ""; saveUI(); renderToday(); };
