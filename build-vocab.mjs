@@ -1,6 +1,8 @@
 // Ghép từ vựng trong thư mục tu-vung/ (mọi file bai-*.txt) vào minna-quiz.html và tạo file nhập Anki.
 // Sửa từ vựng xong thì chạy:  node build-vocab.mjs  rồi  node build-index.mjs
-// Mỗi dòng: từ|cách đọc|nghĩa   (cách đọc để trống nếu từ viết bằng kana).  Dòng bài: # 12
+// Mỗi dòng: từ|cách đọc|nghĩa[|ghi chú]   (cách đọc để trống nếu từ viết bằng kana).  Dòng bài: # 12
+// Ghi chú (cột 4, tuỳ chọn): "い" / "な" cho tính từ, hoặc cách dùng trợ từ của động từ, ví dụ "N(người) に あいます".
+// Nhóm động từ (I / II / III) do trang tự tính, không cần ghi.
 import fs from "fs";
 
 const dir = new URL("./tu-vung/", import.meta.url);
@@ -14,7 +16,7 @@ for (const f of files) {
     if (m) { cur = +m[1]; if (map[cur]) problems.push(`Bài ${cur} bị lặp (${f})`); map[cur] = []; continue; }
     const p = line.split("|");
     if (cur === null) problems.push(`Từ trước dòng bài: ${line}`);
-    else if (p.length !== 3 || !p[0] || !p[2]) problems.push(`Bài ${cur}: cần 3 cột → ${line}`);
+    else if (p.length < 3 || p.length > 4 || !p[0] || !p[2]) problems.push(`Bài ${cur}: cần 3 hoặc 4 cột → ${line}`);
     else map[cur].push(line);
   }
 }
@@ -30,6 +32,6 @@ const obj = Object.fromEntries(lessons.map(l => [l, map[l].join("\n")]));
 src = src.slice(0, start) + "const VRAW = " + JSON.stringify(obj) + ";" + src.slice(end);
 fs.writeFileSync(page, src);
 
-const tsv = lessons.flatMap(l => map[l].map(line => { const [w, r, m] = line.split("|"); return `${m}\t${w}${r ? " (" + r + ")" : ""}\tMinna_Bai_${String(l).padStart(2, "0")}`; }));
+const tsv = lessons.flatMap(l => map[l].map(line => { const [w, r, m, t] = line.split("|"); return `${m}${t ? (t === "い" || t === "な" ? ` (tính từ ${t})` : ` · ${t}`) : ""}\t${w}${r ? " (" + r + ")" : ""}\tMinna_Bai_${String(l).padStart(2, "0")}`; }));
 fs.writeFileSync(new URL("anki-minna.txt", dir), "#separator:tab\n#html:false\n#tags column:3\n" + tsv.join("\n") + "\n");
 console.log(`Đã ghép ${tsv.length} từ của ${lessons.length} bài (1–${lessons[lessons.length - 1]}) vào minna-quiz.html; file Anki: tu-vung/anki-minna.txt`);
