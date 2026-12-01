@@ -3123,6 +3123,16 @@ const BKEY = "minna36-bookmarks";
 const BM_STATE = ["week", "lesson", "kl", "kg", "km", "kqt", "qvm", "ref"];
 let bookmarks = load(BKEY, []).filter(b => b && b.tab && b.state);
 const saveBookmarks = () => save(BKEY, bookmarks);
+// chỗ đã bỏ đánh dấu: { "tab|tuần|bài…": lúc bỏ } — để khi đồng bộ, bản cũ trên máy khác / máy chủ không làm nó hiện lại
+const BDELKEY = "minna36-bookmarks-del";
+let bmDel = load(BDELKEY, {});
+function removeBookmarks(pred) {
+  const now = Date.now();
+  for (const b of bookmarks) if (pred(b)) bmDel[bmKeyOf(b.tab, b.state)] = now;
+  for (const [k, t] of Object.entries(bmDel)) if (now - t > 400 * 864e5) delete bmDel[k];   // dọn dấu xoá quá cũ
+  bookmarks = bookmarks.filter(b => !pred(b));
+  save(BDELKEY, bmDel); saveBookmarks();
+}
 const tabName = id => (TABS.find(t => t[0] === id) || [id, id])[1];
 function scopeLabel(tab = ui.tab, st = ui) {
   if (LESSON_TABS.includes(tab)) {
@@ -3143,7 +3153,7 @@ const bmKeyOf = (tab, st) => `${tab}|${BM_STATE.map(k => st[k] ?? "").join("|")}
 const currentBm = () => bookmarks.find(b => bmKeyOf(b.tab, b.state) === bmKeyOf(ui.tab, ui));
 function toggleBookmark() {
   const cur = currentBm();
-  if (cur) { bookmarks = bookmarks.filter(b => b !== cur); toast("Đã bỏ đánh dấu."); }
+  if (cur) { const key = bmKeyOf(ui.tab, ui); removeBookmarks(b => bmKeyOf(b.tab, b.state) === key); toast("Đã bỏ đánh dấu."); }
   else {
     bookmarks.unshift({ id: Date.now().toString(36), tab: ui.tab, state: Object.fromEntries(BM_STATE.map(k => [k, ui[k]])), label: scopeLabel(), at: Date.now() });
     toast(`Đã đánh dấu: ${scopeLabel()}`);
@@ -3186,7 +3196,8 @@ function renderBmPanel() {
     go({ top: true });
   });
   panel.querySelectorAll("[data-bmdel]").forEach(el => el.onclick = () => {
-    bookmarks = bookmarks.filter(x => x.id !== el.dataset.bmdel); saveBookmarks(); renderBmPanel(); renderBmCount(); renderToolbar();
+    const gone = bookmarks.find(x => x.id === el.dataset.bmdel); if (!gone) return;
+    const key = bmKeyOf(gone.tab, gone.state); removeBookmarks(b => bmKeyOf(b.tab, b.state) === key); renderBmPanel(); renderBmCount(); renderToolbar();
   });
 }
 // hai bảng (mục tiêu / đánh dấu) dùng chung chỗ: mở bảng này thì đóng bảng kia
@@ -3923,7 +3934,7 @@ function renderToday() {
 // Mã đồng bộ ngẫu nhiên lưu trên trình duyệt; dữ liệu gửi lên Supabase qua hàm sync_pull / sync_push (supabase/sync.sql).
 // Gộp dữ liệu thay vì ghi đè: thời gian học lấy số lớn hơn mỗi ngày, thẻ SRS lấy lần ôn mới hơn, điểm lấy cao nhất…
 const SYNC_KEY = "minna36-sync";
-const SYNC_KEYS = [STKEY, SRSKEY, LPKEY, BD_RES, BKEY, KEY, CJ_KEY];
+const SYNC_KEYS = [STKEY, SRSKEY, LPKEY, BD_RES, BKEY, BDELKEY, KEY, CJ_KEY];
 const syncState = Object.assign({ code: "", last: 0, stamps: {} }, load(SYNC_KEY, {}));
 const saveSyncState = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncState)); } catch (e) {} };
 let syncCfg = null, syncTimer = 0, syncBusy = false, syncMsg = "";
@@ -3982,8 +3993,17 @@ function syncMerge(loc, rem, ls, rs) {
   { const a = L[CJ_KEY] || {}, b = R[CJ_KEY] || {}, o = { ...b };
     for (const [f, x] of Object.entries(a)) { const e = o[f]; o[f] = !e ? x : { ok: Math.max(x.ok || 0, e.ok || 0), n: Math.max(x.n || 0, e.n || 0) }; }
     out[CJ_KEY] = o; }
-  // chỗ đánh dấu: gộp theo id
-  { const m = new Map(); [...(R[BKEY] || []), ...(L[BKEY] || [])].forEach(b => b && m.set(b.id, b));
+  // chỗ đánh dấu: gộp theo vị trí (mỗi chỗ một mục, lấy bản mới nhất); chỗ đã bỏ đánh dấu sau lúc tạo thì không gộp lại
+  { const del = { ...(R[BDELKEY] || {}) };
+    for (const [k, t] of Object.entries(L[BDELKEY] || {})) del[k] = Math.max(t, del[k] || 0);
+    const m = new Map();
+    for (const b of [...(R[BKEY] || []), ...(L[BKEY] || [])]) {
+      if (!b || !b.tab || !b.state) continue;
+      const k = bmKeyOf(b.tab, b.state);
+      if ((del[k] || 0) >= (b.at || 0)) continue;
+      const e = m.get(k); if (!e || (b.at || 0) > (e.at || 0)) m.set(k, b);
+    }
+    out[BDELKEY] = del;
     out[BKEY] = [...m.values()].sort((x, y) => (y.at || 0) - (x.at || 0)).slice(0, 60); }
   // câu sai: lấy bản sửa sau cùng (để câu đã ôn đúng không quay lại)
   out[KEY] = (rs[KEY] || 0) > (ls[KEY] || 0) ? (R[KEY] || []) : (L[KEY] || R[KEY] || []);
@@ -3998,6 +4018,7 @@ function syncApply(m) {
   const bd = m.data[BD_RES]; if (bd) { for (const k of Object.keys(bdRes)) delete bdRes[k]; Object.assign(bdRes, bd); }
   const cj = m.data[CJ_KEY]; if (cj) { for (const k of Object.keys(cjStats)) delete cjStats[k]; Object.assign(cjStats, cj); }
   if (m.data[BKEY]) bookmarks = m.data[BKEY].filter(b => b && b.tab && b.state);
+  if (m.data[BDELKEY]) bmDel = m.data[BDELKEY];
   if (m.data[KEY]) wrongSet = new Set(m.data[KEY].filter(id => G_BY_ID[id] || V_BY_ID[id] || K_BY_ID[id]));
   syncState.stamps = m.stamps; saveSyncState();
 }
