@@ -585,6 +585,11 @@ h1 { font-size: 1.75rem; letter-spacing: -0.015em; }
 .srs-back { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: enter 0.2s var(--ease-out) both; }
 .srs-read { font-size: 1.35rem; color: var(--muted); }
 .srs-mean { font-size: 1.25rem; font-weight: 600; }
+.srs-pat { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 700; line-height: 1.35; color: var(--accent); }
+.srs-exs { margin-top: 10px; display: grid; gap: 4px; }
+.srs-exs p { margin: 0; font-size: 1.05rem; }
+.srs-exs.vi p { color: var(--muted); font-size: 0.95rem; }
+.srs-note { margin-top: 4px; font-size: 0.9rem; color: var(--muted); font-family: var(--font-jp); }
 .srs-extra { display: flex; align-items: center; gap: 8px; }
 .srs-hint { margin: 0; }
 .srs-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -2078,6 +2083,21 @@ const LAST_LESSON = 50;   // Minna no Nihongo I + II (N5 + N4)
 const LPKEY = "minna36-lessons", PASS = 0.8;
 const lprog = Object.assign({ g: {}, v: {} }, load(LPKEY, {}));
 const lessonPass = (kind, l) => (lprog[kind][l]?.best || 0) >= PASS;
+// ngày học gần nhất của từng bài (làm quiz của bài, mở lý thuyết / từ vựng của bài): { bài: số ngày }
+const LSKEY = "minna36-lseen";
+let lseen = load(LSKEY, {});
+function logLessons(ls) {
+  const t = dayNum(); let ch = false;
+  for (const l of new Set(ls)) if (l && lseen[l] !== t) { lseen[l] = t; ch = true; }
+  if (ch) save(LSKEY, lseen);
+}
+// các bài đã học trong 7 ngày trước hôm nay (kể cả bài đạt quiz trong khoảng đó, cho dữ liệu cũ)
+function recentLessons(t = dayNum()) {
+  const s = new Set(), inWin = d => d >= t - 7 && d < t;
+  for (const [l, d] of Object.entries(lseen)) if (inWin(d)) s.add(+l);
+  for (const k of ["g", "v"]) for (const [l, x] of Object.entries(lprog[k])) if (x?.at && inWin(dayNum(new Date(x.at)))) s.add(+l);
+  return [...s].filter(l => l >= 1 && l <= LAST_LESSON).sort((a, b) => a - b);
+}
 const lessonState = l => { const g = lessonPass("g", l), v = lessonPass("v", l); return g && v ? "done" : g || v ? "half" : "none"; };
 const lessonMark = l => ({ done: "✓ ", half: "◐ ", none: "" })[lessonState(l)];
 function lessonBadge(l) {
@@ -2091,6 +2111,7 @@ function lessonCounts(ls = Array.from({ length: LAST_LESSON }, (_, i) => i + 1))
 }
 // gọi khi xong một lượt quiz ngữ pháp / từ vựng; trả về các bài vừa đổi trạng thái
 function recordLessons() {
+  if (S && (ui.tab === "qg" || ui.tab === "qv") && !S.logged) { S.logged = true; logLessons(S.list.map(q => q.l)); }   // mọi lượt quiz (cả tuần) đều tính là đã học
   if (!S || !(ui.tab === "qg" || ui.tab === "qv") || !ui.lesson || S.recorded) return [];
   S.recorded = true;
   const kind = ui.tab === "qg" ? "g" : "v", per = {};
@@ -2230,7 +2251,7 @@ function renderToolbar() {
   } else if (ui.tab === "bode") {
     left = EX ? `<span class="tnote">Đang làm: ${BODE.find(s => s.id === EX.id)?.title || ""}</span>` : tSeg("bl", "Cấp độ", [["N5", "N5"], ["N4", "N4"], ["N3", "N3"]], ui.bl || "N5");
   } else if (ui.tab === "today") {
-    left = `<span class="tnote">${R ? "Đang ôn từ vựng · Phím cách: lật thẻ · 1–4: chấm" : "Việc nên làm hôm nay, xếp theo thứ tự ưu tiên."}</span>`;
+    left = `<span class="tnote">${R ? `Đang ôn (${R.label}) · Phím cách: lật thẻ · 1–4: chấm` : "Việc nên làm hôm nay, xếp theo thứ tự ưu tiên."}</span>`;
   } else if (ui.tab === "wrong") {
     left = `<span class="tnote">${wrongSet.size ? `${wrongSet.size} câu sai từ ngữ pháp, từ vựng và kanji. Trả lời đúng thì câu tự rời danh sách.` : "Chưa có câu sai nào."}</span>`;
   }
@@ -2502,6 +2523,7 @@ function renderTab() {
   if (ui.tab === "today") { renderToday(); $foot.innerHTML = "Ôn tập ngắt quãng: từ nhớ chắc thì vài ngày, vài tuần sau mới hỏi lại; từ hay quên thì hỏi lại sớm. Tiến độ lưu trên trình duyệt này."; return; }
   if (ui.tab === "tests") { renderTests(); $foot.innerHTML = "Học sinh điền họ tên rồi làm bài; điểm và đáp án hiện ngay sau khi nộp. Đáp án được giữ trên máy chủ, không xem trước được."; return; }
   if (ui.tab === "notes") { renderNotes(); $foot.innerHTML = "Ghi chú do giáo viên soạn, tự lưu khi gõ. Học viên chỉ cần mở tab này: buổi của hôm nay tự hiện ra."; return; }
+  if ((ui.tab === "theory" || ui.tab === "vocab") && ui.lesson) logLessons([+ui.lesson]);   // mở lý thuyết / từ vựng của một bài = đã học bài đó
   if (ui.tab === "theory") renderTheory();
   else if (ui.tab === "vocab") renderVocab();
   else if (ui.tab === "ref") renderRef();
@@ -3786,10 +3808,32 @@ const SRSKEY = "minna36-srs";
 const srs = Object.assign({ cards: {}, newPerDay: 10, maxLesson: 36, newLog: {} }, load(SRSKEY, {}));
 const saveSrs = () => save(SRSKEY, srs);
 const dayNum = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);   // số ngày theo giờ máy
-const srsPool = () => VALL.filter(v => v.l <= srs.maxLesson && v.w && !v.w.startsWith("～"));
-const srsDue = (t = dayNum()) => Object.entries(srs.cards).filter(([id, c]) => c.due <= t && V_BY_ID[id]).sort((a, b) => a[1].due - b[1].due).map(([id]) => id);
+// thẻ ngữ pháp: mỗi mẫu trong tab Lý thuyết là một thẻ (mặt trước: mẫu + câu ví dụ; mặt sau: nghĩa + dịch)
+const GCARDS = [];
+for (const l of Object.keys(THEORY)) THEORY[l][2].forEach((p, i) => GCARDS.push({ id: `p${l}-${i}`, l: +l, p }));
+const GC_BY_ID = Object.fromEntries(GCARDS.map(c => [c.id, c]));
+const srsLesson = id => (V_BY_ID[id] || GC_BY_ID[id])?.l;
+const srsKind = id => V_BY_ID[id] ? "v" : GC_BY_ID[id] ? "g" : null;
+// mọi thẻ có thể học (đến bài đã chọn), xếp theo bài; trong một bài: vài mẫu ngữ pháp trước, rồi từ vựng
+const srsAll = (maxL = srs.maxLesson) => [...GCARDS, ...VALL.filter(v => v.w && !v.w.startsWith("～"))].filter(x => x.l <= maxL).sort((a, b) => a.l - b.l);
+const srsPool = () => srsAll();
+const srsDue = (t = dayNum(), only) => Object.entries(srs.cards).filter(([id, c]) => c.due <= t && srsKind(id) && (!only || only.includes(srsLesson(id))))
+  .sort((a, b) => a[1].due - b[1].due).map(([id]) => id);
 const srsNewLeft = () => Math.max(0, srs.newPerDay - (srs.newLog[dayNum()] || 0));
-const srsNewToday = () => { const n = srsNewLeft(); return n ? srsPool().filter(v => !srs.cards[v.id]).slice(0, n).map(v => v.id) : []; };
+// thẻ mới hôm nay: ưu tiên các bài vừa học trong 7 ngày qua, rồi mới tới các bài khác theo thứ tự
+const srsNewToday = () => {
+  const n = srsNewLeft(); if (!n) return [];
+  const recent = new Set(recentLessons()), fresh = srsPool().filter(x => !srs.cards[x.id]);
+  return [...fresh.filter(x => recent.has(x.l)), ...fresh.filter(x => !recent.has(x.l))].slice(0, n).map(x => x.id);
+};
+// củng cố các bài đã học tuần qua: thẻ đến hạn của các bài đó + thẻ chưa học của các bài đó (tối đa 40 thẻ một lượt)
+function srsRecentQueue(ls) {
+  const due = srsDue(dayNum(), ls), fresh = srsAll(LAST_LESSON).filter(x => ls.includes(x.l) && !srs.cards[x.id]);
+  // thẻ mới: ngữ pháp của mọi bài trước, rồi từ vựng xen kẽ giữa các bài (để bài nào cũng được ôn)
+  const gram = fresh.filter(x => GC_BY_ID[x.id]), per = ls.map(l => fresh.filter(x => x.l === l && !GC_BY_ID[x.id])), mix = [];
+  for (let i = 0; per.some(a => i < a.length); i++) for (const a of per) if (a[i]) mix.push(a[i]);
+  return [...due, ...gram.map(x => x.id), ...mix.map(x => x.id)].slice(0, 40);
+}
 function srsNext(c, g, t) {   // g: 0 quên · 1 khó · 2 nhớ · 3 dễ — trả về thẻ mới (không ghi)
   const n = { ...(c || { ivl: 0, ease: 2.5, reps: 0, lapses: 0 }) };
   if (g === 0) { n.ease = Math.max(1.3, n.ease - 0.2); if (n.reps) n.lapses++; n.ivl = 0; }
@@ -3809,33 +3853,52 @@ function srsGrade(id, g) {
   saveSrs();
 }
 function srsStats() {
-  const t = dayNum(), cs = Object.values(srs.cards);
+  const t = dayNum(), ids = Object.keys(srs.cards).filter(srsKind), cs = ids.map(id => srs.cards[id]);
   return { total: cs.length, mature: cs.filter(c => c.ivl >= 21).length, tomorrow: cs.filter(c => c.due === t + 1).length,
-    week: cs.filter(c => c.due > t && c.due <= t + 7).length, pool: srsPool().length };
+    week: cs.filter(c => c.due > t && c.due <= t + 7).length, pool: srsPool().length,
+    v: ids.filter(id => srsKind(id) === "v").length, g: ids.filter(id => srsKind(id) === "g").length };
 }
 
 var R = null;   // lượt ôn đang chạy: { queue, total, done, right, again: Set }
-function startReview() {
-  const q = [...srsDue(), ...srsNewToday()];
-  if (!q.length) { toast("Hôm nay không còn thẻ nào cần ôn."); return; }
-  R = { queue: q, total: q.length, done: 0, right: 0, again: new Set(), shown: false, fresh: new Set(q.filter(id => !srs.cards[id])) };
+function startReview(ls) {
+  const q = ls ? srsRecentQueue(ls) : [...srsDue(), ...srsNewToday()];
+  if (!q.length) { toast(ls ? "Các bài này không còn thẻ nào cần ôn hôm nay." : "Hôm nay không còn thẻ nào cần ôn."); return; }
+  R = { queue: q, total: q.length, done: 0, right: 0, again: new Set(), shown: false, fresh: new Set(q.filter(id => !srs.cards[id])),
+    label: ls ? `Củng cố bài ${lsRange(ls)}` : "Ôn tập" };
   renderToolbar(); renderCard();
+}
+// "7, 8, 9, 12" → "7–9, 12"
+function lsRange(ls) {
+  const out = []; let a = null, b = null;
+  for (const l of [...ls].sort((x, y) => x - y)) { if (b !== null && l === b + 1) b = l; else { if (a !== null) out.push(a === b ? a : `${a}–${b}`); a = b = l; } }
+  if (a !== null) out.push(a === b ? a : `${a}–${b}`);
+  return out.join(", ");
+}
+function srsFace(id) {
+  const v = V_BY_ID[id];
+  if (v) return { tag: "Từ vựng", say: v.r || v.w,
+    front: `<div class="srs-word jpf" lang="ja">${v.w}</div>`, hint: "Nhớ lại nghĩa (và cách đọc) rồi lật thẻ.",
+    back: `${v.r ? `<div class="srs-read jpf" lang="ja">${v.r}</div>` : ""}<div class="srs-mean">${v.m}</div>${v.t ? `<div class="srs-note">${v.t === "い" || v.t === "な" ? `Tính từ ${v.t}` : v.t}</div>` : ""}
+      <div class="srs-extra">${spk(v.r || v.w, "Nghe")}${lb(v.l)}</div>` };
+  const { p, l } = GC_BY_ID[id], jp = [].concat(p[2] || []), vi = [].concat(p[3] || []);
+  return { tag: "Ngữ pháp", say: jp[0] || "",
+    front: `<div class="srs-pat jpf" lang="ja">${p[0]}</div>${jp.length ? `<div class="srs-exs">${jp.map(s => `<p class="jpf" lang="ja">${s}</p>`).join("")}</div>` : ""}`,
+    hint: "Mẫu này nghĩa là gì, dùng thế nào? Đọc câu ví dụ, nhớ lại rồi lật thẻ.",
+    back: `<div class="srs-mean">${p[1]}</div>${vi.length ? `<div class="srs-exs vi">${vi.map(s => `<p>${s}</p>`).join("")}</div>` : ""}
+      <div class="srs-extra">${jp[0] ? spk(jp[0], "Nghe câu") : ""}${lb(l)}</div>` };
 }
 function renderCard() {
   if (!R) return renderToday();
   if (!R.queue.length) return renderReviewDone();
-  const id = R.queue[0], v = V_BY_ID[id], c = srs.cards[id], t = dayNum();
+  const id = R.queue[0], f = srsFace(id), c = srs.cards[id], t = dayNum();
   const pct = Math.round(R.done / R.total * 100);
   const grades = [["Quên", "again"], ["Khó", "hard"], ["Nhớ", "good"], ["Dễ", "easy"]];
   $view.innerHTML = `<div class="card srs-card">
-    <div class="meta"><span class="tag">Ôn từ vựng${R.fresh.has(id) && !c ? " · từ mới" : ""}</span><span>${R.done}/${R.total} · còn ${R.queue.length} thẻ</span></div>
+    <div class="meta"><span class="tag">${R.label} · ${f.tag}${R.fresh.has(id) && !c ? " · thẻ mới" : ""}</span><span>${R.done}/${R.total} · còn ${R.queue.length} thẻ</span></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="srs-face">
-      <div class="srs-word jpf" lang="ja">${v.w}</div>
-      ${R.shown ? `<div class="srs-back">
-        ${v.r ? `<div class="srs-read jpf" lang="ja">${v.r}</div>` : ""}
-        <div class="srs-mean">${v.m}</div>
-        <div class="srs-extra">${spk(v.r || v.w, "Nghe")}${lb(v.l)}</div></div>` : `<p class="hint srs-hint">Nhớ lại nghĩa (và cách đọc) rồi lật thẻ.</p>`}
+      ${f.front}
+      ${R.shown ? `<div class="srs-back">${f.back}</div>` : `<p class="hint srs-hint">${f.hint}</p>`}
     </div>
     <div class="srs-actions">${R.shown
       ? grades.map(([label, cls], g) => `<button type="button" class="btn srs-g ${cls}" data-g="${g}"><b>${label}</b><small>${ivlLabel(srsNext(c, g, t).ivl)}</small><kbd>${g + 1}</kbd></button>`).join("")
@@ -3843,7 +3906,7 @@ function renderCard() {
     <div class="actions"><button type="button" class="btn ghost sm" id="srs-stop">Dừng, lưu tiến độ</button></div>
   </div>`;
   const flip = document.getElementById("srs-flip");
-  if (flip) flip.onclick = () => { R.shown = true; renderCard(); say(v.r || v.w, $view.querySelector(".srs-extra .say")); };
+  if (flip) flip.onclick = () => { R.shown = true; renderCard(); if (f.say && srsKind(id) === "v") say(f.say, $view.querySelector(".srs-extra .say")); };
   $view.querySelectorAll("[data-g]").forEach(b => b.onclick = () => gradeCard(+b.dataset.g));
   document.getElementById("srs-stop").onclick = () => { R = null; renderToolbar(); renderToday(); toast("Đã lưu. Các thẻ chưa ôn vẫn chờ ở trang Hôm nay."); };
   (flip || $view.querySelector('[data-g="2"]'))?.focus({ preventScroll: true });
@@ -3860,9 +3923,9 @@ function renderReviewDone() {
   const st = srsStats(), r = R; R = null; renderToolbar();
   $view.innerHTML = `<div class="card srs-done">
     <div class="hanko" aria-hidden="true">完了</div>
-    <div class="meta"><span class="tag">Ôn từ vựng</span><span>Xong lượt hôm nay</span></div>
-    <div class="result-score"><strong>${r.done}</strong><span>thẻ · nhớ ngay ${r.right}/${r.done}${r.again.size ? ` · ${r.again.size} từ phải ôn lại` : ""}</span></div>
-    <p class="verdict">Ngày mai có ${st.tomorrow} thẻ đến hạn. Bạn đang nhớ ${st.total} từ, trong đó ${st.mature} từ đã nhớ chắc (khoảng cách ôn từ 3 tuần trở lên).</p>
+    <div class="meta"><span class="tag">${r.label}</span><span>Xong lượt này</span></div>
+    <div class="result-score"><strong>${r.done}</strong><span>thẻ · nhớ ngay ${r.right}/${r.done}${r.again.size ? ` · ${r.again.size} thẻ phải ôn lại` : ""}</span></div>
+    <p class="verdict">Ngày mai có ${st.tomorrow} thẻ đến hạn. Bạn đang học ${st.total} thẻ (${st.v} từ vựng, ${st.g} mẫu ngữ pháp), trong đó ${st.mature} thẻ đã nhớ chắc (khoảng cách ôn từ 3 tuần trở lên).</p>
     <div class="actions"><button type="button" class="btn" id="srs-home">Về trang Hôm nay</button></div></div>`;
   document.getElementById("srs-home").onclick = renderToday;
 }
@@ -3877,6 +3940,9 @@ const WEEKDAY_VI = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ
 function renderToday() {
   if (R) return renderCard();
   const now = new Date(), t = dayNum(), due = srsDue(t).length, fresh = Math.min(srsNewLeft(), srsPool().filter(v => !srs.cards[v.id]).length);
+  // củng cố tuần qua
+  const rl = recentLessons(t), rq = rl.length ? srsRecentQueue(rl) : [], rItems = srsAll(LAST_LESSON).filter(x => rl.includes(x.l));
+  const rKnown = rItems.filter(x => srs.cards[x.id]).length, rDue = rq.filter(id => srs.cards[id]).length;
   const st = srsStats(), d = todayRec(), streak = streakInfo(), mins = Math.floor(d.s / 60);
   const greet = now.getHours() < 11 ? "Chào buổi sáng" : now.getHours() < 18 ? "Chào buổi chiều" : "Chào buổi tối";
   const wk = WEEKS[ui.week] ? ui.week : "1";
@@ -3891,31 +3957,39 @@ function renderToday() {
       <div class="ls-legend"><span><i class="done"></i>Đã xong</span><span><i class="half"></i>Gần xong</span><span><i class="none"></i>Chưa</span></div></section>`; })()}
     <div class="td-grid">
       <section class="lesson td-card td-srs">
-        <span class="td-step">1</span><h3>Ôn từ vựng</h3>
+        <span class="td-step">1</span><h3>Ôn từ vựng &amp; ngữ pháp</h3>
         <div class="td-big"><b>${due + fresh}</b><span>thẻ hôm nay</span></div>
-        <p class="td-meta">${due} thẻ đến hạn · ${fresh} từ mới</p>
+        <p class="td-meta">${due} thẻ đến hạn · ${fresh} thẻ mới${rl.length ? " (ưu tiên bài vừa học)" : ""}</p>
         <button type="button" class="btn" id="td-review"${due + fresh ? "" : " disabled"}>${due + fresh ? "Bắt đầu ôn" : "Đã ôn xong hôm nay"}</button>
-        <p class="td-meta">Ngày mai: ${st.tomorrow} thẻ · 7 ngày tới: ${st.week} thẻ<br>Đang nhớ ${st.total}/${st.pool} từ (bài 1–${srs.maxLesson}) · ${st.mature} từ đã chắc</p>
+        <p class="td-meta">Ngày mai: ${st.tomorrow} thẻ · 7 ngày tới: ${st.week} thẻ<br>Đang học ${st.total}/${st.pool} thẻ (bài 1–${srs.maxLesson}): ${st.v} từ vựng, ${st.g} mẫu ngữ pháp · ${st.mature} thẻ đã chắc</p>
         <details class="td-set"><summary>Cài đặt</summary>
-          <label>Từ mới mỗi ngày <select id="td-new">${[0, 5, 10, 15, 20, 30].map(n => opt(n, srs.newPerDay)).join("")}</select></label>
-          <label>Lấy từ mới đến bài <select id="td-max">${Array.from({ length: LAST_LESSON }, (_, i) => opt(i + 1, srs.maxLesson)).join("")}</select></label>
+          <label>Thẻ mới mỗi ngày <select id="td-new">${[0, 5, 10, 15, 20, 30].map(n => opt(n, srs.newPerDay)).join("")}</select></label>
+          <label>Lấy thẻ mới đến bài <select id="td-max">${Array.from({ length: LAST_LESSON }, (_, i) => opt(i + 1, srs.maxLesson)).join("")}</select></label>
         </details>
       </section>
+      <section class="lesson td-card td-recent">
+        <span class="td-step">2</span><h3>Củng cố bài 7 ngày qua</h3>
+        ${rl.length ? `<div class="td-big"><b>${rq.length}</b><span>thẻ cần ôn</span></div>
+          <p class="td-meta">Bài ${lsRange(rl)} · ${rDue} thẻ đến hạn · ${rq.length - rDue} thẻ chưa học<br>Đã học ${rKnown}/${rItems.length} thẻ từ vựng và ngữ pháp của các bài này</p>
+          <div class="ls-chips">${rl.map(l => `<span class="ls-chip ${lessonState(l)}"><b>${l}</b><span>${lseen[l] != null ? new Date(lseen[l] * 864e5).toLocaleDateString("vi-VN", { day: "numeric", month: "numeric", timeZone: "UTC" }) : "quiz"}</span></span>`).join("")}</div>
+          <button type="button" class="btn${rq.length ? "" : " ghost"}" id="td-recent"${rq.length ? "" : " disabled"}>${rq.length ? "Ôn các bài này" : "Đã củng cố xong hôm nay"}</button>`
+          : `<p class="td-meta">Chưa có bài nào trong 7 ngày qua. Bài nào bạn làm quiz, hoặc mở lý thuyết / từ vựng theo từng bài, sẽ hiện ở đây từ hôm sau để ôn lại cả từ vựng lẫn ngữ pháp.</p>`}
+      </section>
       <section class="lesson td-card">
-        <span class="td-step">2</span><h3>Câu sai cần ôn</h3>
+        <span class="td-step">3</span><h3>Câu sai cần ôn</h3>
         <div class="td-big"><b>${wrongSet.size}</b><span>câu</span></div>
         <p class="td-meta">${wrongSet.size ? "Làm đúng thì câu tự rời danh sách." : "Chưa có câu sai nào. Làm quiz để kiểm tra."}</p>
         <button type="button" class="btn ${wrongSet.size ? "" : "ghost"}" data-go="${wrongSet.size ? "wrong" : "qg"}">${wrongSet.size ? "Ôn câu sai" : "Làm quiz ngữ pháp"}</button>
       </section>
       <section class="lesson td-card">
-        <span class="td-step">3</span><h3>Tuần ${wk} · ${WEEKS[wk].name}</h3>
+        <span class="td-step">4</span><h3>Tuần ${wk} · ${WEEKS[wk].name}</h3>
         <p class="td-meta">Theo kế hoạch: đọc lý thuyết, xem từ vựng, rồi làm quiz. Làm quiz ngữ pháp và quiz từ vựng theo từng bài, đúng từ 80% là đạt; đạt cả hai thì bài tính là xong. Bấm số bài để làm phần còn thiếu.</p>
         <div class="ls-chips">${lessonsOf(wk).map(l => `<button type="button" class="ls-chip ${lessonState(l)}" data-lesson="${l}" title="${{ done: "Đã xong", half: "Gần xong", none: "Chưa xong" }[lessonState(l)]}"><b>${l}</b><span>${lessonPass("g", l) ? "NP ✓" : "NP"} · ${lessonPass("v", l) ? "TV ✓" : "TV"}</span></button>`).join("")}</div>
         <div class="td-links">${[["theory", "Lý thuyết"], ["vocab", "Từ vựng"], ["qg", "Quiz ngữ pháp"], ["qv", "Quiz từ vựng"]].map(([tab, l]) => `<button type="button" class="btn ghost sm" data-go="${tab}">${l}</button>`).join("")}</div>
         <label class="td-week">Đổi tuần <select id="td-wk">${Object.keys(WEEKS).map(w => `<option value="${w}"${w === wk ? " selected" : ""}>Tuần ${w} · ${WEEKS[w].name}</option>`).join("")}</select></label>
       </section>
       <section class="lesson td-card">
-        <span class="td-step">4</span><h3>Học tiếp</h3>
+        <span class="td-step">5</span><h3>Học tiếp</h3>
         ${bms.length || lastLearn.length ? `<ul class="bm-list">${bms.map(b => `<li class="bm-item"><button type="button" class="bm-open" data-bm="${b.id}"><span class="bm-label">${scopeLabel(b.tab, b.state)}</span><span class="bm-meta">${bmProgress(b) || "Chỗ đã đánh dấu"}</span></button></li>`).join("")}
           ${lastLearn.filter(x => !bms.some(b => b.tab === x)).map(x => `<li class="bm-item"><button type="button" class="bm-open" data-go="${x}"><span class="bm-label">${scopeLabel(x)}</span><span class="bm-meta">Mở gần nhất</span></button></li>`).join("")}</ul>`
           : `<p class="td-meta">Chưa có chỗ nào. Bấm nút Đánh dấu ở bài đang học để quay lại nhanh.</p>`}
@@ -3923,7 +3997,8 @@ function renderToday() {
       </section>
     </div></div>`;
   const v = $view;
-  v.querySelector("#td-review").onclick = startReview;
+  v.querySelector("#td-review").onclick = () => startReview();
+  const rb = v.querySelector("#td-recent"); if (rb) rb.onclick = () => startReview(rl);
   v.querySelectorAll("[data-lesson]").forEach(b => b.onclick = () => {   // bấm một bài: bài xong rồi thì mở lý thuyết, chưa thì mở quiz còn thiếu
     const l = +b.dataset.lesson; ui.week = wk; ui.lesson = String(l);
     ui.tab = !lessonPass("g", l) ? "qg" : !lessonPass("v", l) ? "qv" : "theory";
@@ -3944,7 +4019,7 @@ function renderToday() {
 // Mã đồng bộ ngẫu nhiên lưu trên trình duyệt; dữ liệu gửi lên Supabase qua hàm sync_pull / sync_push (supabase/sync.sql).
 // Gộp dữ liệu thay vì ghi đè: thời gian học lấy số lớn hơn mỗi ngày, thẻ SRS lấy lần ôn mới hơn, điểm lấy cao nhất…
 const SYNC_KEY = "minna36-sync";
-const SYNC_KEYS = [STKEY, SRSKEY, LPKEY, BD_RES, BKEY, BDELKEY, KEY, CJ_KEY];
+const SYNC_KEYS = [STKEY, SRSKEY, LPKEY, LSKEY, BD_RES, BKEY, BDELKEY, KEY, CJ_KEY];
 const syncState = Object.assign({ code: "", last: 0, stamps: {} }, load(SYNC_KEY, {}));
 const saveSyncState = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncState)); } catch (e) {} };
 let syncCfg = null, syncTimer = 0, syncBusy = false, syncMsg = "";
@@ -3996,6 +4071,8 @@ function syncMerge(loc, rem, ls, rs) {
   { const a = L[LPKEY] || {}, b = R[LPKEY] || {}, o = { g: { ...(b.g || {}) }, v: { ...(b.v || {}) } };
     for (const kind of ["g", "v"]) for (const [l, x] of Object.entries((a[kind]) || {})) { const e = o[kind][l]; o[kind][l] = !e || x.best > e.best ? x : e; }
     out[LPKEY] = o; }
+  // ngày học từng bài: lấy ngày gần hơn
+  { const o = { ...(R[LSKEY] || {}) }; for (const [l, d] of Object.entries(L[LSKEY] || {})) o[l] = Math.max(d, o[l] || 0); out[LSKEY] = o; }
   // điểm bộ đề và luyện chia động từ: cao nhất + lần mới hơn
   for (const key of [BD_RES]) { const a = L[key] || {}, b = R[key] || {}, o = { ...b };
     for (const [id, x] of Object.entries(a)) { const e = o[id]; o[id] = !e ? x : { best: Math.max(x.best || 0, e.best || 0), ...((x.at || 0) >= (e.at || 0) ? { last: x.last, at: x.at } : { last: e.last, at: e.at }) }; }
@@ -4025,6 +4102,7 @@ function syncApply(m) {
   const st = m.data[STKEY]; if (st) { study.days = st.days || {}; if (st.goal) study.goal = st.goal; }
   const sr = m.data[SRSKEY]; if (sr) { srs.cards = sr.cards || {}; srs.newLog = sr.newLog || {}; }
   const lp = m.data[LPKEY]; if (lp) { lprog.g = lp.g || {}; lprog.v = lp.v || {}; }
+  if (m.data[LSKEY]) lseen = m.data[LSKEY];
   const bd = m.data[BD_RES]; if (bd) { for (const k of Object.keys(bdRes)) delete bdRes[k]; Object.assign(bdRes, bd); }
   const cj = m.data[CJ_KEY]; if (cj) { for (const k of Object.keys(cjStats)) delete cjStats[k]; Object.assign(cjStats, cj); }
   if (m.data[BKEY]) bookmarks = m.data[BKEY].filter(b => b && b.tab && b.state);
