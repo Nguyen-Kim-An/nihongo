@@ -116,7 +116,18 @@ function demoStore() {
     async listImages() { return []; },            // chế độ thử: ảnh nằm ngay trong nội dung bài, xoá bài là mất theo
     async removeImages() {},
     async uploadImage(blob) { return await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); }); },
-    subscribe() { return () => {}; },
+    // chế độ thử: tab khác cùng trình duyệt sửa dữ liệu thì báo như Supabase Realtime (để thử hai người cùng soạn)
+    subscribe(cb) {
+      const h = e => {
+        if (e.key !== KEY) return;
+        const a = JSON.parse(e.oldValue || "{}"), b = JSON.parse(e.newValue || "{}"), old = new Map((a.notes || []).map(n => [n.id, n.updated_at]));
+        const changed = (b.notes || []).filter(n => old.get(n.id) !== n.updated_at);
+        if (changed.length) changed.forEach(n => cb("notes", { eventType: old.has(n.id) ? "UPDATE" : "INSERT", new: { id: n.id } }));
+        else cb("sessions", { eventType: "UPDATE", new: {} });
+      };
+      addEventListener("storage", h);
+      return () => removeEventListener("storage", h);
+    },
   };
 }
 
@@ -469,7 +480,7 @@ async function openEditor() {
   host.innerHTML = "";
   c.editor = new c.libs.Editor({
     element: host, extensions: c.libs.extensions(), editable: c.teacher,
-    content: isEmptyDoc(content) ? "" : content,
+    content: isEmptyDoc(content) ? "" : cleanColors(content),
     editorProps: {
       attributes: { class: "nb-doc", "aria-label": "Nội dung ghi chú" },
       handlePaste: (view, event) => pasteImages(event.clipboardData?.files),
@@ -483,6 +494,22 @@ async function openEditor() {
   if (draft && content === draft.content) scheduleSave();
   bindToolbar();
   syncToolbar();
+}
+
+// bỏ màu chữ / màu nền không thuộc bảng màu của ghi chú (vd. chữ đen dán vào từ trước): chữ đó sẽ theo màu mặc định của giao diện
+const COLOR_OK = new Set(TEXT_COLORS.map(x => x[0].toLowerCase()).filter(Boolean)), MARK_OK = new Set(MARKS.map(x => x[0].replace(/\s/g, "").toLowerCase()).filter(Boolean));
+const hexOf = v => { const m = String(v || "").match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/i); return m ? "#" + m.slice(1).map(n => (+n).toString(16).padStart(2, "0")).join("") : String(v || "").toLowerCase(); };
+function cleanColors(doc) {
+  if (!doc || typeof doc !== "object") return doc;
+  const walk = n => {
+    if (Array.isArray(n.marks)) n.marks = n.marks.map(m => {
+      if (m.type === "textStyle" && m.attrs?.color && !COLOR_OK.has(hexOf(m.attrs.color))) return { ...m, attrs: { ...m.attrs, color: null } };
+      if (m.type === "highlight" && m.attrs?.color && !MARK_OK.has(String(m.attrs.color).replace(/\s/g, "").toLowerCase())) return null;
+      return m;
+    }).filter(m => m && !(m.type === "textStyle" && !Object.values(m.attrs || {}).some(v => v != null)));
+    if (Array.isArray(n.content)) n.content.forEach(walk);
+  };
+  const copy = JSON.parse(JSON.stringify(doc)); walk(copy); return copy;
 }
 
 function stripPastedColors(html) {
@@ -613,6 +640,8 @@ async function flush() {
   const c = ctx; if (!c || !c.dirty || !c.editor || !c.curN) return;
   const id = c.curN, content = c.editor.getJSON(), text = c.editor.getText({ blockSeparator: "\n" }).replace(/\n{3,}/g, "\n\n").trim();
   c.dirty = false; clearTimeout(c.timer); setSave("saving");
+  c.lastSaved = JSON.stringify(content);   // để nhận ra “tiếng vọng” của chính mình khi máy chủ báo thay đổi
+  c.remotePending = false;                 // hai người sửa cùng lúc: bản lưu sau cùng được giữ, máy kia sẽ nhận bản này
   try {
     await c.store.updateNote(id, { content, content_text: text });
     try { localStorage.removeItem("minna36-note-draft-" + id); } catch (e) {}
@@ -626,18 +655,36 @@ async function flush() {
 }
 
 // ---------- cập nhật tức thời ----------
+// thay nội dung bằng bản từ máy khác nhưng giữ chỗ con trỏ / vùng bôi đen và vị trí cuộn
+function applyRemote(c, content) {
+  const e = c.editor, y = scrollY, { from, to } = e.state.selection, had = e.isFocused;
+  e.commands.setContent(isEmptyDoc(content) ? "" : cleanColors(content), false);
+  const max = e.state.doc.content.size;
+  try { e.commands.setTextSelection({ from: Math.min(from, max), to: Math.min(to, max) }); } catch (err) {}
+  if (had) e.commands.focus(null, { scrollIntoView: false });
+  c.lastSaved = JSON.stringify(e.getJSON());
+  scrollTo(0, y);
+}
 function onRemoteChange(table, payload) {
   const c = ctx; if (!c) return;
   clearTimeout(c.reloadT);
   c.reloadT = setTimeout(async () => {
-    if (c.teacher) return;                         // giáo viên là người sửa duy nhất, bỏ qua tiếng vọng của chính mình
     const changedId = payload?.new?.id || payload?.old?.id;
     if (table === "notes" && changedId === c.curN && c.editor && payload.eventType === "UPDATE") {
       const n = await c.store.note(c.curN).catch(() => null);
-      if (n && ctx === c && c.editor) { const y = scrollY; c.editor.commands.setContent(isEmptyDoc(n.content) ? "" : n.content, false); scrollTo(0, y); }
-      c.sessions = await c.store.sessions();
+      if (!n || ctx !== c || !c.editor) return;
+      const remote = JSON.stringify(n.content || {});
+      if (c.teacher) {
+        // hai người cùng soạn: bỏ qua tiếng vọng của chính mình; đang gõ dở thì chờ lưu xong rồi mới lấy bản mới
+        if (remote === c.lastSaved || remote === JSON.stringify(c.editor.getJSON())) return;
+        if (c.dirty) { c.remotePending = true; return; }
+      }
+      applyRemote(c, n.content);
+      if (!c.teacher) c.sessions = await c.store.sessions();
       return;
     }
+    if (c.teacher && table === "notes" && payload.eventType === "UPDATE") return;   // bài khác trong buổi: không cần vẽ lại cả trang
+    if (c.teacher && c.dirty) return;
     await reload();
   }, 400);
 }

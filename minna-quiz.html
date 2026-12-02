@@ -168,7 +168,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .navbar.stuck { box-shadow: 0 10px 18px -14px rgba(0, 0, 0, 0.35); }
 .navbar .toolbar { margin-top: -4px; }
 .card, .lesson, .studybar, .kcard, .nb-main { box-shadow: var(--shadow); }
-::selection { background: var(--accent-soft); color: var(--fg); }
+::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); }   /* chỉ tô nền, chữ giữ nguyên màu của nó */
 p, li { text-wrap: pretty; }
 .btn, .tbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .chip, .tbtn, .seg button, .btn.sm { min-height: 32px; }
