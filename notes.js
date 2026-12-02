@@ -545,7 +545,35 @@ function bindToolbar() {
   };
   tb.querySelectorAll("[data-cmd]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => run[b.dataset.cmd]?.(); });
   const closeDd = () => tb.querySelectorAll("details.nb-dd[open]").forEach(d => d.open = false);
-  tb.querySelectorAll("details.nb-dd").forEach(d => d.addEventListener("toggle", () => { if (d.open) tb.querySelectorAll("details.nb-dd").forEach(o => { if (o !== d) o.open = false; }); }));
+  // bảng màu: đặt ngay dưới nút (bám theo khi cuộn / đổi cỡ cửa sổ), không vượt mép màn hình
+  const placePop = (d, measure) => {
+    const pop = d.querySelector(".nb-pop"), s = d.querySelector("summary").getBoundingClientRect();
+    if (!pop) return;
+    const w = pop.offsetWidth, h = pop.offsetHeight;
+    const below = s.bottom + 8 + h <= innerHeight - 8;
+    const x = Math.max(8, Math.min(s.left + s.width / 2 - w / 2, innerWidth - w - 8)), y = below ? s.bottom + 8 : Math.max(8, s.top - 8 - h);
+    // thẻ cha có transform thì fixed tính theo thẻ đó: đặt thử, đo độ lệch rồi bù (lúc mở thì tắt hiệu ứng phóng to khi đo)
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+    if (measure) pop.style.animation = "none";
+    const r = pop.getBoundingClientRect();
+    if (measure) pop.style.animation = "";
+    pop.style.left = (2 * x - r.left) + "px"; pop.style.top = (2 * y - r.top) + "px";
+  };
+  const replace = () => tb.querySelectorAll("details.nb-dd[open]").forEach(placePop);
+  if (!c.ddPlace) { c.ddPlace = () => c.ddPlaceFn?.(); addEventListener("scroll", c.ddPlace, true); addEventListener("resize", c.ddPlace); }
+  c.ddPlaceFn = replace;
+  tb.querySelectorAll("details.nb-dd").forEach(d => {
+    // giữ con trỏ / vùng bôi đen trong trình soạn thảo khi bấm nút màu
+    d.querySelector("summary").addEventListener("mousedown", e => e.preventDefault());
+    d.addEventListener("toggle", () => {
+      if (!d.open) return;
+      tb.querySelectorAll("details.nb-dd").forEach(o => { if (o !== d) o.open = false; });
+      // đánh dấu màu đang dùng
+      const cur = d.querySelector("[data-color]") ? (c.editor.getAttributes("textStyle").color || "") : (c.editor.getAttributes("highlight").color || "");
+      d.querySelectorAll(".nb-sw").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.color ?? b.dataset.mark) === cur)));
+      placePop(d, true);
+    });
+  });
   tb.querySelectorAll("[data-color]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const v = b.dataset.color; v ? ed().setColor(v).run() : ed().unsetColor().run(); closeDd(); }; });
   tb.querySelectorAll("[data-mark]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const v = b.dataset.mark; v ? ed().setHighlight({ color: v }).run() : ed().unsetHighlight().run(); closeDd(); }; });
   tb.querySelectorAll("[data-size]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => c.editor.chain().focus().updateAttributes("image", { size: b.dataset.size, width: null }).run(); });
@@ -872,9 +900,17 @@ function injectStyle() {
 .nb-dd > summary::-webkit-details-marker { display: none; }
 .nb-dd[open] > summary { background: var(--accent-soft); }
 .nb-markbar { position: absolute; bottom: 5px; width: 16px; border: 1px solid var(--line); box-sizing: border-box; }
-.nb-pop { position: fixed; z-index: 25; margin-top: 6px; display: grid; grid-template-columns: repeat(6, 26px); gap: 6px; padding: 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow), 0 12px 28px -12px rgba(0, 0, 0, 0.35); }
-.nb-sw { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--sw); cursor: pointer; padding: 0; }
-.nb-sw:hover { transform: scale(1.12); }
+.nb-pop { position: fixed; z-index: 40; display: grid; grid-template-columns: repeat(6, 32px); gap: 8px; padding: 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow), 0 12px 28px -12px rgba(0, 0, 0, 0.35);
+  transform-origin: top center; animation: nb-pop-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes nb-pop-in { from { opacity: 0; transform: translateY(-4px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nb-pop { animation: none; } }
+.nb-sw { position: relative; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--sw); cursor: pointer; padding: 0;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out; }
+.nb-sw::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }   /* vùng bấm rộng hơn hình tròn */
+.nb-sw:hover { transform: scale(1.1); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--line); }
+.nb-sw:active { transform: scale(0.94); }
+.nb-sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.nb-dd > summary.nb-tb { min-width: 40px; }
 .nb-sw.none { background: linear-gradient(135deg, transparent 45%, var(--bad) 45%, var(--bad) 55%, transparent 55%), var(--surface); }
 /* trang giấy giữa nền */
 .nb-canvas { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 28px 20px 40px; }
