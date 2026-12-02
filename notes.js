@@ -474,6 +474,8 @@ async function openEditor() {
       attributes: { class: "nb-doc", "aria-label": "Nội dung ghi chú" },
       handlePaste: (view, event) => pasteImages(event.clipboardData?.files),
       handleDrop: (view, event) => pasteImages(event.dataTransfer?.files),
+      // dán từ trang khác / Word / Google Docs: bỏ màu chữ và màu nền đi kèm để chữ luôn theo màu của ghi chú (trắng khi nền tối)
+      transformPastedHTML: stripPastedColors,
     },
     onUpdate: () => { if (c.teacher) scheduleSave(); },
     onSelectionUpdate: syncToolbar, onTransaction: syncToolbar,
@@ -481,6 +483,18 @@ async function openEditor() {
   if (draft && content === draft.content) scheduleSave();
   bindToolbar();
   syncToolbar();
+}
+
+function stripPastedColors(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("[style]").forEach(el => {
+    el.style.removeProperty("color"); el.style.removeProperty("background"); el.style.removeProperty("background-color");
+    if (!el.getAttribute("style").trim()) el.removeAttribute("style");
+  });
+  doc.querySelectorAll("font[color]").forEach(el => el.removeAttribute("color"));
+  doc.querySelectorAll("[bgcolor]").forEach(el => el.removeAttribute("bgcolor"));
+  doc.querySelectorAll("mark").forEach(el => el.replaceWith(...el.childNodes));
+  return doc.body.innerHTML;
 }
 
 function pasteImages(files) {

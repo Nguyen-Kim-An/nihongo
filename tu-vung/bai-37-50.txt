@@ -1,377 +1,582 @@
 # 37
 褒めます|ほめます|khen
-叱ります|しかります|mắng
+しかります||mắng
 誘います|さそいます|mời, rủ
-招待します|しょうたいします|mời (chính thức)
+招待します|しょうたいします|mời
 頼みます|たのみます|nhờ|N(người) に N を たのみます
 注意します|ちゅういします|nhắc nhở|N(người) に ちゅういします
-取ります|とります|lấy cắp
-踏みます|ふみます|giẫm
+とります||lấy cắp
+踏みます|ふみます|dẫm
 壊します|こわします|làm hỏng
 汚します|よごします|làm bẩn
-行います|おこないます|tiến hành, tổ chức
+行います|おこないます|tổ chức
 輸出します|ゆしゅつします|xuất khẩu
 輸入します|ゆにゅうします|nhập khẩu
-翻訳します|ほんやくします|dịch (văn bản)
+翻訳します|ほんやくします|biên dịch
 発明します|はつめいします|phát minh
 発見します|はっけんします|phát hiện
-設計します|せっけいします|thiết kế
 米|こめ|gạo
-麦|むぎ|lúa mạch, lúa mì
+麦|むぎ|lúa mạch
 石油|せきゆ|dầu mỏ
 原料|げんりょう|nguyên liệu
+インスタントラーメン||mì ăn liền, mì gói
+デート||hẹn hò
 泥棒|どろぼう|kẻ trộm
 警官|けいかん|cảnh sát
-建築家|けんちくか|kiến trúc sư
-科学者|かがくしゃ|nhà khoa học
-漫画|まんが|truyện tranh
-世界中|せかいじゅう|khắp thế giới
-～によって||bởi ～
-よかったですね||tốt quá nhỉ
+世界中|せかいじゅう|trên toàn thế giới
+～中|～じゅう|toàn ～
+－世紀|－せいき|thế kỷ －
+何語|なにご|tiếng gì
+だれか||ai đó
+よかったですね。||hay quá nhỉ / vui quá nhỉ
+皆様|みなさま|quý vị (kính ngữ của みなさん)
+焼けます|やけます|cháy (nhà ～)|N が やけます
+その後|そのご|sau đó
+世界遺産|せかいいさん|di sản thế giới
+～の一つ|～の ひとつ|một trong những ～
+金色|きんいろ|màu (của) vàng
+本物|ほんもの|đồ thật
+金|きん|vàng
+－キロ||－ kilôgam, － kilômét
+美しい|うつくしい|đẹp|い
+豪華|ごうか|sang trọng, hoành tráng|な
+彫刻|ちょうこく|điêu khắc
+言い伝え|いいつたえ|truyền thuyết
+眠ります|ねむります|ngủ
+彫ります|ほります|khắc
+仲間|なかま|đồng nghiệp
+しかし||nhưng
+その あと||sau đó
+一生懸命|いっしょうけんめい|chăm chỉ, gắng hết sức
+ねずみ||chuột
+一匹もいません。|いっぴきも いません。|không có một con nào cả
 # 38
-育てます|そだてます|nuôi, trồng
+参加します|さんかします|tham gia (～ đi du lịch)|N に さんかします
+育てます|そだてます|chăm sóc, nuôi
 運びます|はこびます|vận chuyển
-亡くなります|なくなります|qua đời|N が なくなります
 入院します|にゅういんします|nhập viện
 退院します|たいいんします|ra viện
-入れます|いれます|bật (nguồn điện)
-切ります|きります|tắt (nguồn điện)
-掛けます|かけます|khoá (cửa)
-気持ちがいい|きもちがいい|dễ chịu
-気持ちが悪い|きもちがわるい|khó chịu
-大きな～|おおきな～|～ to
-小さな～|ちいさな～|～ nhỏ
+入れます|いれます|bật (điện nguồn)|でんげんを いれます
+切ります|きります|tắt (điện nguồn)|でんげんを きります
+掛けます|かけます|khoá (ổ khoá)|かぎを かけます
+つきます||nói dối|うそを つきます
+気持ちがいい|きもちが いい|tâm trạng sảng khoái, tốt
+気持ちが悪い|きもちが わるい|tâm trạng không tốt
+大きな～|おおきな～|～ lớn, ～ to
+小さな～|ちいさな～|～ bé, ～ nhỏ
 赤ちゃん|あかちゃん|em bé
-小学校|しょうがっこう|trường tiểu học
-中学校|ちゅうがっこう|trường trung học cơ sở
+小学校|しょうがっこう|trường tiểu học, trường cấp 1
+中学校|ちゅうがっこう|trường trung học cơ sở, trường cấp 2
 駅前|えきまえ|trước ga
 海岸|かいがん|bờ biển
 工場|こうじょう|nhà máy
 村|むら|làng
-うそ||lời nói dối
-電源|でんげん|nguồn điện
-～製|～せい|sản xuất tại ～
-回覧板|かいらんばん|bảng thông báo khu phố
-健康診断|けんこうしんだん|khám sức khoẻ
-あ、いけない||chết rồi (lỡ quên)
-お先に失礼します|おさきにしつれいします|tôi xin phép về trước
+かな||chữ kana
+指輪|ゆびわ|nhẫn
+電源|でんげん|điện nguồn
+習慣|しゅうかん|thói quen, tập quán
+健康|けんこう|sức khoẻ
+～製|～せい|hàng ～
+おととし||năm kia
+あ、いけない。||à, không được rồi (khi làm nhầm hay thất bại việc gì)
+お先に失礼します。|おさきに しつれいします。|tôi (xin phép) về trước
+回覧|かいらん|tài liệu thông báo
+研究室|けんきゅうしつ|phòng nghiên cứu
+きちんと||ngay ngắn
+整理します|せいりします|sắp xếp
+方法|ほうほう|phương pháp
+～という||có tên gọi là ～
+－冊|－さつ|quyển, cuốn (đếm sách)
+はんこ||con dấu
+押します|おします|đóng (dấu)|はんこを おします
+双子|ふたご|sinh đôi
+姉妹|しまい|chị em
+5年生|ごねんせい|năm thứ 5
+似て います|にて います|giống|N に にて います
+性格|せいかく|tính cách
+おとなしい||ngoan ngoãn|い
+優しい|やさしい|hiền lành|い
+世話をします|せわを します|chăm sóc|N の せわを します
+時間がたちます|じかんが たちます|thời gian trôi
+大好き|だいすき|rất thích|な
+－点|－てん|－ điểm
+気が強い|きが つよい|tính cách mạnh mẽ
+けんかします||cãi nhau|N(người) と けんかします
+不思議|ふしぎ|kỳ lạ|な
+年齢|ねんれい|tuổi tác
+しかた||cách làm
 # 39
-答えます|こたえます|trả lời|N(câu hỏi) に こたえます
-倒れます|たおれます|đổ, ngã|N が たおれます
-通ります|とおります|đi qua|N(đường) を とおります
+答えます|こたえます|trả lời (câu hỏi)|N(câu hỏi) に こたえます
+倒れます|たおれます|đổ (toà nhà ～)|N が たおれます
+通ります|とおります|đi (xuyên) qua (đường)|N(đường) を とおります
 死にます|しにます|chết
-びっくりします||giật mình|N に びっくりします
-がっかりします||thất vọng|N に がっかりします
+びっくりします||giật mình
+がっかりします||thất vọng
 安心します|あんしんします|yên tâm
 けんかします||cãi nhau|N(người) と けんかします
 離婚します|りこんします|ly hôn|N(người) と りこんします
-太ります|ふとります|béo lên
+太ります|ふとります|béo ra
+やせます||gầy đi
 複雑|ふくざつ|phức tạp|な
-邪魔|じゃま|vướng, phiền|な
-うれしい||vui mừng|い
-恥ずかしい|はずかしい|xấu hổ|い
+邪魔|じゃま|vướng, vướng víu|な
+硬い|かたい|cứng|い
+軟らかい|やわらかい|mềm|い
+汚い|きたない|bẩn|い
+うれしい||vui|い
+悲しい|かなしい|buồn|い
+恥ずかしい|はずかしい|xấu hổ, ngượng|い
+首相|しゅしょう|thủ tướng
+地震|じしん|động đất
+津波|つなみ|sóng thần
 台風|たいふう|bão
+雷|かみなり|sấm
 火事|かじ|hoả hoạn
-事故|じこ|tai nạn
+事故|じこ|tai nạn, sự cố
+ハイキング||dã ngoại
 お見合い|おみあい|xem mặt (để kết hôn)
-電話代|でんわだい|tiền điện thoại
-～代|～だい|tiền ～
-フロント||quầy lễ tân (khách sạn)
-汗|あせ|mồ hôi
+操作|そうさ|thao tác (～します: thao tác)
+会場|かいじょう|hội trường
+～代|～だい|phí ～, tiền ～
+～屋|～や|người bán ～
+フロント||lễ tân
+－号室|－ごうしつ|số phòng －
 タオル||khăn tắm
-石けん|せっけん|xà phòng
-大勢|おおぜい|đông người
-お疲れさまでした|おつかれさまでした|anh/chị đã vất vả rồi
-伺います|うかがいます|đến thăm (khiêm nhường)
-途中で|とちゅうで|giữa đường, giữa chừng
+せっけん||xà phòng
+大勢|おおぜい|nhiều (người)
+お疲れさまでした。|おつかれさまでした。|anh/chị đã vất vả quá (với đồng nghiệp, người dưới)
+伺います。|うかがいます。|tôi sẽ đến chỗ anh/chị ạ (khiêm nhường của いきます)
+途中で|とちゅうで|trên đường
+トラック||xe tải
+ぶつかります||đâm nhau
+大人|おとな|người lớn
+しかし||nhưng
+また||hơn nữa, và
+洋服|ようふく|áo quần
+西洋化します|せいようかします|Âu Mỹ hoá
+合います|あいます|phù hợp (với)|N に あいます
+今では|いまでは|bây giờ, hiện nay
+成人式|せいじんしき|lễ thành nhân
+伝統的|でんとうてき|mang tính truyền thống|な
 # 40
 数えます|かぞえます|đếm
-測ります|はかります|đo
-量ります|はかります|cân
+測ります|はかります|đo, cân (cũng viết 量ります)
 確かめます|たしかめます|xác nhận
-合います|あいます|vừa (cỡ)|N(cỡ) が あいます
+合います|あいます|vừa (cỡ ～)|サイズが あいます
 出発します|しゅっぱつします|xuất phát|N(nơi) を しゅっぱつします
-到着します|とうちゃくします|đến nơi|N(nơi) に とうちゃくします
-酔います|よいます|say
+到着します|とうちゃくします|đến|N(nơi) に とうちゃくします
+酔います|よいます|say rượu
 うまくいきます||thuận lợi
-出ます|でます|(đề thi) ra|N が でます
-相談します|そうだんします|bàn bạc, xin lời khuyên|N(người) に そうだんします
+出ます|でます|có (nội dung câu hỏi thi)|もんだいが でます
+相談します|そうだんします|nói chuyện, thảo luận|N(người) に そうだんします
 必要|ひつよう|cần thiết|な
 天気予報|てんきよほう|dự báo thời tiết
-忘年会|ぼうねんかい|tiệc tất niên
-新年会|しんねんかい|tiệc mừng năm mới
-二次会|にじかい|tăng hai
-発表会|はっぴょうかい|buổi thuyết trình
-大会|たいかい|đại hội, giải đấu
-マラソン||marathon
+忘年会|ぼうねんかい|tiệc cuối năm, tiệc tất niên
+新年会|しんねんかい|tiệc đầu năm
+二次会|にじかい|tăng hai, hiệp hai
+発表会|はっぴょうかい|buổi phát biểu
+大会|たいかい|hội thi, cuộc thi
+マラソン||ma-ra-tông
 コンテスト||cuộc thi
-表|おもて|mặt trước
-裏|うら|mặt sau
-間違い|まちがい|lỗi sai
-傷|きず|vết xước
+表|おもて|mặt phải
+裏|うら|mặt trái
+間違い|まちがい|sai sót
+傷|きず|vết thương, vết trầy, vết xước
 ズボン||quần
+お年寄り|おとしより|người già, người cao tuổi
 長さ|ながさ|chiều dài
 重さ|おもさ|trọng lượng
 高さ|たかさ|chiều cao
-大きさ|おおきさ|kích thước
-～便|～びん|chuyến bay số ～
+大きさ|おおきさ|kích thước, độ lớn
+－便|－びん|chuyến －
+－個|－こ|－ cái, － chiếc (đếm vật nhỏ)
+－本|－ほん|－ cái, － cây (đếm vật thon dài; ～ぼん, ～ぽん)
+－杯|－はい|－ cốc, － ly (～ばい, ～ぱい)
+－センチ||－ xăng-ti-mét
+－ミリ||－ mi-li-mét
+－グラム||－ gram
+～以上|～いじょう|trên ～
+～以下|～いか|dưới ～
+どうでしょうか。||như thế nào ạ? (lịch sự của どうですか)
+テスト||bài kiểm tra
+成績|せいせき|thành tích
+ところで||nhân tiện
+いらっしゃいます||đến (kính ngữ của きます)
+様子|ようす|bộ dạng, tình hình
+事件|じけん|vụ án
+オートバイ||mô-tô phân khối lớn
+爆弾|ばくだん|bom
+積みます|つみます|chất lên
+運転手|うんてんしゅ|tài xế, lái xe
+離れた|はなれた|xa, cách xa
+急に|きゅうに|đột nhiên
+動かします|うごかします|di chuyển
+一生懸命|いっしょうけんめい|chăm chỉ, gắng hết sức
+犯人|はんにん|tội phạm
+男|おとこ|người đàn ông
+手に入れます|てに いれます|có được, mua được
+今でも|いまでも|ngay cả bây giờ cũng
 # 41
-いただきます||nhận (khiêm nhường)
-くださいます||cho (người trên cho tôi)|N(người trên) が わたしに N を くださいます
-やります||cho (người dưới, con vật, cây)|N(người dưới, con vật) に N を やります
-上げます|あげます|nâng lên
-下げます|さげます|hạ xuống
-親切にします|しんせつにします|đối xử tử tế|N に しんせつに します
+いただきます||nhận (khiêm nhường của もらいます)|N(người trên) に N を いただきます
+くださいます||cho (kính ngữ của くれます)|N(người trên) が わたしに N を くださいます
+やります||cho (người kém tuổi, người dưới, động vật, thực vật)|N(người dưới, con vật) に N を やります
+上げます|あげます|tăng
+下げます|さげます|giảm
+親切にします|しんせつに します|thân thiện, thân thiết|N に しんせつに します
 かわいい||dễ thương|い
 珍しい|めずらしい|hiếm|い
-お祝い|おいわい|quà mừng, lễ mừng
+お祝い|おいわい|chúc mừng, quà mừng (～を します: chúc mừng)
 お年玉|おとしだま|tiền mừng tuổi
-お見舞い|おみまい|thăm người ốm
-興味|きょうみ|hứng thú
+お見舞い|おみまい|thăm hỏi, quà thăm hỏi
+興味|きょうみ|hứng thú, quan tâm ((コンピューターに) ～が あります: có hứng thú với ～)
 情報|じょうほう|thông tin
 文法|ぶんぽう|ngữ pháp
 発音|はつおん|phát âm
 猿|さる|con khỉ
-えさ||thức ăn cho vật nuôi
+えさ||thức ăn (cho con vật)
 おもちゃ||đồ chơi
-絵本|えほん|truyện tranh thiếu nhi
-絵はがき|えはがき|bưu thiếp có tranh
-ドライバー||tua vít
+絵本|えほん|sách tranh
+絵はがき|えはがき|bưu thiếp tranh, bưu thiếp ảnh
+ドライバー||tuốc-nơ-vít
 ハンカチ||khăn tay
-靴下|くつした|tất
+靴下|くつした|tất, vớ
 手袋|てぶくろ|găng tay
-幼稚園|ようちえん|trường mẫu giáo
-暖房|だんぼう|máy sưởi
-冷房|れいぼう|máy lạnh
+幼稚園|ようちえん|trường mầm non
+暖房|だんぼう|máy điều hoà chiều nóng, máy sưởi
+冷房|れいぼう|máy điều hoà chiều lạnh, máy lạnh
 温度|おんど|nhiệt độ
 祖父|そふ|ông (của mình)
 祖母|そぼ|bà (của mình)
-孫|まご|cháu
-叔父|おじ|chú, bác (của mình)
-叔母|おば|cô, dì (của mình)
-管理人|かんりにん|người quản lý (toà nhà)
+孫|まご|cháu (của mình)
+お孫さん|おまごさん|cháu (của người khác)
+おじ||chú, bác (của mình)
+おじさん||chú, bác (của người khác)
+おば||cô, dì, bác (của mình)
+おばさん||cô, dì, bác (của người khác)
+管理人|かんりにん|người quản lý
+～さん||ông ～ / bà ～ (sau tên nghề nghiệp, chức danh cho lịch sự)
+この間|このあいだ|vừa rồi
+ひとこと||đôi lời
+～ずつ||từng ～
+二人|ふたり|cặp đôi, hai người
+お宅|おたく|nhà (kính ngữ của うち, いえ)
+どうぞお幸せに。|どうぞ おしあわせに。|chúc hai người hạnh phúc
+昔話|むかしばなし|truyện cổ tích
+ある～||một ～ nọ
+男|おとこ|người con trai
+子どもたち|こどもたち|những đứa trẻ, bọn trẻ
+いじめます||bắt nạt
+かめ||con rùa
+助けます|たすけます|giúp, giúp đỡ
+優しい|やさしい|hiền lành|い
+お姫様|おひめさま|nàng công chúa
+暮らします|くらします|sinh sống
+陸|りく|đất liền
+すると||khi đó
+煙|けむり|khói
+真っ白|まっしろ|trắng toát|な
+中身|なかみ|đồ ở trong, nội dung bên trong
 # 42
-包みます|つつみます|gói, bọc
+包みます|つつみます|gói
 沸かします|わかします|đun sôi
 混ぜます|まぜます|trộn
-計算します|けいさんします|tính toán
-並びます|ならびます|xếp hàng|N に ならびます
-丈夫|じょうぶ|bền, chắc|な
+計算します|けいさんします|tính, tính toán
+並びます|ならびます|xếp hàng
+丈夫|じょうぶ|chắc chắn|な
+アパート||phòng trọ
 弁護士|べんごし|luật sư
-音楽家|おんがくか|nhạc sĩ
-子供たち|こどもたち|các em nhỏ
-自然|しぜん|thiên nhiên
+音楽家|おんがくか|nhạc sĩ, người hoạt động âm nhạc
+子どもたち|こどもたち|những đứa trẻ, bọn trẻ
+自然|しぜん|tự nhiên
 教育|きょういく|giáo dục
 文化|ぶんか|văn hoá
 社会|しゃかい|xã hội
+政治|せいじ|chính trị
 法律|ほうりつ|pháp luật
 戦争|せんそう|chiến tranh
 平和|へいわ|hoà bình
 目的|もくてき|mục đích
 論文|ろんぶん|luận văn
-楽しみ|たのしみ|niềm vui, điều mong chờ
-ミキサー||máy xay sinh tố
+楽しみ|たのしみ|niềm vui
+ミキサー||máy xay
 やかん||ấm đun nước
-ふた||cái nắp
-栓抜き|せんぬき|cái mở nút chai
-缶詰|かんづめ|đồ hộp
-のし袋|のしぶくろ|phong bì mừng
-ふろしき||khăn gói đồ
+ふた||nắp
+栓抜き|せんぬき|cái bật nắp chai
+缶切り|かんきり|cái mở nắp hộp
+缶詰|かんづめ|đồ hộp, thực phẩm đóng hộp
+のし袋|のしぶくろ|phong bì dùng để bỏ tiền mừng
+ふろしき||khăn vuông để gói đồ kiểu Nhật
 そろばん||bàn tính
 体温計|たいおんけい|nhiệt kế
-ある～||một ～ nào đó
-一生懸命|いっしょうけんめい|chăm chỉ hết sức
+材料|ざいりょう|nguyên liệu
+ある～||một ～ nọ
+一生懸命|いっしょうけんめい|chăm chỉ, gắng hết sức
 なぜ||tại sao
-ローン||khoản vay
+どのくらい||bao nhiêu
+出ます|でます|có (thưởng)|ボーナスが でます
+半分|はんぶん|một nửa
+ローン||khoản vay ngân hàng
+カップめん||mì ly (mì ăn liền trong ly dùng một lần)
+世界初|せかいはつ|đầu tiên trên thế giới
+～によって||bởi ～
+どんぶり||bát tô lớn
+めん||mì sợi
+広めます|ひろめます|phổ cập, nhân rộng, mở rộng
+市場調査|しじょうちょうさ|điều tra thị trường
+割ります|わります|bẻ ra, chia nhỏ ra
+注ぎます|そそぎます|đổ vào
 # 43
-増えます|ふえます|tăng lên|N が ふえます
-減ります|へります|giảm đi|N が へります
-上がります|あがります|tăng (giá)|N が あがります
-下がります|さがります|giảm (giá)|N が さがります
-切れます|きれます|đứt|N が きれます
-ほどけます||tuột (dây)|N が ほどけます
-取れます|とれます|bung, tuột (cúc áo)|N が とれます
-落ちます|おちます|rơi|N が おちます
-なくなります||hết|N が なくなります
+増えます|ふえます|tăng (xuất khẩu ～)|N が ふえます
+減ります|へります|giảm (xuất khẩu ～)|N が へります
+上がります|あがります|tăng (giá cả ～)|N が あがります
+下がります|さがります|giảm (giá cả ～)|N が さがります
+切れます|きれます|bị đứt (sợi dây ～)|N が きれます
+とれます||bị đứt (cúc áo ～)|N が とれます
+落ちます|おちます|bị rơi (hành lý ～)|N が おちます
+なくなります||hết (xăng), mất|N が なくなります
 変|へん|lạ|な
 幸せ|しあわせ|hạnh phúc|な
-楽|らく|nhàn, dễ chịu|な
-うまい||ngon, giỏi|い
-まずい||dở, không ngon|い
-つまらない||chán|い
-優しい|やさしい|hiền, tốt bụng|い
+楽|らく|nhàn, nhàn nhã|な
+うまい||ngon|い
+まずい||dở|い
+つまらない||chán, không hay, không đâu (lý do)|い
+優しい|やさしい|hiền lành|い
 ガソリン||xăng
 火|ひ|lửa
-パンフレット||tờ rơi
-今にも|いまにも|sắp sửa (đến nơi)
-わあ||ồ, chà
+パンフレット||tờ rơi quảng cáo
+今にも|いまにも|bất kỳ lúc nào (ngay trước khi sự biến đổi xảy ra)
+わあ||ôi!
 ばら||hoa hồng
-ドライブ||lái xe đi chơi
+ドライブ||lái xe ô tô (theo sở thích)
 理由|りゆう|lý do
 謝ります|あやまります|xin lỗi|N(người) に あやまります
-知り合います|しりあいます|làm quen|N(người) と しりあいます
+知り合います|しりあいます|quen biết|N(người) と しりあいます
 # 44
 泣きます|なきます|khóc
 笑います|わらいます|cười
 眠ります|ねむります|ngủ
-乾きます|かわきます|khô|N が かわきます
-濡れます|ぬれます|ướt|N が ぬれます
-滑ります|すべります|trơn, trượt|N が すべります
-起きます|おきます|(sự cố) xảy ra|N が おきます
+乾きます|かわきます|khô (áo sơ-mi ～)|N が かわきます
+ぬれます||ướt (áo sơ-mi ～)|N が ぬれます
+滑ります|すべります|trượt|N が すべります
+起きます|おきます|xảy ra (tai nạn ～)|N が おきます
 調節します|ちょうせつします|điều chỉnh
 安全|あんぜん|an toàn|な
 危険|きけん|nguy hiểm|な
-濃い|こい|đậm|い
-薄い|うすい|nhạt, mỏng|い
+濃い|こい|đặc, đậm|い
+薄い|うすい|loãng, nhạt|い
 厚い|あつい|dày|い
-細い|ほそい|mảnh, gầy|い
+太い|ふとい|đậm, to|い
+細い|ほそい|nhạt, mảnh|い
 空気|くうき|không khí
 涙|なみだ|nước mắt
-和食|わしょく|món ăn Nhật
-洋食|ようしょく|món ăn Âu
-おかず||thức ăn kèm cơm
+和食|わしょく|món ăn kiểu Nhật
+洋食|ようしょく|món ăn kiểu Tây
+おかず||thức ăn
 量|りょう|lượng
-～倍|～ばい|gấp ～ lần
+－倍|－ばい|gấp － lần
 シングル||phòng đơn
 ツイン||phòng đôi
-洗濯物|せんたくもの|đồ giặt
-髪型|かみがた|kiểu tóc
+洗濯物|せんたくもの|áo quần giặt
+DVD||DVD
+どう なさいますか。||chị muốn làm gì? (kính ngữ)
+カット||cắt tóc
+シャンプー||dầu gội (～を します: gội đầu)
+どういうふうに なさいますか。||chị muốn cắt như thế nào?
+ショート||cắt ngắn
+～みたいに して ください。||anh hãy cắt như ～
+これで よろしいでしょうか。||như thế này được chưa ạ?
+［どうも］お疲れさまでした。|［どうも］おつかれさまでした。|xong rồi ạ, cảm ơn chị (nhân viên nói với khách)
+嫌がります|いやがります|ghét, không thích
+また||hơn nữa
+うまく||tốt, giỏi
+順序|じゅんじょ|trình tự
+安心|あんしん|yên tâm|な
+表現|ひょうげん|biểu hiện, cách nói
+例えば|たとえば|ví dụ
+別れます|わかれます|chia tay|N(người) と わかれます
+これら||những từ này
+縁起が悪い|えんぎが わるい|xui, không may
 # 45
-信じます|しんじます|tin tưởng
+信じます|しんじます|tin
 キャンセルします||huỷ
 知らせます|しらせます|thông báo|N(người) に N を しらせます
-保証書|ほしょうしょ|giấy bảo hành
+保証書|ほしょうしょ|phiếu bảo hành
 領収書|りょうしゅうしょ|hoá đơn
 キャンプ||cắm trại
-中止|ちゅうし|huỷ bỏ
-点|てん|điểm
-梅|うめ|quả mơ
-110番|ひゃくとおばん|số gọi cảnh sát
-119番|ひゃくじゅうきゅうばん|số gọi cứu hoả, cấp cứu
+中止|ちゅうし|huỷ
+点|てん|điểm, điểm số
+梅|うめ|hoa mơ
+110番|ひゃくとおばん|số điện thoại báo cảnh sát khi khẩn cấp
+119番|ひゃくじゅうきゅうばん|số điện thoại báo cháy khi khẩn cấp
 急に|きゅうに|đột nhiên
-無理に|むりに|gượng ép
-楽しみにしています|たのしみにしています|đang mong chờ
-以上です|いじょうです|xin hết
-係員|かかりいん|nhân viên phụ trách
-コース||lộ trình, khoá học
+無理に|むりに|cố, gắng (làm không hợp lý)
+楽しみにして います|たのしみに して います|tôi rất mong chờ
+以上です。|いじょうです。|xin hết
+係員|かかりいん|người phụ trách
+コース||đường chạy ma-ra-tông
 スタート||xuất phát
-～位|～い|hạng ～
-優勝します|ゆうしょうします|vô địch|N(giải đấu) で ゆうしょうします
-悩み|なやみ|nỗi phiền muộn
-目覚まし時計|めざましどけい|đồng hồ báo thức
-目が覚めます|めがさめます|tỉnh giấc
-セットします||cài đặt
-それでも||dù vậy
+－位|－い|thứ －
+優勝します|ゆうしょうします|chiến thắng|N(giải đấu) で ゆうしょうします
+悩み|なやみ|điều bận tâm, điều khổ tâm
+目覚まし［時計］|めざまし［どけい］|(đồng hồ) báo thức
+目が覚めます|めが さめます|tỉnh giấc, thức giấc
+大学生|だいがくせい|sinh viên đại học
+回答|かいとう|câu trả lời (～します: trả lời)
+鳴ります|なります|kêu|N が なります
+セットします||đặt (giờ)
+それでも||kể cả như thế, mặc dù như thế
 # 46
-渡します|わたします|trao, đưa|N(người) に N を わたします
-帰って来ます|かえってきます|trở về
-出ます|でます|(xe buýt) xuất phát|N が でます
-届きます|とどきます|được gửi tới|N が とどきます
-入学します|にゅうがくします|nhập học|N(trường) に にゅうがくします
-卒業します|そつぎょうします|tốt nghiệp|N(trường) を そつぎょうします
+渡します|わたします|đưa, trao|N(người) に N を わたします
+帰って来ます|かえって きます|trở về
+出ます|でます|xuất phát, rời bến (xe buýt ～)|バスが でます
+届きます|とどきます|đến (hành lý ～)|N が とどきます
+入学します|にゅうがくします|nhập học (đại học)|N(trường) に にゅうがくします
+卒業します|そつぎょうします|tốt nghiệp (đại học)|N(trường) を そつぎょうします
 焼きます|やきます|nướng
-焼けます|やけます|được nướng chín|N が やけます
-留守|るす|vắng nhà
+焼けます|やけます|nướng chín (bánh mì ～, thịt ～)|N が やけます
+留守|るす|vắng nhà, đi vắng
 宅配便|たくはいびん|dịch vụ chuyển phát tận nhà
 原因|げんいん|nguyên nhân
-～のところ||chỗ của ～
+こちら||phía tôi, tôi
+～の所|～の ところ|chỗ ～
 半年|はんとし|nửa năm
-ちょうど||vừa đúng
-たった今|たったいま|vừa mới
-今いいですか|いまいいですか|bây giờ có tiện không?
+ちょうど||vừa đúng, đúng
+たった今|たったいま|vừa mới (dùng với thể quá khứ)
+今いいですか。|いま いいですか。|bây giờ có nói chuyện được không?
+ガスサービスセンター||trung tâm dịch vụ cung ứng ga
 ガスレンジ||bếp ga
-具合|ぐあい|tình trạng
-どちら様でしょうか|どちらさまでしょうか|xin hỏi ai đấy ạ?
-お待たせしました|おまたせしました|xin lỗi đã để anh/chị đợi
-向かいます|むかいます|hướng tới|N(nơi) に むかいます
+具合|ぐあい|tình trạng, trạng thái
+申し訳ありません。|もうしわけ ありません。|xin lỗi
+どちら様でしょうか。|どちらさまでしょうか。|ai đấy ạ?
+お待たせしました。|おまたせしました。|xin lỗi đã bắt anh/chị chờ lâu
+向かいます|むかいます|đi đến đấy|N(nơi) に むかいます
+ついて います||may
+床|ゆか|sàn
+転びます|ころびます|ngã
+ベル||chuông cửa
+鳴ります|なります|reng, kêu|N が なります
+慌てて|あわてて|vội vàng
+順番に|じゅんばんに|theo thứ tự
+出来事|できごと|sự việc
 # 47
-集まります|あつまります|tập trung|N が あつまります
-別れます|わかれます|chia tay|N(người) と わかれます
-長生きします|ながいきします|sống lâu
-します||(có tiếng, mùi, vị)|こえ／おと／におい／あじ が します
-ひどい||kinh khủng|い
-怖い|こわい|sợ|い
-実験|じっけん|thí nghiệm
+吹きます|ふきます|thổi (gió ～)|かぜが ふきます
+燃えます|もえます|cháy (rác ～)|N が もえます
+亡くなります|なくなります|qua đời (từ nói tránh của しにます)
+集まります|あつまります|tập trung (người ～)|N が あつまります
+別れます|わかれます|chia tay (người ～)|N(người) と わかれます
+します||có (tiếng, âm thanh / vị / mùi)|こえ／おと／あじ／におい が します
+厳しい|きびしい|nghiêm khắc|い
+ひどい||khủng khiếp|い
+怖い|こわい|sợ, đáng sợ|い
+実験|じっけん|thực nghiệm
+データ||dữ liệu
 人口|じんこう|dân số
 におい||mùi
 科学|かがく|khoa học
 医学|いがく|y học
 文学|ぶんがく|văn học
-パトカー||xe cảnh sát
+パトカー||xe tuần tra cảnh sát
 救急車|きゅうきゅうしゃ|xe cấp cứu
 賛成|さんせい|tán thành
 反対|はんたい|phản đối
-男性|だんせい|nam giới
-女性|じょせい|nữ giới
-どうも||hình như
-～によると||theo ～
+大統領|だいとうりょう|tổng thống
+～によると||theo ～ (nguồn thông tin)
+婚約します|こんやくします|đính ước, ăn hỏi|N(người) と こんやくします
+どうも||có vẻ như (khi suy đoán)
 恋人|こいびと|người yêu
-婚約します|こんやくします|đính hôn|N(người) と こんやくします
-化粧|けしょう|trang điểm
+相手|あいて|đối phương, hôn phu, hôn thê
+知り合います|しりあいます|quen biết|N(người) と しりあいます
+化粧|けしょう|trang điểm (～を します: trang điểm)
+世話をします|せわを します|chăm sóc|N の せわを します
+女性|じょせい|phụ nữ, nữ
+男性|だんせい|nam giới, nam
+長生き|ながいき|thọ (～します: sống lâu)
+理由|りゆう|lý do
+関係|かんけい|quan hệ
 # 48
-降ろします|おろします|cho xuống (xe)
-届けます|とどけます|chuyển đến|N(người) に N を とどけます
-世話をします|せわをします|chăm sóc
+降ろします|おろします|lấy xuống (cũng viết 下ろします)
+届けます|とどけます|đưa đến, chuyển đến|N(người) に N を とどけます
+世話をします|せわを します|chăm sóc|N の せわを します
 録音します|ろくおんします|ghi âm
-嫌|いや|không thích|な
-塾|じゅく|lớp học thêm
+嫌|いや|chán, không thích|な
+塾|じゅく|lò luyện thi, nơi học thêm
 生徒|せいと|học sinh
-ファイル||tập hồ sơ
-自由に|じゆうに|tự do
-～間|～かん|trong (khoảng thời gian) ～
-いいことですね||hay quá nhỉ
-お忙しいですか|おいそがしいですか|anh/chị có bận không ạ?
-営業|えいぎょう|kinh doanh, bán hàng
-それまでに||trước lúc đó
-かまいません||không sao
+ファイル||file tài liệu, kẹp tài liệu
+自由に|じゆうに|một cách tự do, một cách thoải mái
+～間|～かん|trong khoảng ～
+いいことですね。|いい ことですね。|điều đó hay quá nhỉ!
+お忙しいですか。|おいそがしいですか。|anh/chị có bận không ạ? (hỏi người trên)
+営業|えいぎょう|kinh doanh
+それまでに||cho đến lúc đấy
+かまいません。||không sao
 楽しみます|たのしみます|tận hưởng
-読み書き|よみかき|đọc viết
+親|おや|bố mẹ
+小学生|しょうがくせい|học sinh tiểu học
+－パーセント||－ phần trăm
+その次|その つぎ|tiếp theo đó
+習字|しゅうじ|học viết chữ bằng bút lông
+普通の|ふつうの|thông thường, bình thường
 # 49
-勤めます|つとめます|làm việc (tại công ty)|N(công ty) に つとめます
-掛けます|かけます|ngồi (ghế)|N(ghế) に かけます
+利用します|りようします|sử dụng
+勤めます|つとめます|làm việc (ở công ty)|N(công ty) に つとめます
+掛けます|かけます|ngồi xuống (ghế)|N(ghế) に かけます
 過ごします|すごします|trải qua
-寄ります|よります|ghé qua|N(nơi) に よります
-いらっしゃいます||đi, đến, ở (tôn kính)
-召し上がります|めしあがります|ăn, uống (tôn kính)
-おっしゃいます||nói (tôn kính)
-なさいます||làm (tôn kính)
-ご覧になります|ごらんになります|xem (tôn kính)
-ご存じです|ごぞんじです|biết (tôn kính)
-挨拶|あいさつ|chào hỏi
+いらっしゃいます||ở, đi, đến (kính ngữ của います, いきます, きます)
+召し上がります|めしあがります|ăn, uống (kính ngữ của たべます, のみます)
+おっしゃいます||nói, tên là ～ (kính ngữ của いいます)
+なさいます||làm (kính ngữ của します)
+ご覧になります|ごらんに なります|xem (kính ngữ của みます)
+ご存じです|ごぞんじです|biết (kính ngữ của しって います)
+あいさつ||chào hỏi (～を します: chào), lời chào mừng
+旅館|りょかん|nhà khách kiểu Nhật truyền thống
 バス停|バスてい|bến xe buýt
-～様|～さま|ngài ～
-帰りに|かえりに|trên đường về
-たまに||thỉnh thoảng
-ちっとも||hoàn toàn (không)
-遠慮なく|えんりょなく|đừng ngại
-～年～組|～ねん～くみ|lớp (năm ～, lớp ～)
-出します|だします|bị (sốt)
-よろしくお伝えください|よろしくおつたえください|cho tôi gửi lời hỏi thăm
-失礼いたします|しつれいいたします|tôi xin phép
-講演|こうえん|bài diễn thuyết
-人々|ひとびと|mọi người
+奥様|おくさま|vợ của người khác (kính ngữ của おくさん)
+～様|～さま|(kính ngữ của ～さん)
+たまに||thi thoảng
+どなたでも||vị nào cũng (kính ngữ của だれでも)
+～と いいます||tên là ～
+－年－組|－ねん－くみ|tổ － năm thứ －
+出します|だします|bị (sốt)|ねつを だします
+よろしく お伝え ください。|よろしく おつたえ ください。|cho tôi gửi lời hỏi thăm
+失礼いたします。|しつれい いたします。|xin phép thầy tôi cúp máy ạ (khiêm nhường của しつれいします)
+経歴|けいれき|lí lịch
+医学部|いがくぶ|khoa y
+目指します|めざします|hướng đến, muốn trở thành
+進みます|すすみます|học lên
+iPS細胞|iPSさいぼう|tế bào iPS
+開発します|かいはつします|phát triển
+マウス||chuột
+ヒト||người
+受賞します|じゅしょうします|nhận giải thưởng
+講演会|こうえんかい|buổi nói chuyện
 # 50
-参ります|まいります|đi, đến (khiêm nhường)
-おります||ở (khiêm nhường)
-申します|もうします|nói, tên là (khiêm nhường)
-いたします||làm (khiêm nhường)
-拝見します|はいけんします|xem (khiêm nhường)
-存じます|ぞんじます|biết (khiêm nhường)
-お目にかかります|おめにかかります|gặp (khiêm nhường)|N(người) に おめに かかります
-用意します|よういします|chuẩn bị
-私|わたくし|tôi (trang trọng)
-ガイド||hướng dẫn viên
+参ります|まいります|đi, đến (khiêm nhường của いきます, きます)
+おります||ở (khiêm nhường của います)
+いただきます||ăn, uống, nhận (khiêm nhường của たべます, のみます, もらいます)
+申します|もうします|nói, tên là ～ (khiêm nhường của いいます)
+いたします||làm (khiêm nhường của します)
+拝見します|はいけんします|xem (khiêm nhường của みます)
+存じます|ぞんじます|biết (khiêm nhường của しります)
+伺います|うかがいます|hỏi, đến thăm (khiêm nhường của ききます, いきます)
+お目にかかります|おめに かかります|gặp (khiêm nhường của あいます)|N(người) に おめに かかります
+いれます||pha (cà phê)|コーヒーを いれます
+用意します|よういします|chuẩn bị sẵn
+私|わたくし|tôi (khiêm nhường của わたし)
+ガイド||hướng dẫn viên du lịch
 メールアドレス||địa chỉ email
-スケジュール||lịch trình
-再来週|さらいしゅう|tuần sau nữa
-再来月|さらいげつ|tháng sau nữa
-再来年|さらいねん|năm sau nữa
-初めに|はじめに|đầu tiên
-ございます||có (lịch sự)
-でございます||là (lịch sự)
-心から|こころから|từ đáy lòng
-感謝します|かんしゃします|cảm ơn, biết ơn
-緊張します|きんちょうします|hồi hộp, căng thẳng
-放送します|ほうそうします|phát sóng
-撮ります|とります|quay (video)
+スケジュール||lịch làm việc
+さ来週|さらいしゅう|tuần sau nữa
+さ来月|さらいげつ|tháng sau nữa
+さ来年|さらいねん|năm sau nữa
+初めに|はじめに|trước hết, đầu tiên
+緊張します|きんちょうします|hồi hộp
 賞金|しょうきん|tiền thưởng
+きりん||hươu cao cổ
+ころ||lúc, thời
+かないます||thành hiện thực (mơ ước ～)|ゆめが かないます
+応援します|おうえんします|động viên
+心から|こころから|từ đáy lòng
+感謝します|かんしゃします|cảm ơn
+お礼|おれい|cảm ơn
+お元気でいらっしゃいますか。|おげんきで いらっしゃいますか。|anh/chị có khoẻ không ạ? (kính ngữ của おげんきですか)
+迷惑をかけます|めいわくを かけます|làm phiền
+生かします|いかします|phát huy
