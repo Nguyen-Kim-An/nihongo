@@ -665,28 +665,62 @@ function applyRemote(c, content) {
   c.lastSaved = JSON.stringify(e.getJSON());
   scrollTo(0, y);
 }
+// "khung" của dữ liệu: buổi (ngày, chủ đề) và các bài (thứ tự, tên) — đổi khung thì vẽ lại danh sách / thanh bài
+const shapeOf = ss => JSON.stringify((ss || []).map(s => [s.id, s.date, s.title || "", (s.notes || []).map(n => [n.id, n.position, n.title || ""]).sort((a, b) => a[1] - b[1])]));
 function onRemoteChange(table, payload) {
   const c = ctx; if (!c) return;
+  if (table === "notes" && (payload?.new?.id || payload?.old?.id) === c.curN) c.curTouched = true;
   clearTimeout(c.reloadT);
-  c.reloadT = setTimeout(async () => {
-    const changedId = payload?.new?.id || payload?.old?.id;
-    if (table === "notes" && changedId === c.curN && c.editor && payload.eventType === "UPDATE") {
-      const n = await c.store.note(c.curN).catch(() => null);
-      if (!n || ctx !== c || !c.editor) return;
-      const remote = JSON.stringify(n.content || {});
-      if (c.teacher) {
-        // hai người cùng soạn: bỏ qua tiếng vọng của chính mình; đang gõ dở thì chờ lưu xong rồi mới lấy bản mới
-        if (remote === c.lastSaved || remote === JSON.stringify(c.editor.getJSON())) return;
-        if (c.dirty) { c.remotePending = true; return; }
+  c.reloadT = setTimeout(() => syncRemote(c), 400);
+}
+async function syncRemote(c) {
+  if (ctx !== c) return;
+  if (c.syncing) { c.syncAgain = true; return; }   // đang xử lý lượt trước: xong sẽ chạy lại để không sót thay đổi
+  // đang gõ tên bài / chủ đề buổi thì chờ gõ xong, tránh vẽ lại làm mất ô đang nhập
+  const typingField = document.activeElement?.matches?.("#nb-stitle, #nb-ntitle, #nb-q, .nb-modal input");
+  if (typingField) { clearTimeout(c.reloadT); c.reloadT = setTimeout(() => syncRemote(c), 1500); return; }
+  c.syncing = true;
+  try {
+    const fresh = await c.store.sessions().catch(() => null);
+    if (!fresh || ctx !== c) return;
+    const wasS = c.curS, wasN = c.curN;
+    if (shapeOf(fresh) !== shapeOf(c.sessions)) {
+      // có buổi / bài được tạo, xoá, đổi tên, đổi ngày hay đổi thứ tự ở máy khác
+      if (c.dirty) await flush();
+      const sel = c.editor ? { ...c.editor.state.selection, focus: c.editor.isFocused } : null, y = scrollY;
+      c.sessions = fresh;
+      if (!curSession()) c.curS = pickDefaultSession();
+      const ns = notesOf(curSession());
+      if (!ns.find(n => n.id === c.curN)) c.curN = ns[0]?.id || null;
+      if (wasS && c.curS !== wasS) toast("Buổi đang mở vừa bị xoá ở máy khác.");
+      else if (wasN && c.curN !== wasN) toast("Bài đang mở vừa bị xoá ở máy khác.");
+      c.curTouched = false;
+      await render();
+      // vẫn là bài cũ thì trả con trỏ về chỗ cũ
+      if (c.editor && sel && c.curN === wasN) {
+        const max = c.editor.state.doc.content.size;
+        try { c.editor.commands.setTextSelection({ from: Math.min(sel.from, max), to: Math.min(sel.to, max) }); } catch (e) {}
+        if (sel.focus) c.editor.commands.focus(null, { scrollIntoView: false });
       }
-      applyRemote(c, n.content);
-      if (!c.teacher) c.sessions = await c.store.sessions();
+      scrollTo(0, y);
       return;
     }
-    if (c.teacher && table === "notes" && payload.eventType === "UPDATE") return;   // bài khác trong buổi: không cần vẽ lại cả trang
-    if (c.teacher && c.dirty) return;
-    await reload();
-  }, 400);
+    c.sessions = fresh;
+    if (!c.curTouched || !c.editor || !c.curN) return;
+    c.curTouched = false;
+    const n = await c.store.note(c.curN).catch(() => null);
+    if (!n || ctx !== c || !c.editor) return;
+    const remote = JSON.stringify(n.content || {});
+    if (c.teacher) {
+      // hai người cùng soạn: bỏ qua tiếng vọng của chính mình; đang gõ dở thì chờ lưu xong rồi mới lấy bản mới
+      if (remote === c.lastSaved || remote === JSON.stringify(c.editor.getJSON())) return;
+      if (c.dirty) { c.remotePending = true; return; }
+    }
+    applyRemote(c, n.content);
+  } finally {
+    c.syncing = false;
+    if (c.syncAgain) { c.syncAgain = false; setTimeout(() => syncRemote(c), 0); }
+  }
 }
 
 // ---------- đăng nhập ----------
