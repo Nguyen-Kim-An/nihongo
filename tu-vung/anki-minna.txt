@@ -2,51 +2,51 @@
 #html:false
 #tags column:3
 tôi	私 (わたし)	Minna_Bai_01
-chúng tôi	私たち (わたしたち)	Minna_Bai_01
-anh, chị, bạn	あなた	Minna_Bai_01
-người kia	あの人 (あのひと)	Minna_Bai_01
-vị kia (lịch sự)	あの方 (あのかた)	Minna_Bai_01
-mọi người	皆さん (みなさん)	Minna_Bai_01
-anh, chị ～	～さん	Minna_Bai_01
-bé ～ (gọi trẻ con)	～ちゃん	Minna_Bai_01
-người nước ～	～人 (～じん)	Minna_Bai_01
-thầy, cô giáo	先生 (せんせい)	Minna_Bai_01
-giáo viên (nghề nghiệp)	教師 (きょうし)	Minna_Bai_01
+anh/chị, ông/bà, bạn (ngôi thứ II số ít)	あなた	Minna_Bai_01
+người kia, người đó, anh kia, chị kia	あの人 (あのひと)	Minna_Bai_01
+vị kia (lịch sự của あのひと)	あの方 (あのかた)	Minna_Bai_01
+anh, chị, ông, bà (hậu tố sau tên người khác)	～さん	Minna_Bai_01
+(hậu tố sau tên trẻ em thay cho ～さん)	～ちゃん	Minna_Bai_01
+người nước ～ (ví dụ アメリカじん: người Mỹ)	～人 (～じん)	Minna_Bai_01
+thầy/cô (không dùng khi tự giới thiệu nghề mình)	先生 (せんせい)	Minna_Bai_01
+giáo viên	教師 (きょうし)	Minna_Bai_01
 học sinh, sinh viên	学生 (がくせい)	Minna_Bai_01
 nhân viên công ty	会社員 (かいしゃいん)	Minna_Bai_01
-nhân viên (của công ty …)	社員 (しゃいん)	Minna_Bai_01
+nhân viên công ty ～ (dùng kèm tên công ty)	社員 (しゃいん)	Minna_Bai_01
 nhân viên ngân hàng	銀行員 (ぎんこういん)	Minna_Bai_01
 bác sĩ	医者 (いしゃ)	Minna_Bai_01
 nhà nghiên cứu	研究者 (けんきゅうしゃ)	Minna_Bai_01
-kỹ sư	エンジニア	Minna_Bai_01
-trường đại học	大学 (だいがく)	Minna_Bai_01
+đại học, trường đại học	大学 (だいがく)	Minna_Bai_01
 bệnh viện	病院 (びょういん)	Minna_Bai_01
-điện, đèn điện	電気 (でんき)	Minna_Bai_01
-ai	誰 (だれ)	Minna_Bai_01
+ai	だれ	Minna_Bai_01
 vị nào (lịch sự của だれ)	どなた	Minna_Bai_01
-～ tuổi	～歳 (～さい)	Minna_Bai_01
-mấy tuổi	何歳 (なんさい)	Minna_Bai_01
-bao nhiêu tuổi (lịch sự)	おいくつ	Minna_Bai_01
-vâng	はい	Minna_Bai_01
+－ tuổi	－歳 (－さい)	Minna_Bai_01
+mấy tuổi, bao nhiêu tuổi	何歳 (なんさい)	Minna_Bai_01
+bao nhiêu tuổi (lịch sự của なんさい)	おいくつ	Minna_Bai_01
+vâng, dạ	はい	Minna_Bai_01
 không	いいえ	Minna_Bai_01
-xin lỗi, (cho tôi hỏi)	失礼ですが (しつれいですが)	Minna_Bai_01
+rất hân hạnh được gặp anh/chị (lời chào lần đầu gặp)	初めまして。 (はじめまして。)	Minna_Bai_01
+tôi đến từ ～	～から来ました。 (～から きました。)	Minna_Bai_01
+rất vui được làm quen, rất mong được giúp đỡ	どうぞよろしくお願いします。 (どうぞ よろしく おねがいします。)	Minna_Bai_01
+xin lỗi… (khi hỏi thông tin cá nhân)	失礼ですが (しつれいですが)	Minna_Bai_01
 tên anh/chị là gì?	お名前は？ (おなまえは？)	Minna_Bai_01
-rất hân hạnh được gặp	初めまして (はじめまして)	Minna_Bai_01
-rất mong được giúp đỡ	どうぞよろしくお願いします (どうぞよろしくおねがいします)	Minna_Bai_01
-đây là anh/chị ～	こちらは～さんです	Minna_Bai_01
-tôi đến từ ～	～から来ました (～からきました)	Minna_Bai_01
+đây là anh/chị/ông/bà ～	こちらは～さんです。	Minna_Bai_01
 Mỹ	アメリカ	Minna_Bai_01
 Anh	イギリス	Minna_Bai_01
+Ấn Độ	インド	Minna_Bai_01
+In-đô-nê-xi-a	インドネシア	Minna_Bai_01
 Hàn Quốc	韓国 (かんこく)	Minna_Bai_01
+Thái Lan	タイ	Minna_Bai_01
 Trung Quốc	中国 (ちゅうごく)	Minna_Bai_01
 Đức	ドイツ	Minna_Bai_01
 Nhật Bản	日本 (にほん)	Minna_Bai_01
-cái này	これ	Minna_Bai_02
-cái đó	それ	Minna_Bai_02
-cái kia	あれ	Minna_Bai_02
-～ này	この～	Minna_Bai_02
-～ đó	その～	Minna_Bai_02
-～ kia	あの～	Minna_Bai_02
+Braxin	ブラジル	Minna_Bai_01
+cái này, đây (vật ở gần người nói)	これ	Minna_Bai_02
+cái đó, đó (vật ở gần người nghe)	それ	Minna_Bai_02
+cái kia, kia (vật ở xa cả người nói và người nghe)	あれ	Minna_Bai_02
+～ này (gần người nói)	この～	Minna_Bai_02
+～ đó (gần người nghe)	その～	Minna_Bai_02
+～ kia (xa cả người nói và người nghe)	あの～	Minna_Bai_02
 sách	本 (ほん)	Minna_Bai_02
 từ điển	辞書 (じしょ)	Minna_Bai_02
 tạp chí	雑誌 (ざっし)	Minna_Bai_02
@@ -54,117 +54,126 @@ báo	新聞 (しんぶん)	Minna_Bai_02
 vở	ノート	Minna_Bai_02
 sổ tay	手帳 (てちょう)	Minna_Bai_02
 danh thiếp	名刺 (めいし)	Minna_Bai_02
-thẻ	カード	Minna_Bai_02
+thẻ (tín dụng), các, cạc	カード	Minna_Bai_02
 bút chì	鉛筆 (えんぴつ)	Minna_Bai_02
 bút bi	ボールペン	Minna_Bai_02
-bút chì kim	シャープペンシル	Minna_Bai_02
-chìa khoá	鍵 (かぎ)	Minna_Bai_02
+bút chì kim, bút chì bấm	シャープペンシル	Minna_Bai_02
+chìa khoá	かぎ	Minna_Bai_02
 đồng hồ	時計 (とけい)	Minna_Bai_02
 ô, dù	傘 (かさ)	Minna_Bai_02
-cặp, túi xách	鞄 (かばん)	Minna_Bai_02
-ti vi	テレビ	Minna_Bai_02
-đài, radio	ラジオ	Minna_Bai_02
+cặp sách, túi sách	かばん	Minna_Bai_02
+đĩa CD	CD	Minna_Bai_02
+tivi	テレビ	Minna_Bai_02
+radio	ラジオ	Minna_Bai_02
 máy ảnh	カメラ	Minna_Bai_02
 máy vi tính	コンピューター	Minna_Bai_02
-ô tô	車 (くるま)	Minna_Bai_02
-cái bàn	机 (つくえ)	Minna_Bai_02
-cái ghế	椅子 (いす)	Minna_Bai_02
-sô-cô-la	チョコレート	Minna_Bai_02
+ô tô, xe hơi	車 (くるま)	Minna_Bai_02
+bàn	机 (つくえ)	Minna_Bai_02
+ghế	いす	Minna_Bai_02
+sôcôla	チョコレート	Minna_Bai_02
 cà phê	コーヒー	Minna_Bai_02
-quà (đi xa mang về)	お土産 (おみやげ)	Minna_Bai_02
+quà (mua khi đi xa về hoặc mang đi khi thăm nhà ai)	お土産 (おみやげ)	Minna_Bai_02
 tiếng Anh	英語 (えいご)	Minna_Bai_02
 tiếng Nhật	日本語 (にほんご)	Minna_Bai_02
 tiếng ～	～語 (～ご)	Minna_Bai_02
-cái gì	何 (なん)	Minna_Bai_02
-đúng, vậy	そう	Minna_Bai_02
-à, ờ… (ngập ngừng)	あのう	Minna_Bai_02
-hả? (ngạc nhiên)	えっ	Minna_Bai_02
-xin mời	どうぞ	Minna_Bai_02
-xin cảm ơn nhiều	どうもありがとうございます	Minna_Bai_02
-thế à	そうですか	Minna_Bai_02
-không phải, sai	違います (ちがいます)	Minna_Bai_02
-từ nay mong được giúp đỡ	これからお世話になります (これからおせわになります)	Minna_Bai_02
-chính tôi mới mong được giúp đỡ	こちらこそよろしく	Minna_Bai_02
-chỗ này, đây	ここ	Minna_Bai_03
-chỗ đó, đó	そこ	Minna_Bai_03
-chỗ kia, kia	あそこ	Minna_Bai_03
-ở đâu	どこ	Minna_Bai_03
-phía này, đây (lịch sự)	こちら	Minna_Bai_03
-phía đó (lịch sự)	そちら	Minna_Bai_03
-phía kia (lịch sự)	あちら	Minna_Bai_03
-phía nào, ở đâu (lịch sự)	どちら	Minna_Bai_03
-phòng học	教室 (きょうしつ)	Minna_Bai_03
+gì, cái gì	何 (なん)	Minna_Bai_02
+vậy	そう	Minna_Bai_02
+à, ờ… (ngại ngùng, do dự)	あのう	Minna_Bai_02
+hả? (khi nghe điều không mong muốn)	えっ	Minna_Bai_02
+xin mời (khi mời ai cái gì)	どうぞ。	Minna_Bai_02
+xin chân thành cảm ơn, xin cảm ơn rất nhiều	［どうも］ありがとう［ございます］。	Minna_Bai_02
+thế à	そうですか。	Minna_Bai_02
+không phải, không đúng, sai rồi	違います。 (ちがいます。)	Minna_Bai_02
+ôi! (khi nhận ra điều gì)	あ	Minna_Bai_02
+từ nay tôi rất mong được sự giúp đỡ của anh/chị	これからお世話になります。 (これから おせわに なります。)	Minna_Bai_02
+chính tôi mới là người mong được sự giúp đỡ của anh/chị	こちらこそ［どうぞ］よろしく［お願いします］。 (こちらこそ［どうぞ］よろしく［おねがいします］。)	Minna_Bai_02
+chỗ này, đằng này, đây (gần người nói)	ここ	Minna_Bai_03
+chỗ đó, đó (gần người nghe)	そこ	Minna_Bai_03
+chỗ kia, đằng kia, kia (xa cả người nói và người nghe)	あそこ	Minna_Bai_03
+chỗ nào, đâu	どこ	Minna_Bai_03
+phía này, đằng này, chỗ này, đây (lịch sự của ここ)	こちら	Minna_Bai_03
+phía đó, đằng đó, chỗ đó, đó (lịch sự của そこ)	そちら	Minna_Bai_03
+phía kia, đằng kia, chỗ kia, kia (lịch sự của あそこ)	あちら	Minna_Bai_03
+phía nào, đằng nào, chỗ nào, đâu (lịch sự của どこ)	どちら	Minna_Bai_03
+lớp học, phòng học	教室 (きょうしつ)	Minna_Bai_03
 nhà ăn	食堂 (しょくどう)	Minna_Bai_03
 văn phòng	事務所 (じむしょ)	Minna_Bai_03
 phòng họp	会議室 (かいぎしつ)	Minna_Bai_03
-quầy lễ tân	受付 (うけつけ)	Minna_Bai_03
-sảnh	ロビー	Minna_Bai_03
+quầy lễ tân, phòng thường trực	受付 (うけつけ)	Minna_Bai_03
+hành lang, đại sảnh	ロビー	Minna_Bai_03
 căn phòng	部屋 (へや)	Minna_Bai_03
-nhà vệ sinh	トイレ	Minna_Bai_03
-nhà vệ sinh (lịch sự)	お手洗い (おてあらい)	Minna_Bai_03
+toa-lét, nhà vệ sinh (cũng nói おてあらい)	トイレ	Minna_Bai_03
+nhà vệ sinh	お手洗い (おてあらい)	Minna_Bai_03
 cầu thang	階段 (かいだん)	Minna_Bai_03
 thang máy	エレベーター	Minna_Bai_03
 thang cuốn	エスカレーター	Minna_Bai_03
 máy bán hàng tự động	自動販売機 (じどうはんばいき)	Minna_Bai_03
 điện thoại	電話 (でんわ)	Minna_Bai_03
-đất nước (của anh/chị)	お国 (おくに)	Minna_Bai_03
+nước (của bạn/anh/chị)	お国 (おくに)	Minna_Bai_03
 công ty	会社 (かいしゃ)	Minna_Bai_03
 nhà	うち	Minna_Bai_03
 giày	靴 (くつ)	Minna_Bai_03
 cà vạt	ネクタイ	Minna_Bai_03
 rượu vang	ワイン	Minna_Bai_03
-quầy bán hàng	売り場 (うりば)	Minna_Bai_03
-tầng hầm	地下 (ちか)	Minna_Bai_03
-tầng ～	～階 (～かい)	Minna_Bai_03
+quầy bán (trong bách hoá…)	売り場 (うりば)	Minna_Bai_03
+tầng hầm, dưới mặt đất	地下 (ちか)	Minna_Bai_03
+tầng thứ － (cũng đọc －がい)	－階 (－かい)	Minna_Bai_03
 tầng mấy	何階 (なんがい)	Minna_Bai_03
-～ yên	～円 (～えん)	Minna_Bai_03
+－ yên	－円 (－えん)	Minna_Bai_03
 bao nhiêu tiền	いくら	Minna_Bai_03
 trăm	百 (ひゃく)	Minna_Bai_03
 nghìn	千 (せん)	Minna_Bai_03
-vạn (mười nghìn)	万 (まん)	Minna_Bai_03
-xin lỗi	すみません	Minna_Bai_03
-là ～ (lịch sự của です)	～でございます	Minna_Bai_03
-cho tôi xem	見せてください (みせてください)	Minna_Bai_03
-thế thì	じゃ	Minna_Bai_03
-cho tôi	ください	Minna_Bai_03
-thức dậy	起きます (おきます)	Minna_Bai_04
-ngủ	寝ます (ねます)	Minna_Bai_04
+mười nghìn, vạn	万 (まん)	Minna_Bai_03
+xin lỗi	すみません。	Minna_Bai_03
+cảm ơn	どうも。	Minna_Bai_03
+xin chào quý khách, mời quý khách vào	いらっしゃいませ。	Minna_Bai_03
+cho tôi xem (～)	［～を］見せてください。 (［～を］みせて ください。)	Minna_Bai_03
+thế thì / vậy thì	じゃ	Minna_Bai_03
+cho tôi (～)	［～を］ください。	Minna_Bai_03
+Ý	イタリア	Minna_Bai_03
+Thuỵ Sĩ	スイス	Minna_Bai_03
+Pháp	フランス	Minna_Bai_03
+Gia-các-ta	ジャカルタ	Minna_Bai_03
+Băng-cốc	バンコク	Minna_Bai_03
+Béc-lin	ベルリン	Minna_Bai_03
+dậy, thức dậy	起きます (おきます)	Minna_Bai_04
+ngủ, đi ngủ	寝ます (ねます)	Minna_Bai_04
 làm việc	働きます (はたらきます)	Minna_Bai_04
-nghỉ	休みます (やすみます)	Minna_Bai_04
+nghỉ, nghỉ ngơi	休みます (やすみます)	Minna_Bai_04
 học	勉強します (べんきょうします)	Minna_Bai_04
-kết thúc · N が おわります	終わります (おわります)	Minna_Bai_04
-bách hoá tổng hợp	デパート	Minna_Bai_04
+hết, kết thúc, xong · N が おわります	終わります (おわります)	Minna_Bai_04
+bách hoá	デパート	Minna_Bai_04
 ngân hàng	銀行 (ぎんこう)	Minna_Bai_04
 bưu điện	郵便局 (ゆうびんきょく)	Minna_Bai_04
 thư viện	図書館 (としょかん)	Minna_Bai_04
 bảo tàng mỹ thuật	美術館 (びじゅつかん)	Minna_Bai_04
 bây giờ	今 (いま)	Minna_Bai_04
-～ giờ	～時 (～じ)	Minna_Bai_04
-～ phút	～分 (～ふん)	Minna_Bai_04
-rưỡi	半 (はん)	Minna_Bai_04
+－ giờ	－時 (－じ)	Minna_Bai_04
+－ phút (cũng đọc －ぷん)	－分 (－ふん)	Minna_Bai_04
+rưỡi, nửa	半 (はん)	Minna_Bai_04
 mấy giờ	何時 (なんじ)	Minna_Bai_04
 mấy phút	何分 (なんぷん)	Minna_Bai_04
-buổi sáng (AM)	午前 (ごぜん)	Minna_Bai_04
-buổi chiều (PM)	午後 (ごご)	Minna_Bai_04
-buổi sáng	朝 (あさ)	Minna_Bai_04
-buổi trưa	昼 (ひる)	Minna_Bai_04
-buổi tối	晩 (ばん)	Minna_Bai_04
-ban đêm, buổi tối	夜 (よる)	Minna_Bai_04
+sáng, trước mười hai giờ trưa	午前 (ごぜん)	Minna_Bai_04
+chiều, sau mười hai giờ trưa	午後 (ごご)	Minna_Bai_04
+buổi sáng, sáng	朝 (あさ)	Minna_Bai_04
+buổi trưa, trưa	昼 (ひる)	Minna_Bai_04
+buổi tối, tối (cũng nói よる)	晩 (ばん)	Minna_Bai_04
+buổi tối, đêm	夜 (よる)	Minna_Bai_04
 hôm kia	おととい	Minna_Bai_04
-hôm qua	昨日 (きのう)	Minna_Bai_04
-hôm nay	今日 (きょう)	Minna_Bai_04
-ngày mai	明日 (あした)	Minna_Bai_04
+hôm qua	きのう	Minna_Bai_04
+hôm nay	きょう	Minna_Bai_04
+ngày mai	あした	Minna_Bai_04
 ngày kia	あさって	Minna_Bai_04
-sáng nay	今朝 (けさ)	Minna_Bai_04
+sáng nay	けさ	Minna_Bai_04
 tối nay	今晩 (こんばん)	Minna_Bai_04
-nghỉ, ngày nghỉ	休み (やすみ)	Minna_Bai_04
+nghỉ, nghỉ phép, ngày nghỉ	休み (やすみ)	Minna_Bai_04
 nghỉ trưa	昼休み (ひるやすみ)	Minna_Bai_04
-kỳ thi	試験 (しけん)	Minna_Bai_04
-cuộc họp	会議 (かいぎ)	Minna_Bai_04
-phim	映画 (えいが)	Minna_Bai_04
-mỗi sáng	毎朝 (まいあさ)	Minna_Bai_04
-mỗi tối	毎晩 (まいばん)	Minna_Bai_04
-mỗi ngày	毎日 (まいにち)	Minna_Bai_04
+thi, kỳ thi, kiểm tra	試験 (しけん)	Minna_Bai_04
+cuộc họp, hội nghị (～を します: tổ chức cuộc họp)	会議 (かいぎ)	Minna_Bai_04
+phim, điện ảnh	映画 (えいが)	Minna_Bai_04
+hàng sáng, mỗi sáng	毎朝 (まいあさ)	Minna_Bai_04
+hàng tối, mỗi tối	毎晩 (まいばん)	Minna_Bai_04
+hàng ngày, mỗi ngày	毎日 (まいにち)	Minna_Bai_04
 thứ hai	月曜日 (げつようび)	Minna_Bai_04
 thứ ba	火曜日 (かようび)	Minna_Bai_04
 thứ tư	水曜日 (すいようび)	Minna_Bai_04
@@ -173,31 +182,36 @@ thứ sáu	金曜日 (きんようび)	Minna_Bai_04
 thứ bảy	土曜日 (どようび)	Minna_Bai_04
 chủ nhật	日曜日 (にちようび)	Minna_Bai_04
 thứ mấy	何曜日 (なんようび)	Minna_Bai_04
+～ từ	～から	Minna_Bai_04
+～ đến	～まで	Minna_Bai_04
+～ và ～ (nối danh từ)	～と～	Minna_Bai_04
+anh/chị vất vả quá (bày tỏ sự thông cảm)	大変ですね。 (たいへんですね。)	Minna_Bai_04
 số	番号 (ばんごう)	Minna_Bai_04
-số mấy	何番 (なんばん)	Minna_Bai_04
-từ ～	～から	Minna_Bai_04
-đến ～	～まで	Minna_Bai_04
-～ và ～	～と～	Minna_Bai_04
-vất vả nhỉ	大変ですね (たいへんですね)	Minna_Bai_04
+số bao nhiêu, số mấy	何番 (なんばん)	Minna_Bai_04
+ông/bà, phía ông/phía bà	そちら	Minna_Bai_04
+New York	ニューヨーク	Minna_Bai_04
+Bắc Kinh	ペキン	Minna_Bai_04
+Los Angeles	ロサンゼルス	Minna_Bai_04
+Luân Đôn	ロンドン	Minna_Bai_04
 đi · N(nơi) へ／に いきます	行きます (いきます)	Minna_Bai_05
 đến · N(nơi) へ／に きます	来ます (きます)	Minna_Bai_05
 về · N(nơi) へ／に かえります	帰ります (かえります)	Minna_Bai_05
 trường học	学校 (がっこう)	Minna_Bai_05
 siêu thị	スーパー	Minna_Bai_05
-nhà ga	駅 (えき)	Minna_Bai_05
+ga, nhà ga	駅 (えき)	Minna_Bai_05
 máy bay	飛行機 (ひこうき)	Minna_Bai_05
-tàu thuỷ	船 (ふね)	Minna_Bai_05
+thuyền, tàu thuỷ	船 (ふね)	Minna_Bai_05
 tàu điện	電車 (でんしゃ)	Minna_Bai_05
 tàu điện ngầm	地下鉄 (ちかてつ)	Minna_Bai_05
-tàu Shinkansen	新幹線 (しんかんせん)	Minna_Bai_05
+tàu Shinkansen (tàu điện cao tốc của Nhật)	新幹線 (しんかんせん)	Minna_Bai_05
 xe buýt	バス	Minna_Bai_05
-taxi	タクシー	Minna_Bai_05
+tắc-xi	タクシー	Minna_Bai_05
 xe đạp	自転車 (じてんしゃ)	Minna_Bai_05
 đi bộ	歩いて (あるいて)	Minna_Bai_05
 người	人 (ひと)	Minna_Bai_05
-bạn bè	友達 (ともだち)	Minna_Bai_05
+bạn, bạn bè	友達 (ともだち)	Minna_Bai_05
 anh ấy, bạn trai	彼 (かれ)	Minna_Bai_05
-cô ấy, bạn gái	彼女 (かのじょ)	Minna_Bai_05
+chị ấy, bạn gái	彼女 (かのじょ)	Minna_Bai_05
 gia đình	家族 (かぞく)	Minna_Bai_05
 một mình	一人で (ひとりで)	Minna_Bai_05
 tuần trước	先週 (せんしゅう)	Minna_Bai_05
@@ -207,299 +221,314 @@ tháng trước	先月 (せんげつ)	Minna_Bai_05
 tháng này	今月 (こんげつ)	Minna_Bai_05
 tháng sau	来月 (らいげつ)	Minna_Bai_05
 năm ngoái	去年 (きょねん)	Minna_Bai_05
-năm nay	今年 (ことし)	Minna_Bai_05
-năm sau	来年 (らいねん)	Minna_Bai_05
-năm ～	～年 (～ねん)	Minna_Bai_05
-tháng ～	～月 (～がつ)	Minna_Bai_05
-ngày mùng 1	1日 (ついたち)	Minna_Bai_05
-ngày mùng 2	2日 (ふつか)	Minna_Bai_05
-ngày mùng 3	3日 (みっか)	Minna_Bai_05
-ngày mùng 4	4日 (よっか)	Minna_Bai_05
-ngày mùng 5	5日 (いつか)	Minna_Bai_05
-ngày mùng 6	6日 (むいか)	Minna_Bai_05
-ngày mùng 7	7日 (なのか)	Minna_Bai_05
-ngày mùng 8	8日 (ようか)	Minna_Bai_05
-ngày mùng 9	9日 (ここのか)	Minna_Bai_05
-ngày mùng 10	10日 (とおか)	Minna_Bai_05
-ngày 14	14日 (じゅうよっか)	Minna_Bai_05
-ngày 20	20日 (はつか)	Minna_Bai_05
-ngày 24	24日 (にじゅうよっか)	Minna_Bai_05
-ngày mấy	何日 (なんにち)	Minna_Bai_05
-khi nào	いつ	Minna_Bai_05
+năm nay	ことし	Minna_Bai_05
+sang năm	来年 (らいねん)	Minna_Bai_05
+năm －	－年 (－ねん)	Minna_Bai_05
+mấy năm	何年 (なんねん)	Minna_Bai_05
+tháng －	－月 (－がつ)	Minna_Bai_05
+tháng mấy	何月 (なんがつ)	Minna_Bai_05
+ngày mồng 1	1日 (ついたち)	Minna_Bai_05
+ngày mồng 2, 2 ngày	2日 (ふつか)	Minna_Bai_05
+ngày mồng 3, 3 ngày	3日 (みっか)	Minna_Bai_05
+ngày mồng 4, 4 ngày	4日 (よっか)	Minna_Bai_05
+ngày mồng 5, 5 ngày	5日 (いつか)	Minna_Bai_05
+ngày mồng 6, 6 ngày	6日 (むいか)	Minna_Bai_05
+ngày mồng 7, 7 ngày	7日 (なのか)	Minna_Bai_05
+ngày mồng 8, 8 ngày	8日 (ようか)	Minna_Bai_05
+ngày mồng 9, 9 ngày	9日 (ここのか)	Minna_Bai_05
+ngày mồng 10, 10 ngày	10日 (とおか)	Minna_Bai_05
+ngày 14, 14 ngày	14日 (じゅうよっか)	Minna_Bai_05
+ngày 20, 20 ngày	20日 (はつか)	Minna_Bai_05
+ngày 24, 24 ngày	24日 (にじゅうよっか)	Minna_Bai_05
+ngày －, － ngày	－日 (－にち)	Minna_Bai_05
+ngày mấy, mấy ngày, bao nhiêu ngày	何日 (なんにち)	Minna_Bai_05
+bao giờ, khi nào	いつ	Minna_Bai_05
 sinh nhật	誕生日 (たんじょうび)	Minna_Bai_05
-tàu thường	普通 (ふつう)	Minna_Bai_05
-tàu nhanh	急行 (きゅうこう)	Minna_Bai_05
-tàu tốc hành	特急 (とっきゅう)	Minna_Bai_05
+ừ, nhỉ	そうですね。	Minna_Bai_05
+xin cảm ơn anh/chị rất nhiều	［どうも］ありがとうございました。	Minna_Bai_05
+không có gì đâu (anh/chị đừng bận tâm)	どういたしまして。	Minna_Bai_05
+sân ga số －	－番線 (－ばんせん)	Minna_Bai_05
 tiếp theo	次の (つぎの)	Minna_Bai_05
-không có gì	どういたしまして	Minna_Bai_05
-sân ga số ～	～番線 (～ばんせん)	Minna_Bai_05
+tàu thường (dừng cả ở các ga lẻ)	普通 (ふつう)	Minna_Bai_05
+tàu tốc hành	急行 (きゅうこう)	Minna_Bai_05
+tàu tốc hành đặc biệt	特急 (とっきゅう)	Minna_Bai_05
 ăn	食べます (たべます)	Minna_Bai_06
 uống	飲みます (のみます)	Minna_Bai_06
-hút (thuốc)	吸います (すいます)	Minna_Bai_06
-xem, nhìn	見ます (みます)	Minna_Bai_06
+hút (thuốc lá) · たばこを すいます	吸います (すいます)	Minna_Bai_06
+nhìn, xem	見ます (みます)	Minna_Bai_06
 nghe	聞きます (ききます)	Minna_Bai_06
 đọc	読みます (よみます)	Minna_Bai_06
-viết, vẽ	書きます (かきます)	Minna_Bai_06
+viết (かきます còn có nghĩa là "vẽ", khi đó viết bằng hiragana)	書きます (かきます)	Minna_Bai_06
 mua	買います (かいます)	Minna_Bai_06
-chụp (ảnh)	撮ります (とります)	Minna_Bai_06
-làm	します	Minna_Bai_06
+chụp (ảnh) · しゃしんを とります	撮ります (とります)	Minna_Bai_06
+làm, chơi	します	Minna_Bai_06
 gặp (bạn) · N(người) に あいます (không dùng を)	会います (あいます)	Minna_Bai_06
-cơm, bữa ăn	ご飯 (ごはん)	Minna_Bai_06
-bữa sáng	朝ご飯 (あさごはん)	Minna_Bai_06
-bữa trưa	昼ご飯 (ひるごはん)	Minna_Bai_06
-bữa tối	晩ご飯 (ばんごはん)	Minna_Bai_06
+bữa ăn, cơm	ごはん	Minna_Bai_06
+cơm sáng, bữa sáng	朝ごはん (あさごはん)	Minna_Bai_06
+cơm trưa, bữa trưa	昼ごはん (ひるごはん)	Minna_Bai_06
+cơm tối, bữa tối	晩ごはん (ばんごはん)	Minna_Bai_06
 bánh mì	パン	Minna_Bai_06
 trứng	卵 (たまご)	Minna_Bai_06
 thịt	肉 (にく)	Minna_Bai_06
 cá	魚 (さかな)	Minna_Bai_06
 rau	野菜 (やさい)	Minna_Bai_06
-hoa quả	果物 (くだもの)	Minna_Bai_06
+hoa quả, trái cây	果物 (くだもの)	Minna_Bai_06
 nước	水 (みず)	Minna_Bai_06
-trà	お茶 (おちゃ)	Minna_Bai_06
-hồng trà	紅茶 (こうちゃ)	Minna_Bai_06
-sữa bò	牛乳 (ぎゅうにゅう)	Minna_Bai_06
+trà, trà xanh	お茶 (おちゃ)	Minna_Bai_06
+trà đen	紅茶 (こうちゃ)	Minna_Bai_06
+sữa bò (sữa; cũng nói ミルク)	牛乳 (ぎゅうにゅう)	Minna_Bai_06
 nước hoa quả	ジュース	Minna_Bai_06
 bia	ビール	Minna_Bai_06
-rượu	お酒 (おさけ)	Minna_Bai_06
+rượu, rượu gạo Nhật Bản	お酒 (おさけ)	Minna_Bai_06
 thuốc lá	たばこ	Minna_Bai_06
 thư	手紙 (てがみ)	Minna_Bai_06
 báo cáo	レポート	Minna_Bai_06
 ảnh	写真 (しゃしん)	Minna_Bai_06
-video	ビデオ	Minna_Bai_06
-cửa hàng	店 (みせ)	Minna_Bai_06
+băng video, đầu video	ビデオ	Minna_Bai_06
+cửa hàng, tiệm	店 (みせ)	Minna_Bai_06
 vườn	庭 (にわ)	Minna_Bai_06
-bài tập về nhà	宿題 (しゅくだい)	Minna_Bai_06
-quần vợt	テニス	Minna_Bai_06
-bóng đá	サッカー	Minna_Bai_06
-ngắm hoa anh đào	お花見 (おはなみ)	Minna_Bai_06
-cái gì	何 (なに)	Minna_Bai_06
-cùng nhau	一緒に (いっしょに)	Minna_Bai_06
+bài tập về nhà (～を します: làm bài tập về nhà)	宿題 (しゅくだい)	Minna_Bai_06
+quần vợt (～を します: đánh quần vợt)	テニス	Minna_Bai_06
+bóng đá (～を します: chơi bóng đá)	サッカー	Minna_Bai_06
+(việc) ngắm hoa anh đào (～を します: ngắm hoa anh đào)	お花見 (おはなみ)	Minna_Bai_06
+cái gì, gì	何 (なに)	Minna_Bai_06
+cùng, cùng nhau	一緒に (いっしょに)	Minna_Bai_06
 một chút	ちょっと	Minna_Bai_06
-luôn luôn	いつも	Minna_Bai_06
+luôn luôn, lúc nào cũng	いつも	Minna_Bai_06
 thỉnh thoảng	時々 (ときどき)	Minna_Bai_06
-sau đó	それから	Minna_Bai_06
-vâng	ええ	Minna_Bai_06
-hay đấy nhỉ	いいですね	Minna_Bai_06
-tôi hiểu rồi	分かりました (わかりました)	Minna_Bai_06
-có chuyện gì vậy?	何ですか (なんですか)	Minna_Bai_06
-hẹn mai gặp lại	じゃ、また明日 (じゃ、またあした)	Minna_Bai_06
+sau đó, tiếp theo	それから	Minna_Bai_06
+vâng/được	ええ	Minna_Bai_06
+được đấy nhỉ / hay quá	いいですね。	Minna_Bai_06
+tôi hiểu rồi / vâng ạ	わかりました。	Minna_Bai_06
+có gì đấy ạ? / cái gì vậy? / vâng có tôi	何ですか。 (なんですか。)	Minna_Bai_06
+hẹn gặp lại (ngày mai)	じゃ、また［あした］。	Minna_Bai_06
+Mexico	メキシコ	Minna_Bai_06
 cắt	切ります (きります)	Minna_Bai_07
 gửi	送ります (おくります)	Minna_Bai_07
 cho, tặng · N(người) に N を あげます	あげます	Minna_Bai_07
 nhận · N(người) に／から N を もらいます	もらいます	Minna_Bai_07
-cho mượn · N(người) に N を かします	貸します (かします)	Minna_Bai_07
-mượn · N(người) に／から N を かります	借ります (かります)	Minna_Bai_07
+cho mượn, cho vay · N(người) に N を かします	貸します (かします)	Minna_Bai_07
+mượn, vay · N(người) に／から N を かります	借ります (かります)	Minna_Bai_07
 dạy · N(người) に N を おしえます	教えます (おしえます)	Minna_Bai_07
-học (từ ai) · N(người) に N を ならいます	習います (ならいます)	Minna_Bai_07
-gọi (điện thoại) · N(người) に でんわを かけます	掛けます (かけます)	Minna_Bai_07
+học, tập · N(người) に N を ならいます	習います (ならいます)	Minna_Bai_07
+gọi (điện thoại) · N(người) に でんわを かけます	かけます	Minna_Bai_07
 tay	手 (て)	Minna_Bai_07
-đũa	箸 (はし)	Minna_Bai_07
+đũa	はし	Minna_Bai_07
 thìa	スプーン	Minna_Bai_07
 dao	ナイフ	Minna_Bai_07
 dĩa, nĩa	フォーク	Minna_Bai_07
 kéo	はさみ	Minna_Bai_07
-máy tính cá nhân	パソコン	Minna_Bai_07
-điện thoại di động	携帯 (けいたい)	Minna_Bai_07
-thư điện tử	メール	Minna_Bai_07
-thiệp chúc năm mới	年賀状 (ねんがじょう)	Minna_Bai_07
+máy vi tính cá nhân	パソコン	Minna_Bai_07
+điện thoại di động	ケータイ	Minna_Bai_07
+thư điện tử, email	メール	Minna_Bai_07
+thiệp mừng năm mới	年賀状 (ねんがじょう)	Minna_Bai_07
 cái đục lỗ	パンチ	Minna_Bai_07
 cái dập ghim	ホッチキス	Minna_Bai_07
 băng dính	セロテープ	Minna_Bai_07
-cục tẩy	消しゴム (けしゴム)	Minna_Bai_07
+cái tẩy, cục tẩy	消しゴム (けしゴム)	Minna_Bai_07
 giấy	紙 (かみ)	Minna_Bai_07
 hoa	花 (はな)	Minna_Bai_07
 áo sơ mi	シャツ	Minna_Bai_07
-quà tặng	プレゼント	Minna_Bai_07
-hành lý, đồ đạc	荷物 (にもつ)	Minna_Bai_07
+quà tặng, tặng phẩm	プレゼント	Minna_Bai_07
+đồ đạc, hành lý	荷物 (にもつ)	Minna_Bai_07
 tiền	お金 (おかね)	Minna_Bai_07
 vé	切符 (きっぷ)	Minna_Bai_07
 Giáng sinh	クリスマス	Minna_Bai_07
-bố (của mình)	父 (ちち)	Minna_Bai_07
-mẹ (của mình)	母 (はは)	Minna_Bai_07
-bố (người khác)	お父さん (おとうさん)	Minna_Bai_07
-mẹ (người khác)	お母さん (おかあさん)	Minna_Bai_07
-đã … rồi	もう	Minna_Bai_07
+bố (khi nói về bố mình)	父 (ちち)	Minna_Bai_07
+mẹ (khi nói về mẹ mình)	母 (はは)	Minna_Bai_07
+bố (bố người khác, hoặc gọi bố mình)	お父さん (おとうさん)	Minna_Bai_07
+mẹ (mẹ người khác, hoặc gọi mẹ mình)	お母さん (おかあさん)	Minna_Bai_07
+đã, rồi	もう	Minna_Bai_07
 chưa	まだ	Minna_Bai_07
-từ bây giờ	これから	Minna_Bai_07
-đẹp quá nhỉ	すてきですね	Minna_Bai_07
-chào mừng	いらっしゃい	Minna_Bai_07
-mời anh/chị vào nhà	どうぞお上がりください (どうぞおあがりください)	Minna_Bai_07
-xin phép	失礼します (しつれいします)	Minna_Bai_07
-anh/chị dùng … nhé?	いかがですか	Minna_Bai_07
-mời mọi người (trước khi ăn)	いただきます	Minna_Bai_07
-cảm ơn vì bữa ăn	ごちそうさまでした	Minna_Bai_07
+từ bây giờ, sau đây	これから	Minna_Bai_07
+(～) hay nhỉ / đẹp nhỉ	［～、］すてきですね。	Minna_Bai_07
+rất hoan nghênh anh/chị đã đến chơi	いらっしゃい。	Minna_Bai_07
+mời anh/chị vào	どうぞお上がりください。 (どうぞ おあがり ください。)	Minna_Bai_07
+xin phép tôi vào (khi bước vào nhà người khác)	失礼します。 (しつれいします。)	Minna_Bai_07
+anh/chị dùng ～ nhé? (khi mời ai cái gì)	［～は］いかがですか。	Minna_Bai_07
+mời anh/chị dùng (nói trước khi ăn uống)	いただきます。	Minna_Bai_07
+xin cảm ơn anh/chị đã đãi bữa ăn ngon (nói sau khi ăn)	ごちそうさま［でした］。	Minna_Bai_07
+Tây Ban Nha	スペイン	Minna_Bai_07
 đẹp trai (tính từ な)	ハンサム	Minna_Bai_08
-đẹp, sạch (tính từ な)	綺麗 (きれい)	Minna_Bai_08
+đẹp, sạch (tính từ な)	きれい	Minna_Bai_08
 yên tĩnh (tính từ な)	静か (しずか)	Minna_Bai_08
-náo nhiệt (tính từ な)	賑やか (にぎやか)	Minna_Bai_08
+náo nhiệt (tính từ な)	にぎやか	Minna_Bai_08
 nổi tiếng (tính từ な)	有名 (ゆうめい)	Minna_Bai_08
-tốt bụng, tử tế (tính từ な)	親切 (しんせつ)	Minna_Bai_08
-khoẻ (tính từ な)	元気 (げんき)	Minna_Bai_08
+tốt bụng, thân thiện (không dùng khi nói về người trong gia đình mình) (tính từ な)	親切 (しんせつ)	Minna_Bai_08
+khoẻ, khoẻ khoắn (tính từ な)	元気 (げんき)	Minna_Bai_08
 rảnh rỗi (tính từ な)	暇 (ひま)	Minna_Bai_08
 tiện lợi (tính từ な)	便利 (べんり)	Minna_Bai_08
-đẹp, tuyệt (tính từ な)	すてき	Minna_Bai_08
+đẹp, hay (tính từ な)	すてき	Minna_Bai_08
 to, lớn (tính từ い)	大きい (おおきい)	Minna_Bai_08
-nhỏ (tính từ い)	小さい (ちいさい)	Minna_Bai_08
+nhỏ, bé (tính từ い)	小さい (ちいさい)	Minna_Bai_08
 mới (tính từ い)	新しい (あたらしい)	Minna_Bai_08
-cũ (tính từ い)	古い (ふるい)	Minna_Bai_08
-tốt (tính từ い)	いい	Minna_Bai_08
-xấu, tồi (tính từ い)	悪い (わるい)	Minna_Bai_08
-nóng (thời tiết) (tính từ い)	暑い (あつい)	Minna_Bai_08
-nóng (đồ vật) (tính từ い)	熱い (あつい)	Minna_Bai_08
-lạnh (thời tiết) (tính từ い)	寒い (さむい)	Minna_Bai_08
-lạnh, buốt (đồ vật) (tính từ い)	冷たい (つめたい)	Minna_Bai_08
+cũ (không dùng khi nói về tuổi tác của người) (tính từ い)	古い (ふるい)	Minna_Bai_08
+tốt (cũng nói よい) (tính từ い)	いい	Minna_Bai_08
+xấu (tính từ い)	悪い (わるい)	Minna_Bai_08
+nóng (tính từ い)	暑い・熱い (あつい)	Minna_Bai_08
+lạnh, rét (thời tiết) (tính từ い)	寒い (さむい)	Minna_Bai_08
+lạnh, buốt (cảm giác) (tính từ い)	冷たい (つめたい)	Minna_Bai_08
 khó (tính từ い)	難しい (むずかしい)	Minna_Bai_08
 dễ (tính từ い)	易しい (やさしい)	Minna_Bai_08
-cao, đắt (tính từ い)	高い (たかい)	Minna_Bai_08
+đắt, cao (tính từ い)	高い (たかい)	Minna_Bai_08
 rẻ (tính từ い)	安い (やすい)	Minna_Bai_08
 thấp (tính từ い)	低い (ひくい)	Minna_Bai_08
-thú vị (tính từ い)	面白い (おもしろい)	Minna_Bai_08
-ngon (tính từ い)	美味しい (おいしい)	Minna_Bai_08
+thú vị, hay (tính từ い)	おもしろい	Minna_Bai_08
+ngon (tính từ い)	おいしい	Minna_Bai_08
 bận (tính từ い)	忙しい (いそがしい)	Minna_Bai_08
 vui (tính từ い)	楽しい (たのしい)	Minna_Bai_08
 trắng (tính từ い)	白い (しろい)	Minna_Bai_08
 đen (tính từ い)	黒い (くろい)	Minna_Bai_08
 đỏ (tính từ い)	赤い (あかい)	Minna_Bai_08
 xanh da trời (tính từ い)	青い (あおい)	Minna_Bai_08
-hoa anh đào	桜 (さくら)	Minna_Bai_08
+anh đào (hoa, cây)	桜 (さくら)	Minna_Bai_08
 núi	山 (やま)	Minna_Bai_08
-thị trấn, thành phố	町 (まち)	Minna_Bai_08
+thị trấn, thị xã, thành phố	町 (まち)	Minna_Bai_08
 đồ ăn	食べ物 (たべもの)	Minna_Bai_08
 nơi, chỗ	所 (ところ)	Minna_Bai_08
-ký túc xá	寮 (りょう)	Minna_Bai_08
+kí túc xá	寮 (りょう)	Minna_Bai_08
 nhà hàng	レストラン	Minna_Bai_08
-cuộc sống	生活 (せいかつ)	Minna_Bai_08
-công việc	仕事 (しごと)	Minna_Bai_08
+cuộc sống, sinh hoạt	生活 (せいかつ)	Minna_Bai_08
+việc, công việc (～を します: làm việc)	お仕事 (おしごと)	Minna_Bai_08
 thế nào	どう	Minna_Bai_08
 ～ như thế nào	どんな～	Minna_Bai_08
-rất	とても	Minna_Bai_08
-không … lắm	あまり	Minna_Bai_08
-và, thêm nữa	そして	Minna_Bai_08
-～ nhưng ～	～が、～	Minna_Bai_08
-anh/chị có khoẻ không?	お元気ですか (おげんきですか)	Minna_Bai_08
-để xem nào / đúng thế nhỉ	そうですね	Minna_Bai_08
-anh/chị dùng thêm cốc nữa nhé?	もう一杯いかがですか (もういっぱいいかがですか)	Minna_Bai_08
-không, đủ rồi ạ	いいえ、けっこうです	Minna_Bai_08
-sắp đến lúc tôi xin phép	そろそろ失礼します (そろそろしつれいします)	Minna_Bai_08
-lần sau lại đến chơi nhé	またいらっしゃってください	Minna_Bai_08
-hiểu · N が わかります (không dùng を)	分かります (わかります)	Minna_Bai_09
-có · N が あります	あります	Minna_Bai_09
+rất, lắm	とても	Minna_Bai_08
+không ～ lắm (dùng với thể phủ định)	あまり	Minna_Bai_08
+và, thêm nữa (nối hai câu)	そして	Minna_Bai_08
+～, nhưng ～	～が、～	Minna_Bai_08
+anh/chị có khoẻ không?	お元気ですか。 (おげんきですか。)	Minna_Bai_08
+thế à / để tôi xem (khi đang suy nghĩ câu trả lời)	そうですね。	Minna_Bai_08
+anh/chị dùng thêm một chén/ly (～) nữa nhé?	［～、］もう一杯いかがですか。 (［～、］もう いっぱい いかがですか。)	Minna_Bai_08
+không, đủ rồi ạ	［いいえ、］けっこうです。	Minna_Bai_08
+đã ～ rồi nhỉ	もう～です［ね］。	Minna_Bai_08
+sắp đến lúc tôi phải xin phép rồi / đã đến lúc tôi phải về	そろそろ失礼します。 (そろそろ しつれいします。)	Minna_Bai_08
+không có gì / không sao cả	いいえ。	Minna_Bai_08
+lần sau anh/chị lại đến chơi nhé	またいらっしゃってください。 (また いらっしゃって ください。)	Minna_Bai_08
+Thượng Hải	シャンハイ	Minna_Bai_08
+hiểu, nắm được · N が わかります (không dùng を)	分かります (わかります)	Minna_Bai_09
+có (sở hữu) · N が あります	あります	Minna_Bai_09
 thích (tính từ な)	好き (すき)	Minna_Bai_09
-ghét (tính từ な)	嫌い (きらい)	Minna_Bai_09
-giỏi (tính từ な)	上手 (じょうず)	Minna_Bai_09
+ghét, không thích (tính từ な)	嫌い (きらい)	Minna_Bai_09
+giỏi, khéo (tính từ な)	上手 (じょうず)	Minna_Bai_09
 kém (tính từ な)	下手 (へた)	Minna_Bai_09
 đồ uống	飲み物 (のみもの)	Minna_Bai_09
-món ăn, nấu ăn	料理 (りょうり)	Minna_Bai_09
-thể thao	スポーツ	Minna_Bai_09
-bóng chày	野球 (やきゅう)	Minna_Bai_09
-nhảy, khiêu vũ	ダンス	Minna_Bai_09
-du lịch	旅行 (りょこう)	Minna_Bai_09
+món ăn, việc nấu ăn (～を します: nấu ăn)	料理 (りょうり)	Minna_Bai_09
+thể thao (～を します: chơi thể thao)	スポーツ	Minna_Bai_09
+bóng chày (～を します: chơi bóng chày)	野球 (やきゅう)	Minna_Bai_09
+nhảy, khiêu vũ (～を します: nhảy, khiêu vũ)	ダンス	Minna_Bai_09
+du lịch, chuyến du lịch (～［を］します: đi du lịch)	旅行 (りょこう)	Minna_Bai_09
 âm nhạc	音楽 (おんがく)	Minna_Bai_09
 bài hát	歌 (うた)	Minna_Bai_09
 nhạc cổ điển	クラシック	Minna_Bai_09
 nhạc jazz	ジャズ	Minna_Bai_09
 buổi hoà nhạc	コンサート	Minna_Bai_09
 karaoke	カラオケ	Minna_Bai_09
-kịch Kabuki	歌舞伎 (かぶき)	Minna_Bai_09
-tranh	絵 (え)	Minna_Bai_09
+Kabuki (ca kịch truyền thống của Nhật)	歌舞伎 (かぶき)	Minna_Bai_09
+tranh, hội hoạ	絵 (え)	Minna_Bai_09
 chữ	字 (じ)	Minna_Bai_09
 chữ Hán	漢字 (かんじ)	Minna_Bai_09
 chữ Hiragana	ひらがな	Minna_Bai_09
 chữ Katakana	かたかな	Minna_Bai_09
-chữ La-tinh	ローマ字 (ローマじ)	Minna_Bai_09
-tiền lẻ	細かいお金 (こまかいおかね)	Minna_Bai_09
+chữ La Mã	ローマ字 (ローマじ)	Minna_Bai_09
+tiền lẻ	細かいお金 (こまかい おかね)	Minna_Bai_09
 vé	チケット	Minna_Bai_09
 thời gian	時間 (じかん)	Minna_Bai_09
-việc bận	用事 (ようじ)	Minna_Bai_09
-lời hẹn	約束 (やくそく)	Minna_Bai_09
-việc làm thêm	アルバイト	Minna_Bai_09
-chồng (người khác)	ご主人 (ごしゅじん)	Minna_Bai_09
-chồng (mình)	夫 (おっと)	Minna_Bai_09
-vợ (người khác)	奥さん (おくさん)	Minna_Bai_09
-vợ (mình)	妻 (つま)	Minna_Bai_09
-trẻ con, con cái	子供 (こども)	Minna_Bai_09
-rõ, nhiều, giỏi	よく	Minna_Bai_09
-đại khái	だいたい	Minna_Bai_09
+việc bận, công chuyện	用事 (ようじ)	Minna_Bai_09
+cuộc hẹn, lời hứa (～［を］します: hứa, hẹn)	約束 (やくそく)	Minna_Bai_09
+việc làm thêm (～を します: làm thêm)	アルバイト	Minna_Bai_09
+chồng (khi nói về chồng người khác)	ご主人 (ごしゅじん)	Minna_Bai_09
+chồng (khi nói về chồng mình)	夫／主人 (おっと／しゅじん)	Minna_Bai_09
+vợ (khi nói về vợ người khác)	奥さん (おくさん)	Minna_Bai_09
+vợ (khi nói về vợ mình)	妻／家内 (つま／かない)	Minna_Bai_09
+con cái	子ども (こども)	Minna_Bai_09
+tốt, rõ (chỉ mức độ)	よく	Minna_Bai_09
+đại khái, đại thể	だいたい	Minna_Bai_09
 nhiều	たくさん	Minna_Bai_09
-một chút	少し (すこし)	Minna_Bai_09
-hoàn toàn (không)	全然 (ぜんぜん)	Minna_Bai_09
-sớm, nhanh	早く (はやく)	Minna_Bai_09
+ít, một ít	少し (すこし)	Minna_Bai_09
+hoàn toàn ～ không (dùng với thể phủ định)	全然 (ぜんぜん)	Minna_Bai_09
+sớm, nhanh	早く・速く (はやく)	Minna_Bai_09
 vì ～	～から	Minna_Bai_09
 tại sao	どうして	Minna_Bai_09
-tiếc quá nhỉ	残念ですね (ざんねんですね)	Minna_Bai_09
-a-lô	もしもし	Minna_Bai_09
-cùng đi với tôi nhé?	一緒にいかがですか (いっしょにいかがですか)	Minna_Bai_09
-～ thì hơi … (từ chối khéo)	～はちょっと…	Minna_Bai_09
-không được à?	だめですか	Minna_Bai_09
-hẹn lần sau nhé	また今度お願いします (またこんどおねがいします)	Minna_Bai_09
-có (người, động vật) · N が います	います	Minna_Bai_10
-nhiều loại, đa dạng (tính từ な)	いろいろ	Minna_Bai_10
-người đàn ông	男の人 (おとこのひと)	Minna_Bai_10
-người phụ nữ	女の人 (おんなのひと)	Minna_Bai_10
-bé trai	男の子 (おとこのこ)	Minna_Bai_10
-bé gái	女の子 (おんなのこ)	Minna_Bai_10
-con chó	犬 (いぬ)	Minna_Bai_10
-con mèo	猫 (ねこ)	Minna_Bai_10
+hãy cho tôi mượn (nó)	貸してください。 (かして ください。)	Minna_Bai_09
+được chứ / được ạ	いいですよ。	Minna_Bai_09
+tôi xin lỗi (nhưng…) / đáng tiếc là…	残念です［が］ (ざんねんです［が］)	Minna_Bai_09
+A / ôi	ああ	Minna_Bai_09
+anh/chị cùng ～ với tôi không?	一緒にいかがですか。 (いっしょに いかがですか。)	Minna_Bai_09
+(～ thì) có lẽ không được rồi (từ chối khéo)	［～は］ちょっと……。	Minna_Bai_09
+không được à?	だめですか。	Minna_Bai_09
+hẹn anh/chị lần sau vậy (từ chối khéo)	また今度お願いします。 (また こんど おねがいします。)	Minna_Bai_09
+ở, có (tồn tại, dùng cho đồ vật) · N が あります	あります	Minna_Bai_10
+ở, có (tồn tại, dùng cho người và động vật) · N が います	います	Minna_Bai_10
+nhiều, đa dạng (tính từ な)	いろいろ	Minna_Bai_10
+người đàn ông	男の人 (おとこの ひと)	Minna_Bai_10
+người đàn bà	女の人 (おんなの ひと)	Minna_Bai_10
+cậu con trai	男の子 (おとこの こ)	Minna_Bai_10
+cô con gái	女の子 (おんなの こ)	Minna_Bai_10
+chó	犬 (いぬ)	Minna_Bai_10
+mèo	猫 (ねこ)	Minna_Bai_10
 gấu trúc	パンダ	Minna_Bai_10
-con voi	象 (ぞう)	Minna_Bai_10
+voi	象 (ぞう)	Minna_Bai_10
 cây, gỗ	木 (き)	Minna_Bai_10
-đồ vật	物 (もの)	Minna_Bai_10
+vật, đồ vật	物 (もの)	Minna_Bai_10
 pin	電池 (でんち)	Minna_Bai_10
-cái hộp	箱 (はこ)	Minna_Bai_10
+hộp	箱 (はこ)	Minna_Bai_10
 công tắc	スイッチ	Minna_Bai_10
 tủ lạnh	冷蔵庫 (れいぞうこ)	Minna_Bai_10
-cái bàn	テーブル	Minna_Bai_10
+bàn	テーブル	Minna_Bai_10
 giường	ベッド	Minna_Bai_10
-giá, kệ	棚 (たな)	Minna_Bai_10
+giá sách, kệ sách	棚 (たな)	Minna_Bai_10
 cửa	ドア	Minna_Bai_10
 cửa sổ	窓 (まど)	Minna_Bai_10
-hòm thư	ポスト	Minna_Bai_10
+hộp thư, hòm thư	ポスト	Minna_Bai_10
 toà nhà	ビル	Minna_Bai_10
-cửa hàng tiện lợi	コンビニ	Minna_Bai_10
+máy rút tiền tự động	ATM	Minna_Bai_10
+cửa hàng tiện lợi (mở 24/24)	コンビニ	Minna_Bai_10
 công viên	公園 (こうえん)	Minna_Bai_10
-quán cà phê	喫茶店 (きっさてん)	Minna_Bai_10
-cửa hàng ～	～屋 (～や)	Minna_Bai_10
-bến, điểm đón	乗り場 (のりば)	Minna_Bai_10
+quán giải khát, quán cà-phê	喫茶店 (きっさてん)	Minna_Bai_10
+hiệu ～, cửa hàng ～	～屋 (～や)	Minna_Bai_10
+điểm đón tắc-xi, tàu…	乗り場 (のりば)	Minna_Bai_10
 tỉnh	県 (けん)	Minna_Bai_10
 trên	上 (うえ)	Minna_Bai_10
 dưới	下 (した)	Minna_Bai_10
 trước	前 (まえ)	Minna_Bai_10
-sau	後ろ (うしろ)	Minna_Bai_10
-bên phải	右 (みぎ)	Minna_Bai_10
-bên trái	左 (ひだり)	Minna_Bai_10
-trong	中 (なか)	Minna_Bai_10
+sau	うしろ	Minna_Bai_10
+(bên) phải	右 (みぎ)	Minna_Bai_10
+(bên) trái	左 (ひだり)	Minna_Bai_10
+trong, giữa	中 (なか)	Minna_Bai_10
 ngoài	外 (そと)	Minna_Bai_10
 bên cạnh	隣 (となり)	Minna_Bai_10
 gần	近く (ちかく)	Minna_Bai_10
-ở giữa	間 (あいだ)	Minna_Bai_10
-～ và ～ v.v.	～や～など	Minna_Bai_10
-cảm ơn (xin lỗi đã làm phiền)	どうもすみません	Minna_Bai_10
+giữa, ở giữa	間 (あいだ)	Minna_Bai_10
+～ và ～, (v.v.)	～や～［など］	Minna_Bai_10
+cảm ơn	［どうも］すみません。	Minna_Bai_10
+nampla, nước mắm	ナンプラー	Minna_Bai_10
 góc, khu vực	コーナー	Minna_Bai_10
-dưới cùng	一番下 (いちばんした)	Minna_Bai_10
-có (con cái), ở (Nhật) · N(con cái…) が います	います	Minna_Bai_11
-mất, tốn (thời gian, tiền) · (thời gian／tiền) が かかります	かかります	Minna_Bai_11
-nghỉ (làm)	休みます (やすみます)	Minna_Bai_11
-một cái	一つ (ひとつ)	Minna_Bai_11
-hai cái	二つ (ふたつ)	Minna_Bai_11
-ba cái	三つ (みっつ)	Minna_Bai_11
-bốn cái	四つ (よっつ)	Minna_Bai_11
-năm cái	五つ (いつつ)	Minna_Bai_11
-sáu cái	六つ (むっつ)	Minna_Bai_11
-bảy cái	七つ (ななつ)	Minna_Bai_11
-tám cái	八つ (やっつ)	Minna_Bai_11
-chín cái	九つ (ここのつ)	Minna_Bai_11
-mười cái	十 (とお)	Minna_Bai_11
-bao nhiêu cái	いくつ	Minna_Bai_11
-một người	一人 (ひとり)	Minna_Bai_11
-hai người	二人 (ふたり)	Minna_Bai_11
-～ người	～人 (～にん)	Minna_Bai_11
-～ chiếc (máy móc, xe)	～台 (～だい)	Minna_Bai_11
-～ tờ, tấm (vật mỏng)	～枚 (～まい)	Minna_Bai_11
-～ lần	～回 (～かい)	Minna_Bai_11
+ở dưới cùng	いちばん下 (いちばん した)	Minna_Bai_10
+có (con) · こどもが います	います	Minna_Bai_11
+ở (Nhật) · N(nơi) に います	います	Minna_Bai_11
+mất, tốn (thời gian, tiền bạc)	かかります	Minna_Bai_11
+nghỉ (làm việc) · かいしゃを やすみます	休みます (やすみます)	Minna_Bai_11
+một cái (đếm đồ vật)	1つ (ひとつ)	Minna_Bai_11
+hai cái	2つ (ふたつ)	Minna_Bai_11
+ba cái	3つ (みっつ)	Minna_Bai_11
+bốn cái	4つ (よっつ)	Minna_Bai_11
+năm cái	5つ (いつつ)	Minna_Bai_11
+sáu cái	6つ (むっつ)	Minna_Bai_11
+bảy cái	7つ (ななつ)	Minna_Bai_11
+tám cái	8つ (やっつ)	Minna_Bai_11
+chín cái	9つ (ここのつ)	Minna_Bai_11
+mười cái	10 (とお)	Minna_Bai_11
+mấy cái, bao nhiêu cái	いくつ	Minna_Bai_11
+một người	1人 (ひとり)	Minna_Bai_11
+hai người	2人 (ふたり)	Minna_Bai_11
+－ người	－人 (－にん)	Minna_Bai_11
+－ cái, chiếc (đếm máy móc, xe cộ…)	－台 (－だい)	Minna_Bai_11
+－ tờ, tấm (đếm vật mỏng như giấy, tem…)	－枚 (－まい)	Minna_Bai_11
+－ lần	－回 (－かい)	Minna_Bai_11
 táo	りんご	Minna_Bai_11
 quýt	みかん	Minna_Bai_11
-bánh sandwich	サンドイッチ	Minna_Bai_11
-cơm cà ri	カレーライス	Minna_Bai_11
+bánh san-uých	サンドイッチ	Minna_Bai_11
+món (cơm) cà-ri	カレー［ライス］	Minna_Bai_11
 kem	アイスクリーム	Minna_Bai_11
 tem	切手 (きって)	Minna_Bai_11
 bưu thiếp	はがき	Minna_Bai_11
@@ -507,49 +536,49 @@ phong bì	封筒 (ふうとう)	Minna_Bai_11
 bố mẹ	両親 (りょうしん)	Minna_Bai_11
 anh chị em	兄弟 (きょうだい)	Minna_Bai_11
 anh trai (mình)	兄 (あに)	Minna_Bai_11
-anh trai (người khác)	お兄さん (おにいさん)	Minna_Bai_11
+anh trai (của người khác)	お兄さん (おにいさん)	Minna_Bai_11
 chị gái (mình)	姉 (あね)	Minna_Bai_11
-chị gái (người khác)	お姉さん (おねえさん)	Minna_Bai_11
+chị gái (của người khác)	お姉さん (おねえさん)	Minna_Bai_11
 em trai (mình)	弟 (おとうと)	Minna_Bai_11
-em trai (người khác)	弟さん (おとうとさん)	Minna_Bai_11
+em trai (của người khác)	弟さん (おとうとさん)	Minna_Bai_11
 em gái (mình)	妹 (いもうと)	Minna_Bai_11
-em gái (người khác)	妹さん (いもうとさん)	Minna_Bai_11
+em gái (của người khác)	妹さん (いもうとさん)	Minna_Bai_11
 nước ngoài	外国 (がいこく)	Minna_Bai_11
-du học sinh	留学生 (りゅうがくせい)	Minna_Bai_11
+lưu học sinh, sinh viên người nước ngoài	留学生 (りゅうがくせい)	Minna_Bai_11
 lớp học	クラス	Minna_Bai_11
-～ tiếng đồng hồ	～時間 (～じかん)	Minna_Bai_11
-～ tuần	～週間 (～しゅうかん)	Minna_Bai_11
-～ tháng	～か月 (～かげつ)	Minna_Bai_11
-～ năm	～年 (～ねん)	Minna_Bai_11
+－ tiếng	－時間 (－じかん)	Minna_Bai_11
+－ tuần	－週間 (－しゅうかん)	Minna_Bai_11
+－ tháng	－か月 (－かげつ)	Minna_Bai_11
+－ năm	－年 (－ねん)	Minna_Bai_11
 khoảng ～	～ぐらい	Minna_Bai_11
 bao lâu	どのくらい	Minna_Bai_11
 tổng cộng	全部で (ぜんぶで)	Minna_Bai_11
-mọi người, tất cả	みんな	Minna_Bai_11
+tất cả	みんな	Minna_Bai_11
 chỉ ～	～だけ	Minna_Bai_11
-tôi đã hiểu (lịch sự)	かしこまりました	Minna_Bai_11
-trời đẹp nhỉ	いい天気ですね (いいてんきですね)	Minna_Bai_11
-anh/chị đi ra ngoài à?	お出かけですか (おでかけですか)	Minna_Bai_11
-tôi đi ～ một chút	ちょっと～まで	Minna_Bai_11
-anh/chị đi nhé	行ってらっしゃい (いってらっしゃい)	Minna_Bai_11
-tôi đi đây	行ってきます (いってきます)	Minna_Bai_11
-gửi đường biển	船便 (ふなびん)	Minna_Bai_11
-gửi đường hàng không	航空便 (こうくうびん)	Minna_Bai_11
-làm ơn, nhờ anh/chị	お願いします (おねがいします)	Minna_Bai_11
+tôi đã rõ rồi ạ (thưa ông/bà)	かしこまりました。	Minna_Bai_11
+trời đẹp nhỉ	いい［お］天気ですね。 (いい［お］てんきですね。)	Minna_Bai_11
+anh/chị đi ra ngoài đấy à?	お出かけですか。 (おでかけですか。)	Minna_Bai_11
+tôi đi ～ một chút	ちょっと～まで。	Minna_Bai_11
+anh/chị đi nhé	行ってらっしゃい。 (いってらっしゃい。)	Minna_Bai_11
+tôi đi đây	行ってきます。 (いって きます。)	Minna_Bai_11
+(gửi) bằng đường biển	船便 (ふなびん)	Minna_Bai_11
+(gửi) bằng đường hàng không (cũng nói エアメール)	航空便 (こうくうびん)	Minna_Bai_11
+nhờ anh/chị	お願いします。 (おねがいします。)	Minna_Bai_11
+Úc	オーストラリア	Minna_Bai_11
 đơn giản, dễ (tính từ な)	簡単 (かんたん)	Minna_Bai_12
 gần (tính từ い)	近い (ちかい)	Minna_Bai_12
 xa (tính từ い)	遠い (とおい)	Minna_Bai_12
-nhanh (tính từ い)	速い (はやい)	Minna_Bai_12
-sớm (tính từ い)	早い (はやい)	Minna_Bai_12
+nhanh, sớm (tính từ い)	速い・早い (はやい)	Minna_Bai_12
 chậm, muộn (tính từ い)	遅い (おそい)	Minna_Bai_12
-nhiều (tính từ い)	多い (おおい)	Minna_Bai_12
-ít (tính từ い)	少ない (すくない)	Minna_Bai_12
-ấm (thời tiết) (tính từ い)	暖かい (あたたかい)	Minna_Bai_12
-ấm (đồ vật) (tính từ い)	温かい (あたたかい)	Minna_Bai_12
+nhiều (người) (tính từ い)	多い (おおい)	Minna_Bai_12
+ít (người) (tính từ い)	少ない (すくない)	Minna_Bai_12
+ấm (tính từ い)	暖かい・温かい (あたたかい)	Minna_Bai_12
 mát (tính từ い)	涼しい (すずしい)	Minna_Bai_12
 ngọt (tính từ い)	甘い (あまい)	Minna_Bai_12
 cay (tính từ い)	辛い (からい)	Minna_Bai_12
 nặng (tính từ い)	重い (おもい)	Minna_Bai_12
 nhẹ (tính từ い)	軽い (かるい)	Minna_Bai_12
+thích, chọn, dùng (cà phê) · コーヒーが いいです	いい	Minna_Bai_12
 mùa	季節 (きせつ)	Minna_Bai_12
 mùa xuân	春 (はる)	Minna_Bai_12
 mùa hè	夏 (なつ)	Minna_Bai_12
@@ -558,85 +587,88 @@ mùa đông	冬 (ふゆ)	Minna_Bai_12
 thời tiết	天気 (てんき)	Minna_Bai_12
 mưa	雨 (あめ)	Minna_Bai_12
 tuyết	雪 (ゆき)	Minna_Bai_12
-trời nhiều mây	曇り (くもり)	Minna_Bai_12
+có mây	曇り (くもり)	Minna_Bai_12
 khách sạn	ホテル	Minna_Bai_12
 sân bay	空港 (くうこう)	Minna_Bai_12
-biển	海 (うみ)	Minna_Bai_12
+biển, đại dương	海 (うみ)	Minna_Bai_12
 thế giới	世界 (せかい)	Minna_Bai_12
-bữa tiệc	パーティー	Minna_Bai_12
+tiệc (～を します: tổ chức tiệc, mở tiệc)	パーティー	Minna_Bai_12
 lễ hội	お祭り (おまつり)	Minna_Bai_12
-món lẩu sukiyaki	すき焼き (すきやき)	Minna_Bai_12
-gỏi cá sống	刺身 (さしみ)	Minna_Bai_12
-sushi	すし	Minna_Bai_12
-món tempura	天ぷら (てんぷら)	Minna_Bai_12
-thịt lợn	豚肉 (ぶたにく)	Minna_Bai_12
-thịt gà	鶏肉 (とりにく)	Minna_Bai_12
+Sukiyaki (món lẩu thịt bò, rau)	すき焼き (すきやき)	Minna_Bai_12
+Sashimi (món gỏi cá sống)	刺身 (さしみ)	Minna_Bai_12
+Sushi	おすし	Minna_Bai_12
+Tempura (hải sản và rau chiên tẩm bột)	てんぷら	Minna_Bai_12
+thịt heo, thịt lợn	豚肉 (ぶたにく)	Minna_Bai_12
+thịt gà	とり肉 (とりにく)	Minna_Bai_12
 thịt bò	牛肉 (ぎゅうにく)	Minna_Bai_12
 chanh	レモン	Minna_Bai_12
-nghệ thuật cắm hoa	生け花 (いけばな)	Minna_Bai_12
-lá đỏ (mùa thu)	紅葉 (もみじ)	Minna_Bai_12
-cái nào (giữa hai thứ)	どちら	Minna_Bai_12
+nghệ thuật cắm hoa (～を します: cắm hoa)	生け花 (いけばな)	Minna_Bai_12
+cây lá đỏ, lá đỏ	紅葉 (もみじ)	Minna_Bai_12
+cái nào (trong hai cái)	どちら	Minna_Bai_12
 cả hai	どちらも	Minna_Bai_12
-nhất	一番 (いちばん)	Minna_Bai_12
-hơn hẳn	ずっと	Minna_Bai_12
+nhất	いちばん	Minna_Bai_12
+(hơn) hẳn, suốt	ずっと	Minna_Bai_12
 lần đầu tiên	初めて (はじめて)	Minna_Bai_12
-tôi đã về	ただいま	Minna_Bai_12
-anh/chị đã về đấy à	お帰りなさい (おかえりなさい)	Minna_Bai_12
-đông người quá nhỉ	すごい人ですね (すごいひとですね)	Minna_Bai_12
-mệt rồi	疲れました (つかれました)	Minna_Bai_12
+tôi đã về đây (khi về đến nhà)	ただいま。	Minna_Bai_12
+anh/chị đã về đấy à	お帰りなさい。 (おかえりなさい。)	Minna_Bai_12
+ôi, (người) đông quá nhỉ!	わあ、すごい人ですね。 (わあ、すごい ひとですね。)	Minna_Bai_12
+tôi mệt rồi	疲れました。 (つかれました。)	Minna_Bai_12
+Hồng Kông	ホンコン	Minna_Bai_12
+Singapore	シンガポール	Minna_Bai_12
 chơi	遊びます (あそびます)	Minna_Bai_13
 bơi	泳ぎます (およぎます)	Minna_Bai_13
 đón	迎えます (むかえます)	Minna_Bai_13
-mệt	疲れます (つかれます)	Minna_Bai_13
-kết hôn · N(người) と けっこんします	結婚します (けっこんします)	Minna_Bai_13
-mua sắm	買い物します (かいものします)	Minna_Bai_13
-dùng bữa	食事します (しょくじします)	Minna_Bai_13
-đi dạo	散歩します (さんぽします)	Minna_Bai_13
-vất vả (tính từ な)	大変 (たいへん)	Minna_Bai_13
+mệt (trạng thái đã mệt thì dùng つかれました)	疲れます (つかれます)	Minna_Bai_13
+kết hôn, lập gia đình, cưới · N(người) と けっこんします	結婚します (けっこんします)	Minna_Bai_13
+mua sắm, mua hàng	買い物します (かいものします)	Minna_Bai_13
+ăn cơm, dùng bữa	食事します (しょくじします)	Minna_Bai_13
+đi dạo (ở công viên) · こうえんを さんぽします	散歩します (さんぽします)	Minna_Bai_13
+vất vả, khó khăn, khổ (tính từ な)	大変 (たいへん)	Minna_Bai_13
 muốn có (tính từ い)	欲しい (ほしい)	Minna_Bai_13
 rộng (tính từ い)	広い (ひろい)	Minna_Bai_13
 chật, hẹp (tính từ い)	狭い (せまい)	Minna_Bai_13
 bể bơi	プール	Minna_Bai_13
 sông	川 (かわ)	Minna_Bai_13
 mỹ thuật	美術 (びじゅつ)	Minna_Bai_13
-câu cá	釣り (つり)	Minna_Bai_13
-trượt tuyết	スキー	Minna_Bai_13
+việc câu cá (～を します: câu cá)	釣り (つり)	Minna_Bai_13
+việc trượt tuyết (～を します: trượt tuyết)	スキー	Minna_Bai_13
 cuối tuần	週末 (しゅうまつ)	Minna_Bai_13
 Tết	お正月 (おしょうがつ)	Minna_Bai_13
-khoảng (thời điểm)	～ごろ	Minna_Bai_13
+khoảng ～ (dùng cho thời gian)	～ごろ	Minna_Bai_13
 cái gì đó	何か (なにか)	Minna_Bai_13
-đâu đó	どこか	Minna_Bai_13
-khát nước	喉が渇きます (のどがかわきます)	Minna_Bai_13
-đói bụng	お腹がすきます (おなかがすきます)	Minna_Bai_13
-làm vậy đi	そうしましょう	Minna_Bai_13
-quý khách gọi món gì ạ?	ご注文は？ (ごちゅうもんは？)	Minna_Bai_13
-suất cơm	定食 (ていしょく)	Minna_Bai_13
-cơm thịt bò	牛丼 (ぎゅうどん)	Minna_Bai_13
-xin vui lòng đợi một chút	少々お待ちください (しょうしょうおまちください)	Minna_Bai_13
-riêng (thanh toán riêng)	別々に (べつべつに)	Minna_Bai_13
-bật (đèn, điều hoà)	つけます	Minna_Bai_14
+đâu đó, chỗ nào đó	どこか	Minna_Bai_13
+khát (đang khát thì dùng のどが かわきました)	のどが渇きます (のどが かわきます)	Minna_Bai_13
+đói (đang đói thì dùng おなかが すきました)	おなかがすきます (おなかが すきます)	Minna_Bai_13
+nhất trí / hãy làm vậy đi	そうしましょう。 (そう しましょう。)	Minna_Bai_13
+anh/chị dùng món gì ạ?	ご注文は？ (ごちゅうもんは？)	Minna_Bai_13
+cơm suất, cơm phần	定食 (ていしょく)	Minna_Bai_13
+món cơm với thịt bò ở trên	牛どん (ぎゅうどん)	Minna_Bai_13
+xin anh/chị vui lòng đợi (một chút)	［少々］お待ちください。 (［しょうしょう］おまち ください。)	Minna_Bai_13
+(cách nói lịch sự của です)	～でございます。	Minna_Bai_13
+riêng, riêng ra	別々に (べつべつに)	Minna_Bai_13
+bật	つけます	Minna_Bai_14
 tắt	消します (けします)	Minna_Bai_14
 mở	開けます (あけます)	Minna_Bai_14
-đóng	閉めます (しめます)	Minna_Bai_14
-vội	急ぎます (いそぎます)	Minna_Bai_14
-đợi	待ちます (まちます)	Minna_Bai_14
-cầm, mang	持ちます (もちます)	Minna_Bai_14
-lấy	取ります (とります)	Minna_Bai_14
-giúp đỡ	手伝います (てつだいます)	Minna_Bai_14
+đóng (cửa, cửa sổ)	閉めます (しめます)	Minna_Bai_14
+vội, gấp	急ぎます (いそぎます)	Minna_Bai_14
+đợi, chờ	待ちます (まちます)	Minna_Bai_14
+mang, cầm	持ちます (もちます)	Minna_Bai_14
+lấy, chuyền	取ります (とります)	Minna_Bai_14
+giúp (làm việc gì)	手伝います (てつだいます)	Minna_Bai_14
 gọi	呼びます (よびます)	Minna_Bai_14
-nói chuyện	話します (はなします)	Minna_Bai_14
-sử dụng	使います (つかいます)	Minna_Bai_14
-dừng, đỗ (xe)	止めます (とめます)	Minna_Bai_14
-cho xem	見せます (みせます)	Minna_Bai_14
-cho biết (địa chỉ)	教えます (おしえます)	Minna_Bai_14
+nói, nói chuyện	話します (はなします)	Minna_Bai_14
+dùng, sử dụng	使います (つかいます)	Minna_Bai_14
+dừng, đỗ	止めます (とめます)	Minna_Bai_14
+cho xem, trình	見せます (みせます)	Minna_Bai_14
+nói, cho biết (địa chỉ) · じゅうしょを おしえます	教えます (おしえます)	Minna_Bai_14
 ngồi · N に すわります	座ります (すわります)	Minna_Bai_14
 đứng	立ちます (たちます)	Minna_Bai_14
-vào (quán) · N(nơi) に はいります	入ります (はいります)	Minna_Bai_14
-ra khỏi (quán) · N(nơi) を でます	出ます (でます)	Minna_Bai_14
-(mưa) rơi · あめ／ゆき が ふります	降ります (ふります)	Minna_Bai_14
-photo	コピーします	Minna_Bai_14
-đèn điện	電気 (でんき)	Minna_Bai_14
-điều hoà	エアコン	Minna_Bai_14
+vào (quán giải khát) · N(nơi) に はいります	入ります (はいります)	Minna_Bai_14
+ra, ra khỏi (quán giải khát) · N(nơi) を でます	出ます (でます)	Minna_Bai_14
+mưa · あめが ふります	降ります (ふります)	Minna_Bai_14
+copy, phô-tô	コピーします	Minna_Bai_14
+điện, đèn điện	電気 (でんき)	Minna_Bai_14
+máy điều hoà (nhiệt độ)	エアコン	Minna_Bai_14
 hộ chiếu	パスポート	Minna_Bai_14
 tên	名前 (なまえ)	Minna_Bai_14
 địa chỉ	住所 (じゅうしょ)	Minna_Bai_14
@@ -648,311 +680,327 @@ câu trả lời	答え (こたえ)	Minna_Bai_14
 cách đọc	読み方 (よみかた)	Minna_Bai_14
 cách ～	～方 (～かた)	Minna_Bai_14
 thẳng	まっすぐ	Minna_Bai_14
-chậm rãi, thong thả	ゆっくり	Minna_Bai_14
-ngay lập tức	すぐ	Minna_Bai_14
+chậm, thong thả, thoải mái	ゆっくり	Minna_Bai_14
+ngay, lập tức	すぐ	Minna_Bai_14
 lại	また	Minna_Bai_14
-sau	後で (あとで)	Minna_Bai_14
-thêm một chút nữa	もう少し (もうすこし)	Minna_Bai_14
+sau	あとで	Minna_Bai_14
+thêm một chút nữa	もう少し (もう すこし)	Minna_Bai_14
 thêm ～	もう～	Minna_Bai_14
-nào	さあ	Minna_Bai_14
-ơ? (ngạc nhiên)	あれ？	Minna_Bai_14
-đến đèn giao thông rẽ phải	信号を右へ曲がってください (しんごうをみぎへまがってください)	Minna_Bai_14
-tôi trả bằng cái này	これでお願いします (これでおねがいします)	Minna_Bai_14
-tiền thừa	お釣り (おつり)	Minna_Bai_14
+thôi / nào (thúc giục, khuyến khích)	さあ	Minna_Bai_14
+ô! (khi thấy gì lạ, bất ngờ)	あれ？	Minna_Bai_14
+anh/chị hãy rẽ phải ở chỗ đèn tín hiệu	信号を右へ曲がってください。 (しんごうを みぎへ まがって ください。)	Minna_Bai_14
+gửi anh tiền này	これでお願いします。 (これで おねがいします。)	Minna_Bai_14
+tiền thừa, tiền thối lại	お釣り (おつり)	Minna_Bai_14
 đặt, để · N(nơi) に N を おきます	置きます (おきます)	Minna_Bai_15
-làm, chế tạo	作ります (つくります)	Minna_Bai_15
+làm, chế tạo, sản xuất (cũng viết 造ります)	作ります (つくります)	Minna_Bai_15
 bán	売ります (うります)	Minna_Bai_15
 biết · N を しって います	知ります (しります)	Minna_Bai_15
-sống, cư trú · N(nơi) に すんで います	住みます (すみます)	Minna_Bai_15
+sống, ở · N(nơi) に すんで います	住みます (すみます)	Minna_Bai_15
 nghiên cứu	研究します (けんきゅうします)	Minna_Bai_15
-tài liệu	資料 (しりょう)	Minna_Bai_15
-catalogue	カタログ	Minna_Bai_15
-bảng giờ tàu chạy	時刻表 (じこくひょう)	Minna_Bai_15
+tài liệu, tư liệu	資料 (しりょう)	Minna_Bai_15
+ca-ta-lô	カタログ	Minna_Bai_15
+bảng giờ chạy tàu	時刻表 (じこくひょう)	Minna_Bai_15
 quần áo	服 (ふく)	Minna_Bai_15
 sản phẩm	製品 (せいひん)	Minna_Bai_15
 phần mềm	ソフト	Minna_Bai_15
-từ điển điện tử	電子辞書 (でんしじしょ)	Minna_Bai_15
+kim từ điển	電子辞書 (でんしじしょ)	Minna_Bai_15
 kinh tế	経済 (けいざい)	Minna_Bai_15
 toà thị chính	市役所 (しやくしょ)	Minna_Bai_15
-trường cấp 3	高校 (こうこう)	Minna_Bai_15
+trường trung học phổ thông, trường cấp 3	高校 (こうこう)	Minna_Bai_15
 nha sĩ	歯医者 (はいしゃ)	Minna_Bai_15
 độc thân	独身 (どくしん)	Minna_Bai_15
-nhớ lại	思い出します (おもいだします)	Minna_Bai_15
-có, ở (kính ngữ của います)	いらっしゃいます	Minna_Bai_15
-lên (tàu, xe) · N(xe, tàu) に のります (không dùng を)	乗ります (のります)	Minna_Bai_16
-xuống (tàu, xe) · N(xe, tàu) を おります	降ります (おります)	Minna_Bai_16
-chuyển (tàu, xe) · N に のりかえます	乗り換えます (のりかえます)	Minna_Bai_16
-tắm (vòi sen)	浴びます (あびます)	Minna_Bai_16
-cho vào · N に N を いれます	入れます (いれます)	Minna_Bai_16
-lấy ra, gửi, nộp	出します (だします)	Minna_Bai_16
-rút (tiền)	下ろします (おろします)	Minna_Bai_16
+xin lỗi	すみません	Minna_Bai_15
+các anh chị, các ông bà, các bạn, quý vị	皆さん (みなさん)	Minna_Bai_15
+nhớ lại, hồi tưởng lại	思い出します (おもいだします)	Minna_Bai_15
+(kính ngữ của います)	いらっしゃいます	Minna_Bai_15
+đi, lên (tàu) · N(xe, tàu) に のります (không dùng を)	乗ります (のります)	Minna_Bai_16
+xuống (tàu) · N(xe, tàu) を おります	降ります (おります)	Minna_Bai_16
+chuyển, đổi (tàu) · N に のりかえます	乗り換えます (のりかえます)	Minna_Bai_16
+tắm (vòi hoa sen) · シャワーを あびます	浴びます (あびます)	Minna_Bai_16
+cho vào, bỏ vào · N に N を いれます	入れます (いれます)	Minna_Bai_16
+lấy ra, đưa ra, gửi	出します (だします)	Minna_Bai_16
+rút (tiền) · おかねを おろします	下ろします (おろします)	Minna_Bai_16
 vào (đại học) · N(trường) に はいります	入ります (はいります)	Minna_Bai_16
-tốt nghiệp (đại học) · N(trường) を でます	出ます (でます)	Minna_Bai_16
-ấn, đẩy	押します (おします)	Minna_Bai_16
+ra, tốt nghiệp (đại học) · N(trường) を でます	出ます (でます)	Minna_Bai_16
+bấm, ấn	押します (おします)	Minna_Bai_16
+uống (bia, rượu)	飲みます (のみます)	Minna_Bai_16
 bắt đầu	始めます (はじめます)	Minna_Bai_16
-tham quan học tập	見学します (けんがくします)	Minna_Bai_16
+tham quan kiến tập	見学します (けんがくします)	Minna_Bai_16
 gọi điện thoại · N(người) に でんわします	電話します (でんわします)	Minna_Bai_16
 trẻ (tính từ い)	若い (わかい)	Minna_Bai_16
 dài (tính từ い)	長い (ながい)	Minna_Bai_16
 ngắn (tính từ い)	短い (みじかい)	Minna_Bai_16
 sáng (tính từ い)	明るい (あかるい)	Minna_Bai_16
 tối (tính từ い)	暗い (くらい)	Minna_Bai_16
-cơ thể	体 (からだ)	Minna_Bai_16
+người, cơ thể	体 (からだ)	Minna_Bai_16
 đầu	頭 (あたま)	Minna_Bai_16
 tóc	髪 (かみ)	Minna_Bai_16
-khuôn mặt	顔 (かお)	Minna_Bai_16
+mặt	顔 (かお)	Minna_Bai_16
 mắt	目 (め)	Minna_Bai_16
 tai	耳 (みみ)	Minna_Bai_16
 mũi	鼻 (はな)	Minna_Bai_16
 miệng	口 (くち)	Minna_Bai_16
 răng	歯 (は)	Minna_Bai_16
-bụng	お腹 (おなか)	Minna_Bai_16
+bụng	おなか	Minna_Bai_16
 chân	足 (あし)	Minna_Bai_16
-chiều cao (người)	背 (せ)	Minna_Bai_16
+chiều cao (cơ thể)	背 (せ)	Minna_Bai_16
 dịch vụ	サービス	Minna_Bai_16
-chạy bộ	ジョギング	Minna_Bai_16
+việc chạy bộ (～を します: chạy bộ)	ジョギング	Minna_Bai_16
 vòi hoa sen	シャワー	Minna_Bai_16
-màu xanh lá, cây xanh	緑 (みどり)	Minna_Bai_16
+màu xanh lá cây, cây xanh	緑 (みどり)	Minna_Bai_16
 chùa	お寺 (おてら)	Minna_Bai_16
-đền thờ Thần đạo	神社 (じんじゃ)	Minna_Bai_16
-số ～	～番 (～ばん)	Minna_Bai_16
-bằng cách nào	どうやって	Minna_Bai_16
-～ nào	どの～	Minna_Bai_16
-cái nào (từ 3 thứ trở lên)	どれ	Minna_Bai_16
-giỏi quá nhỉ	すごいですね	Minna_Bai_16
-vẫn còn kém lắm	まだまだです	Minna_Bai_16
-trước hết	まず	Minna_Bai_16
-tiếp theo	次に (つぎに)	Minna_Bai_16
-thẻ rút tiền	キャッシュカード	Minna_Bai_16
-mã PIN	暗証番号 (あんしょうばんごう)	Minna_Bai_16
-số tiền	金額 (きんがく)	Minna_Bai_16
-xác nhận	確認 (かくにん)	Minna_Bai_16
-nút bấm	ボタン	Minna_Bai_16
+đền thờ đạo Thần	神社 (じんじゃ)	Minna_Bai_16
+số －	－番 (－ばん)	Minna_Bai_16
+làm thế nào ～	どうやって	Minna_Bai_16
+～ nào (từ ba thứ trở lên)	どの～	Minna_Bai_16
+cái nào (từ ba cái trở lên)	どれ	Minna_Bai_16
+thật là tuyệt vời! / kinh quá nhỉ!	すごいですね。	Minna_Bai_16
+(không), tôi còn phải cố gắng nhiều lắm (khiêm nhường khi được khen)	［いいえ、］まだまだです。	Minna_Bai_16
+anh/chị rút tiền ạ?	お引き出しですか。 (おひきだしですか。)	Minna_Bai_16
+trước hết, đầu tiên	まず	Minna_Bai_16
+tiếp theo, sau đó	次に (つぎに)	Minna_Bai_16
+thẻ rút tiền mặt, thẻ ATM	キャッシュカード	Minna_Bai_16
+mã số bí mật (mật khẩu)	暗証番号 (あんしょうばんごう)	Minna_Bai_16
+số tiền, khoản tiền	金額 (きんがく)	Minna_Bai_16
+sự xác nhận, sự kiểm tra lại (～します: xác nhận)	確認 (かくにん)	Minna_Bai_16
+nút	ボタン	Minna_Bai_16
+Công ty Đường sắt Nhật Bản	JR	Minna_Bai_16
 nhớ	覚えます (おぼえます)	Minna_Bai_17
 quên	忘れます (わすれます)	Minna_Bai_17
-làm mất	なくします	Minna_Bai_17
+làm mất, đánh mất	なくします	Minna_Bai_17
 trả tiền	払います (はらいます)	Minna_Bai_17
 trả lại	返します (かえします)	Minna_Bai_17
 ra ngoài	出かけます (でかけます)	Minna_Bai_17
-cởi (quần áo, giày)	脱ぎます (ぬぎます)	Minna_Bai_17
-mang đi	持って行きます (もっていきます)	Minna_Bai_17
-mang đến	持って来ます (もってきます)	Minna_Bai_17
+cởi (quần áo, giày…)	脱ぎます (ぬぎます)	Minna_Bai_17
+mang đi, mang theo	持って行きます (もって いきます)	Minna_Bai_17
+mang đến	持って来ます (もって きます)	Minna_Bai_17
 lo lắng	心配します (しんぱいします)	Minna_Bai_17
 làm thêm giờ	残業します (ざんぎょうします)	Minna_Bai_17
 đi công tác · N(nơi) へ／に しゅっちょうします	出張します (しゅっちょうします)	Minna_Bai_17
-uống (thuốc)	飲みます (のみます)	Minna_Bai_17
-tắm (bồn) · おふろに はいります	入ります (はいります)	Minna_Bai_17
-quan trọng (tính từ な)	大切 (たいせつ)	Minna_Bai_17
-không sao (tính từ な)	大丈夫 (だいじょうぶ)	Minna_Bai_17
+uống (thuốc) · くすりを のみます	飲みます (のみます)	Minna_Bai_17
+tắm bồn · おふろに はいります	入ります (はいります)	Minna_Bai_17
+quan trọng, quý giá (tính từ な)	大切 (たいせつ)	Minna_Bai_17
+không sao, không có vấn đề gì (tính từ な)	大丈夫 (だいじょうぶ)	Minna_Bai_17
 nguy hiểm (tính từ い)	危ない (あぶない)	Minna_Bai_17
 cấm hút thuốc	禁煙 (きんえん)	Minna_Bai_17
-thẻ bảo hiểm	保険証 (ほけんしょう)	Minna_Bai_17
+thẻ bảo hiểm (y tế)	［健康］保険証 (［けんこう］ほけんしょう)	Minna_Bai_17
 sốt	熱 (ねつ)	Minna_Bai_17
-bệnh	病気 (びょうき)	Minna_Bai_17
+ốm, bệnh	病気 (びょうき)	Minna_Bai_17
 thuốc	薬 (くすり)	Minna_Bai_17
-bồn tắm	お風呂 (おふろ)	Minna_Bai_17
+bồn tắm	おふろ	Minna_Bai_17
 áo khoác	上着 (うわぎ)	Minna_Bai_17
-đồ lót	下着 (したぎ)	Minna_Bai_17
-2, 3 ngày	2、3日 (に、さんにち)	Minna_Bai_17
-trước ～ (hạn chót)	～までに	Minna_Bai_17
-vì vậy	ですから	Minna_Bai_17
-anh/chị bị sao vậy?	どうしましたか	Minna_Bai_17
-họng	喉 (のど)	Minna_Bai_17
-đau (tính từ い)	痛い (いたい)	Minna_Bai_17
-cảm	風邪 (かぜ)	Minna_Bai_17
-anh/chị giữ gìn sức khoẻ nhé	お大事に (おだいじに)	Minna_Bai_17
+quần áo lót	下着 (したぎ)	Minna_Bai_17
+2, 3 ngày / vài ngày	2、3日 (に、さんにち)	Minna_Bai_17
+2, 3 ～ / vài ～ (～ là hậu tố đếm)	2、3～ (に、さん～)	Minna_Bai_17
+trước ～, cho đến trước ～ (giới hạn thời gian)	～までに	Minna_Bai_17
+vì thế, vì vậy, do đó	ですから	Minna_Bai_17
+có vấn đề gì? / anh/chị bị làm sao? (bác sĩ hỏi bệnh nhân)	どうしましたか。 (どう しましたか。)	Minna_Bai_17
+họng	のど	Minna_Bai_17
+tôi bị đau (～)	［～が］痛いです。 (［～が］いたいです。)	Minna_Bai_17
+cảm, cúm	かぜ	Minna_Bai_17
+và, sau đó	それから	Minna_Bai_17
+anh/chị nhớ giữ gìn sức khoẻ (nói với người ốm)	お大事に。 (おだいじに。)	Minna_Bai_17
 có thể · N が できます (không dùng を)	できます	Minna_Bai_18
 rửa	洗います (あらいます)	Minna_Bai_18
-chơi (đàn)	弾きます (ひきます)	Minna_Bai_18
+chơi (nhạc cụ, piano…)	弾きます (ひきます)	Minna_Bai_18
 hát	歌います (うたいます)	Minna_Bai_18
-sưu tầm, tập hợp	集めます (あつめます)	Minna_Bai_18
-vứt	捨てます (すてます)	Minna_Bai_18
-đổi	換えます (かえます)	Minna_Bai_18
-lái xe	運転します (うんてんします)	Minna_Bai_18
-đặt trước	予約します (よやくします)	Minna_Bai_18
+sưu tầm, thu thập, tập hợp	集めます (あつめます)	Minna_Bai_18
+vứt, bỏ, bỏ đi	捨てます (すてます)	Minna_Bai_18
+đổi, trao đổi	換えます (かえます)	Minna_Bai_18
+lái	運転します (うんてんします)	Minna_Bai_18
+đặt chỗ, đặt trước	予約します (よやくします)	Minna_Bai_18
 đàn piano	ピアノ	Minna_Bai_18
-～ mét	～メートル	Minna_Bai_18
+－ mét	－メートル	Minna_Bai_18
 tiền mặt	現金 (げんきん)	Minna_Bai_18
-sở thích	趣味 (しゅみ)	Minna_Bai_18
+sở thích, thú vui	趣味 (しゅみ)	Minna_Bai_18
 nhật ký	日記 (にっき)	Minna_Bai_18
-cầu nguyện	お祈り (おいのり)	Minna_Bai_18
-trưởng phòng	課長 (かちょう)	Minna_Bai_18
-trưởng ban	部長 (ぶちょう)	Minna_Bai_18
+việc cầu nguyện (～を します: cầu nguyện)	お祈り (おいのり)	Minna_Bai_18
+tổ trưởng	課長 (かちょう)	Minna_Bai_18
+trưởng phòng	部長 (ぶちょう)	Minna_Bai_18
 giám đốc	社長 (しゃちょう)	Minna_Bai_18
 động vật	動物 (どうぶつ)	Minna_Bai_18
-con ngựa	馬 (うま)	Minna_Bai_18
-internet	インターネット	Minna_Bai_18
-đặc biệt	特に (とくに)	Minna_Bai_18
-ồ, thế à	へえ	Minna_Bai_18
-cái đó thú vị nhỉ	それはおもしろいですね	Minna_Bai_18
-mãi mà (không)	なかなか	Minna_Bai_18
-thật vậy sao?	本当ですか (ほんとうですか)	Minna_Bai_18
+ngựa	馬 (うま)	Minna_Bai_18
+In-tơ-nét, Internet	インターネット	Minna_Bai_18
+đặc biệt là	特に (とくに)	Minna_Bai_18
+thế á! (khi ngạc nhiên)	へえ	Minna_Bai_18
+(điều đấy / cái đấy) hay thật nhỉ	それはおもしろいですね。 (それは おもしろいですね。)	Minna_Bai_18
+khó mà, mãi mà (dùng với thể phủ định)	なかなか	Minna_Bai_18
+thật không ạ?	ほんとうですか。	Minna_Bai_18
 nhất định	ぜひ	Minna_Bai_18
-nông trại chăn nuôi	牧場 (ぼくじょう)	Minna_Bai_18
-leo (núi) · N(núi) に／を のぼります	登ります (のぼります)	Minna_Bai_19
-trọ lại (khách sạn) · N(khách sạn) に とまります	泊まります (とまります)	Minna_Bai_19
-dọn dẹp	掃除します (そうじします)	Minna_Bai_19
-giặt giũ	洗濯します (せんたくします)	Minna_Bai_19
+leo (núi), lên (cũng viết 上ります) · N(núi) に／を のぼります	登ります (のぼります)	Minna_Bai_19
+trọ (ở khách sạn) · N(khách sạn) に とまります	泊まります (とまります)	Minna_Bai_19
+dọn vệ sinh (căn phòng)	掃除します (そうじします)	Minna_Bai_19
+giặt (áo quần)	洗濯します (せんたくします)	Minna_Bai_19
 trở thành, trở nên · N／A[な] に なります・A[い] く なります	なります	Minna_Bai_19
 buồn ngủ (tính từ い)	眠い (ねむい)	Minna_Bai_19
 mạnh (tính từ い)	強い (つよい)	Minna_Bai_19
 yếu (tính từ い)	弱い (よわい)	Minna_Bai_19
-luyện tập	練習 (れんしゅう)	Minna_Bai_19
-golf	ゴルフ	Minna_Bai_19
-vật Sumo	相撲 (すもう)	Minna_Bai_19
+sự luyện tập (～［を］します: luyện tập)	練習 (れんしゅう)	Minna_Bai_19
+gôn (～を します: chơi gôn)	ゴルフ	Minna_Bai_19
+môn vật Sumo (～を します: đấu vật Sumo)	相撲 (すもう)	Minna_Bai_19
 trà đạo	お茶 (おちゃ)	Minna_Bai_19
 ngày	日 (ひ)	Minna_Bai_19
-tình trạng, phong độ	調子 (ちょうし)	Minna_Bai_19
+tình trạng, trạng thái	調子 (ちょうし)	Minna_Bai_19
 một lần	一度 (いちど)	Minna_Bai_19
-chưa lần nào	一度も (いちども)	Minna_Bai_19
+chưa lần nào, chưa bao giờ (dùng với thể phủ định)	一度も (いちども)	Minna_Bai_19
 dần dần	だんだん	Minna_Bai_19
-sắp sửa	もうすぐ	Minna_Bai_19
-nhờ trời, nhờ ơn anh/chị	おかげさまで	Minna_Bai_19
+sắp, sắp sửa	もうすぐ	Minna_Bai_19
+cảm ơn anh/chị, nhờ anh/chị mà ～	おかげさまで	Minna_Bai_19
 nhưng	でも	Minna_Bai_19
-cạn ly	乾杯 (かんぱい)	Minna_Bai_19
-ăn kiêng	ダイエット	Minna_Bai_19
-quá sức, không thể (tính từ な)	無理 (むり)	Minna_Bai_19
-tốt cho sức khoẻ	体にいい (からだにいい)	Minna_Bai_19
-bánh ngọt	ケーキ	Minna_Bai_19
-cần · N が いります	要ります (いります)	Minna_Bai_20
-tìm hiểu, tra cứu	調べます (しらべます)	Minna_Bai_20
-sửa chữa	修理します (しゅうりします)	Minna_Bai_20
-tớ (nam giới dùng)	僕 (ぼく)	Minna_Bai_20
-cậu, em	君 (きみ)	Minna_Bai_20
-cậu ～ (gọi nam giới)	～君 (～くん)	Minna_Bai_20
-ừ (thân mật)	うん	Minna_Bai_20
-không (thân mật)	ううん	Minna_Bai_20
-từ ngữ	言葉 (ことば)	Minna_Bai_20
-áo kimono	着物 (きもの)	Minna_Bai_20
-visa	ビザ	Minna_Bai_20
-ban đầu	初め (はじめ)	Minna_Bai_20
-kết thúc	終わり (おわり)	Minna_Bai_20
-phía này (thân mật)	こっち	Minna_Bai_20
-phía đó (thân mật)	そっち	Minna_Bai_20
-phía kia (thân mật)	あっち	Minna_Bai_20
-phía nào (thân mật)	どっち	Minna_Bai_20
+cạn chén! / nâng cốc!	乾杯 (かんぱい)	Minna_Bai_19
+việc ăn kiêng, chế độ giảm cân (～を します: ăn kiêng)	ダイエット	Minna_Bai_19
+không thể, quá sức (tính từ な)	無理 (むり)	Minna_Bai_19
+tốt cho sức khoẻ	体にいい (からだに いい)	Minna_Bai_19
+cần (thị thực/visa) · N が いります	要ります (いります)	Minna_Bai_20
+tìm hiểu, kiểm tra, điều tra	調べます (しらべます)	Minna_Bai_20
+sửa chữa, tu sửa	修理します (しゅうりします)	Minna_Bai_20
+tôi, tớ (thân mật của わたし, nam giới dùng)	僕 (ぼく)	Minna_Bai_20
+cậu, bạn (thân mật của あなた, với người ngang hàng hoặc ít tuổi hơn)	君 (きみ)	Minna_Bai_20
+anh ～, cậu ～ (thân mật của ～さん, thường sau tên bé trai)	～君 (～くん)	Minna_Bai_20
+ừ (thân mật của はい)	うん	Minna_Bai_20
+không (thân mật của いいえ)	ううん	Minna_Bai_20
+từ, tiếng	言葉 (ことば)	Minna_Bai_20
+kimono (trang phục truyền thống của Nhật Bản)	着物 (きもの)	Minna_Bai_20
+thị thực, visa	ビザ	Minna_Bai_20
+ban đầu, đầu tiên	初め (はじめ)	Minna_Bai_20
+kết thúc, hết phim	終わり (おわり)	Minna_Bai_20
+phía này, chỗ này (thân mật của こちら)	こっち	Minna_Bai_20
+phía đó, chỗ đó (thân mật của そちら)	そっち	Minna_Bai_20
+phía kia, chỗ kia (thân mật của あちら)	あっち	Minna_Bai_20
+cái nào (giữa hai cái), phía nào, đâu (thân mật của どちら)	どっち	Minna_Bai_20
 mọi người cùng	みんなで	Minna_Bai_20
-～ nhưng (thân mật)	～けど	Minna_Bai_20
-no rồi	お腹がいっぱいです (おなかがいっぱいです)	Minna_Bai_20
-nếu được thì	よかったら	Minna_Bai_20
-nhiều thứ (tính từ な)	いろいろ	Minna_Bai_20
+～, nhưng (thân mật của が)	～けど	Minna_Bai_20
+(tôi) no rồi	おなかがいっぱいです (おなかが いっぱいです)	Minna_Bai_20
+nếu anh/chị thích thì	よかったら	Minna_Bai_20
+nhiều thứ	いろいろ	Minna_Bai_20
 nghĩ	思います (おもいます)	Minna_Bai_21
 nói	言います (いいます)	Minna_Bai_21
-đủ · N が たります	足ります (たります)	Minna_Bai_21
 thắng · N に かちます	勝ちます (かちます)	Minna_Bai_21
 thua · N に まけます	負けます (まけます)	Minna_Bai_21
-(lễ hội) diễn ra · N(nơi) で N(sự kiện) が あります	あります	Minna_Bai_21
-có ích · N の やくに たちます	役に立ちます (やくにたちます)	Minna_Bai_21
-chuyển động, chạy (máy) · N が うごきます	動きます (うごきます)	Minna_Bai_21
-thôi, nghỉ (việc)	やめます	Minna_Bai_21
-chú ý, cẩn thận · N に きを つけます	気をつけます (きをつけます)	Minna_Bai_21
+(lễ hội) được tổ chức, diễn ra · N(nơi) で N(sự kiện) が あります	あります	Minna_Bai_21
+hữu ích, giúp ích · N の やくに たちます	役に立ちます (やくに たちます)	Minna_Bai_21
+chuyển động, chạy · N が うごきます	動きます (うごきます)	Minna_Bai_21
+bỏ, thôi (việc công ty) · かいしゃを やめます	やめます	Minna_Bai_21
+chú ý, bảo trọng · N に きを つけます	気をつけます (きを つけます)	Minna_Bai_21
 du học · N(nơi) に りゅうがくします	留学します (りゅうがくします)	Minna_Bai_21
-lãng phí (tính từ な)	無駄 (むだ)	Minna_Bai_21
+lãng phí, vô ích (tính từ な)	むだ	Minna_Bai_21
 bất tiện (tính từ な)	不便 (ふべん)	Minna_Bai_21
-giống nhau	同じ (おなじ)	Minna_Bai_21
-giỏi, tuyệt (tính từ い)	すごい	Minna_Bai_21
-thủ tướng	首相 (しゅしょう)	Minna_Bai_21
-tổng thống	大統領 (だいとうりょう)	Minna_Bai_21
-chính trị	政治 (せいじ)	Minna_Bai_21
-tin tức	ニュース	Minna_Bai_21
-bài phát biểu	スピーチ	Minna_Bai_21
-trận đấu	試合 (しあい)	Minna_Bai_21
-ý kiến	意見 (いけん)	Minna_Bai_21
-câu chuyện, bài nói	お話 (おはなし)	Minna_Bai_21
-sự hài hước	ユーモア	Minna_Bai_21
+ghê quá, giỏi quá (ngạc nhiên, thán phục) (tính từ い)	すごい	Minna_Bai_21
+sự thật	ほんとう	Minna_Bai_21
+sự giả dối, giả dối	うそ	Minna_Bai_21
+ô tô, xe hơi	自動車 (じどうしゃ)	Minna_Bai_21
+giao thông, đi lại	交通 (こうつう)	Minna_Bai_21
+giá cả, mức giá, vật giá	物価 (ぶっか)	Minna_Bai_21
+phát, phát thanh	放送 (ほうそう)	Minna_Bai_21
+tin tức, bản tin	ニュース	Minna_Bai_21
+phim hoạt hình (Nhật Bản)	アニメ	Minna_Bai_21
+truyện tranh	マンガ	Minna_Bai_21
 thiết kế	デザイン	Minna_Bai_21
-giao thông	交通 (こうつう)	Minna_Bai_21
-giờ cao điểm	ラッシュ	Minna_Bai_21
+giấc mơ	夢 (ゆめ)	Minna_Bai_21
+thiên tài	天才 (てんさい)	Minna_Bai_21
+trận đấu (～を します: có trận đấu)	試合 (しあい)	Minna_Bai_21
+ý kiến	意見 (いけん)	Minna_Bai_21
+câu chuyện, bài nói chuyện (～を します: nói chuyện)	話 (はなし)	Minna_Bai_21
+trái đất	地球 (ちきゅう)	Minna_Bai_21
+mặt trăng, trăng	月 (つき)	Minna_Bai_21
 gần đây	最近 (さいきん)	Minna_Bai_21
-có lẽ	たぶん	Minna_Bai_21
-chắc chắn	きっと	Minna_Bai_21
-thật sự	本当に (ほんとうに)	Minna_Bai_21
-(không) đến mức thế	そんなに	Minna_Bai_21
+chắc, có thể	たぶん	Minna_Bai_21
+chắc chắn, nhất định	きっと	Minna_Bai_21
+thật sự	ほんとうに	Minna_Bai_21
+(không) ～ lắm	そんなに	Minna_Bai_21
 về ～	～について	Minna_Bai_21
-không còn cách nào khác	仕方がありません (しかたがありません)	Minna_Bai_21
-lâu rồi không gặp nhỉ	しばらくですね	Minna_Bai_21
-uống ～ hay gì đó không?	～でも飲みませんか (～でものみませんか)	Minna_Bai_21
-phải xem mới được	見ないと… (みないと…)	Minna_Bai_21
-mặc (áo)	着ます (きます)	Minna_Bai_22
-mặc (quần), đi (giày)	はきます	Minna_Bai_22
-đội (mũ)	かぶります	Minna_Bai_22
-đeo (kính)	かけます	Minna_Bai_22
-đeo (cà vạt)	します	Minna_Bai_22
-được sinh ra · N が うまれます・N(nơi) で うまれます	生まれます (うまれます)	Minna_Bai_22
+đã lâu không gặp anh/chị	久しぶりですね。 (ひさしぶりですね。)	Minna_Bai_21
+anh/chị uống ～ nhé?	～でも飲みませんか。 (～でも のみませんか。)	Minna_Bai_21
+tất nhiên, dĩ nhiên	もちろん	Minna_Bai_21
+tôi phải về bây giờ không thì…	もう帰らないと……。 (もう かえらないと……。)	Minna_Bai_21
+con căng-gu-ru	カンガルー	Minna_Bai_21
+mặc (áo sơ mi…)	着ます (きます)	Minna_Bai_22
+đi, mặc (giày, quần âu…)	はきます	Minna_Bai_22
+đội (mũ…)	かぶります	Minna_Bai_22
+đeo (kính) · めがねを かけます	かけます	Minna_Bai_22
+đeo (cà vạt) · ネクタイを します	します	Minna_Bai_22
+sinh ra · N(nơi) で うまれます	生まれます (うまれます)	Minna_Bai_22
+chúng tôi, chúng ta	わたしたち	Minna_Bai_22
 áo khoác	コート	Minna_Bai_22
 áo len	セーター	Minna_Bai_22
-com-lê	スーツ	Minna_Bai_22
+com-lê, vét	スーツ	Minna_Bai_22
 mũ	帽子 (ぼうし)	Minna_Bai_22
 kính	眼鏡 (めがね)	Minna_Bai_22
+bánh ngọt	ケーキ	Minna_Bai_22
 cơm hộp	お弁当 (おべんとう)	Minna_Bai_22
-rô-bốt	ロボット	Minna_Bai_22
-sự thuận tiện	都合 (つごう)	Minna_Bai_22
+rô bốt	ロボット	Minna_Bai_22
+sự hài hước	ユーモア	Minna_Bai_22
+(sự) thích hợp	都合 (つごう)	Minna_Bai_22
 thường, hay	よく	Minna_Bai_22
-xin chúc mừng	おめでとうございます	Minna_Bai_22
+ừ, à	えーと	Minna_Bai_22
+chúc mừng (sinh nhật, lễ cưới, năm mới…)	おめでとう［ございます］。	Minna_Bai_22
+anh/chị tìm ～ à?	お探しですか。 (おさがしですか。)	Minna_Bai_22
+thế / vậy (nhé)	では	Minna_Bai_22
+đây, cái này (lịch sự của これ)	こちら	Minna_Bai_22
 tiền thuê nhà	家賃 (やちん)	Minna_Bai_22
-ừm…	うーん	Minna_Bai_22
-phòng ăn kèm bếp	ダイニングキッチン	Minna_Bai_22
+bếp kèm phòng ăn	ダイニングキッチン	Minna_Bai_22
 phòng kiểu Nhật	和室 (わしつ)	Minna_Bai_22
-tủ âm tường	押し入れ (おしいれ)	Minna_Bai_22
-chăn đệm	布団 (ふとん)	Minna_Bai_22
-căn hộ	アパート	Minna_Bai_22
+chỗ để chăn gối, đệm trong phòng kiểu Nhật	押し入れ (おしいれ)	Minna_Bai_22
+chăn, đệm kiểu Nhật	布団 (ふとん)	Minna_Bai_22
+Pa-ri	パリ	Minna_Bai_22
 hỏi (giáo viên) · N(người) に ききます	聞きます (ききます)	Minna_Bai_23
 vặn	回します (まわします)	Minna_Bai_23
 kéo	引きます (ひきます)	Minna_Bai_23
-thay đổi	変えます (かえます)	Minna_Bai_23
-chạm, sờ · N に さわります	触ります (さわります)	Minna_Bai_23
-(tiền thừa) ra · N が でます	出ます (でます)	Minna_Bai_23
-đi bộ · N(đường) を あるきます	歩きます (あるきます)	Minna_Bai_23
-băng qua · N(cầu, đường) を わたります	渡ります (わたります)	Minna_Bai_23
-rẽ · N(hướng) へ まがります	曲がります (まがります)	Minna_Bai_23
+đổi	変えます (かえます)	Minna_Bai_23
+sờ, chạm vào (cửa) · N に さわります	触ります (さわります)	Minna_Bai_23
+(tiền thừa) ra, chạy ra · おつりが でます	出ます (でます)	Minna_Bai_23
+đi bộ	歩きます (あるきます)	Minna_Bai_23
+qua, đi qua (cầu) · N(cầu, đường) を わたります	渡ります (わたります)	Minna_Bai_23
+rẽ, quẹo (phải) · N(hướng) へ まがります	曲がります (まがります)	Minna_Bai_23
 buồn, cô đơn (tính từ い)	寂しい (さびしい)	Minna_Bai_23
 nước nóng	お湯 (おゆ)	Minna_Bai_23
 âm thanh	音 (おと)	Minna_Bai_23
-kích cỡ	サイズ	Minna_Bai_23
-hỏng hóc	故障 (こしょう)	Minna_Bai_23
-con đường	道 (みち)	Minna_Bai_23
+cỡ, kích cỡ	サイズ	Minna_Bai_23
+(sự) hỏng, hỏng hóc (～します: bị hỏng)	故障 (こしょう)	Minna_Bai_23
+đường, đường sá	道 (みち)	Minna_Bai_23
 ngã tư	交差点 (こうさてん)	Minna_Bai_23
-đèn giao thông	信号 (しんごう)	Minna_Bai_23
-góc phố	角 (かど)	Minna_Bai_23
-cây cầu	橋 (はし)	Minna_Bai_23
+đèn tín hiệu	信号 (しんごう)	Minna_Bai_23
+góc	角 (かど)	Minna_Bai_23
+cầu	橋 (はし)	Minna_Bai_23
 bãi đỗ xe	駐車場 (ちゅうしゃじょう)	Minna_Bai_23
 toà nhà	建物 (たてもの)	Minna_Bai_23
 nhiều lần	何回も (なんかいも)	Minna_Bai_23
-thứ ～	～目 (～め)	Minna_Bai_23
-cho (tôi) · N(người) が わたしに N を くれます	くれます	Minna_Bai_24
-sửa	直します (なおします)	Minna_Bai_24
-dẫn đi	連れて行きます (つれていきます)	Minna_Bai_24
-dẫn đến	連れて来ます (つれてきます)	Minna_Bai_24
-tiễn (người)	送ります (おくります)	Minna_Bai_24
+thứ －, số － (thứ tự)	－目 (－め)	Minna_Bai_23
+cho, tặng (tôi) · N(người) が わたしに N を くれます	くれます	Minna_Bai_24
+chữa, sửa	直します (なおします)	Minna_Bai_24
+dẫn (một ai đó) đi	連れて行きます (つれて いきます)	Minna_Bai_24
+dẫn (một ai đó) đến	連れて来ます (つれて きます)	Minna_Bai_24
+tiễn (một ai đó) · ひとを おくります	送ります (おくります)	Minna_Bai_24
 giới thiệu	紹介します (しょうかいします)	Minna_Bai_24
-hướng dẫn, dẫn đường	案内します (あんないします)	Minna_Bai_24
-giải thích	説明します (せつめいします)	Minna_Bai_24
-ông	おじいさん	Minna_Bai_24
-bà	おばあさん	Minna_Bai_24
-sự chuẩn bị	準備 (じゅんび)	Minna_Bai_24
-chuyển nhà	引っ越し (ひっこし)	Minna_Bai_24
+hướng dẫn, giới thiệu, dẫn đường	案内します (あんないします)	Minna_Bai_24
+giải thích, trình bày	説明します (せつめいします)	Minna_Bai_24
+ông nội, ông ngoại, ông (cụ/lão) (cũng nói おじいちゃん)	おじいさん	Minna_Bai_24
+bà nội, bà ngoại, bà (cụ/lão) (cũng nói おばあちゃん)	おばあさん	Minna_Bai_24
+sự chuẩn bị (～［を］します: chuẩn bị)	準備 (じゅんび)	Minna_Bai_24
+sự chuyển nhà (～［を］します: chuyển nhà)	引っ越し (ひっこし)	Minna_Bai_24
 bánh kẹo	お菓子 (おかし)	Minna_Bai_24
 homestay	ホームステイ	Minna_Bai_24
-toàn bộ	全部 (ぜんぶ)	Minna_Bai_24
-tự mình	自分で (じぶんで)	Minna_Bai_24
-ngoài ra	ほかに	Minna_Bai_24
-Ngày của Mẹ	母の日 (ははのひ)	Minna_Bai_24
-suy nghĩ	考えます (かんがえます)	Minna_Bai_25
-đến nơi · N(nơi) に つきます	着きます (つきます)	Minna_Bai_25
-có tuổi (年を～) · としを とります	取ります (とります)	Minna_Bai_25
+toàn bộ, tất cả	全部 (ぜんぶ)	Minna_Bai_24
+tự (mình)	自分で (じぶんで)	Minna_Bai_24
+ngoài ra, bên cạnh đó	ほかに	Minna_Bai_24
+Ngày của Mẹ	母の日 (ははの ひ)	Minna_Bai_24
+nghĩ, suy nghĩ	考えます (かんがえます)	Minna_Bai_25
+đến · N(nơi) に つきます	着きます (つきます)	Minna_Bai_25
+có, thêm (tuổi) · としを とります	取ります (とります)	Minna_Bai_25
+đủ · N が たります	足ります (たります)	Minna_Bai_25
 quê, nông thôn	田舎 (いなか)	Minna_Bai_25
-đại sứ quán	大使館 (たいしかん)	Minna_Bai_25
-nhóm	グループ	Minna_Bai_25
 cơ hội	チャンス	Minna_Bai_25
-trăm triệu	億 (おく)	Minna_Bai_25
-nếu (～たら)	もし	Minna_Bai_25
-dù bao nhiêu (～ても)	いくら	Minna_Bai_25
-chuyển công tác	転勤 (てんきん)	Minna_Bai_25
-việc, chuyện	こと	Minna_Bai_25
-cùng uống một chén nào	一杯飲みましょう (いっぱいのみましょう)	Minna_Bai_25
-cảm ơn anh/chị đã giúp đỡ	お世話になりました (おせわになりました)	Minna_Bai_25
-cố gắng	頑張ります (がんばります)	Minna_Bai_25
-chúc anh/chị mạnh khoẻ	どうぞお元気で (どうぞおげんきで)	Minna_Bai_25
+một trăm triệu	億 (おく)	Minna_Bai_25
+nếu	もし［～たら］	Minna_Bai_25
+nghĩa, ý nghĩa	意味 (いみ)	Minna_Bai_25
+a-lô	もしもし	Minna_Bai_25
+việc chuyển địa điểm làm việc (～します: chuyển địa điểm làm việc)	転勤 (てんきん)	Minna_Bai_25
+việc, chuyện (～の こと: việc, chuyện về ～)	こと	Minna_Bai_25
+thời gian rảnh	暇 (ひま)	Minna_Bai_25
+cảm ơn anh/chị đã giúp đỡ tôi (nhiều)	［いろいろ］お世話になりました。 (［いろいろ］おせわに なりました。)	Minna_Bai_25
+cố, cố gắng	頑張ります (がんばります)	Minna_Bai_25
+chúc anh/chị mạnh khoẻ (khi chia tay lâu ngày mới gặp lại)	どうぞお元気で。 (どうぞ おげんきで。)	Minna_Bai_25
+Việt Nam	ベトナム	Minna_Bai_25
 kiểm tra, khám bệnh (cũng viết 診ます)	見ます (みます)	Minna_Bai_26
 tìm, tìm kiếm	探します (さがします)	Minna_Bai_26
 chậm, muộn (giờ) · N(giờ) に おくれます	遅れます (おくれます)	Minna_Bai_26

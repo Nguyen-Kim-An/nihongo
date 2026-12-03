@@ -1,20 +1,21 @@
 # 25
-考えます|かんがえます|suy nghĩ
-着きます|つきます|đến nơi|N(nơi) に つきます
-取ります|とります|có tuổi (年を～)|としを とります
+考えます|かんがえます|nghĩ, suy nghĩ
+着きます|つきます|đến|N(nơi) に つきます
+取ります|とります|có, thêm (tuổi)|としを とります
+足ります|たります|đủ|N が たります
 田舎|いなか|quê, nông thôn
-大使館|たいしかん|đại sứ quán
-グループ||nhóm
 チャンス||cơ hội
-億|おく|trăm triệu
-もし||nếu (～たら)
-いくら||dù bao nhiêu (～ても)
-転勤|てんきん|chuyển công tác
-こと||việc, chuyện
-一杯飲みましょう|いっぱいのみましょう|cùng uống một chén nào
-お世話になりました|おせわになりました|cảm ơn anh/chị đã giúp đỡ
-頑張ります|がんばります|cố gắng
-どうぞお元気で|どうぞおげんきで|chúc anh/chị mạnh khoẻ
+億|おく|một trăm triệu
+もし［～たら］||nếu
+意味|いみ|nghĩa, ý nghĩa
+もしもし||a-lô
+転勤|てんきん|việc chuyển địa điểm làm việc (～します: chuyển địa điểm làm việc)
+こと||việc, chuyện (～の こと: việc, chuyện về ～)
+暇|ひま|thời gian rảnh
+［いろいろ］お世話になりました。|［いろいろ］おせわに なりました。|cảm ơn anh/chị đã giúp đỡ tôi (nhiều)
+頑張ります|がんばります|cố, cố gắng
+どうぞお元気で。|どうぞ おげんきで。|chúc anh/chị mạnh khoẻ (khi chia tay lâu ngày mới gặp lại)
+ベトナム||Việt Nam
 # 26
 見ます|みます|kiểm tra, khám bệnh (cũng viết 診ます)
 探します|さがします|tìm, tìm kiếm
