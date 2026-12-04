@@ -148,6 +148,7 @@ h2 { margin: 0; font-size: 1rem; }
 .scroll { overflow-x: auto; }
 .rt { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .rt td { padding: 5px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.rt th { padding: 5px 8px; text-align: left; font-size: 0.78rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .rt tr:first-child td { border-top: 0; }
 .rt td:first-child { color: var(--muted); white-space: nowrap; font-size: 0.82rem; }
 .rt td:nth-child(2), .rt td:nth-child(3) { font-family: var(--font-jp); }
@@ -1590,12 +1591,13 @@ const THEORY = {
   ["N は 場所 に あります／います", "N ở …", ["とうきょうディズニーランドは ちばけんに あります。", "ミラーさんは じむしょに います。"], ["Tokyo Disneyland ở tỉnh Chiba.", "Anh Miller ở văn phòng."]],
   ["N1 の うえ／した／まえ／うしろ／なか／そと／となり／ちかく／あいだ", "Vị trí so với N1 (N1 と N2 の あいだ: giữa N1 và N2)", ["つくえの うえに しゃしんが あります。", "ポストは ぎんこうの まえに あります。", "ゆうびんきょくは ぎんこうと スーパーの あいだに あります。"], ["Trên bàn có tấm ảnh.", "Hòm thư ở trước ngân hàng.", "Bưu điện ở giữa ngân hàng và siêu thị."]],
   ["N1 や N2［など］", "N1, N2… (liệt kê không hết)", "はこの なかに てがみや しゃしんが あります。", "Trong hộp có thư, ảnh…"]]],
-11: ["Số đếm", null, [
-  ["～つ／～にん／～だい／～まい／～かい／～ほん／～さつ／～こ", "Số đếm theo loại vật", ["りんごを 4つ かいました。", "がくせいが 5にん います。", "くるまが 2だい あります。", "きってを 3まい ください。"], ["Tôi đã mua 4 quả táo.", "Có 5 sinh viên.", "Có 2 chiếc ô tô.", "Cho tôi 3 con tem."]],
-  ["N を [số lượng] V", "Số lượng đứng sau trợ từ, trước động từ", "きってを 3まい ください。", "Cho tôi 3 con tem."],
-  ["期間 に ～かい", "Bao nhiêu lần trong khoảng thời gian", "1かげつに 2かい えいがを みます。", "Một tháng tôi xem phim 2 lần."],
-  ["数量詞 だけ／N だけ", "Chỉ …", ["がくせいが ひとりだけ います。", "やすみは にちようびだけです。"], ["Chỉ có một sinh viên.", "Ngày nghỉ chỉ có chủ nhật."]],
-  ["どのくらい／～ぐらい", "Bao lâu, bao nhiêu / khoảng", ["「とうきょうから おおさかまで しんかんせんで どのくらい かかりますか。」「2じかん はんぐらい かかります。」"], ["“Từ Tokyo đến Osaka đi Shinkansen mất bao lâu?” “Mất khoảng 2 tiếng rưỡi.”"]]]],
+11: ["Số đếm", "count", [
+  ["ひとつ、ふたつ … とお", "Đếm đồ vật nói chung từ 1 đến 10 (quả táo, cái bánh, cái ghế…); từ 11 trở lên chỉ dùng số: じゅういち…; hỏi: いくつ", ["りんごを 4つ かいました。", "「みかんを いくつ かいましたか。」「8つ かいました。」"], ["Tôi đã mua 4 quả táo.", "“Anh/chị đã mua mấy quả quýt?” “Tôi đã mua 8 quả.”"]],
+  ["Số + trợ số từ", "Trợ số từ thay đổi theo vật được đếm (xem bảng ở trên): người －にん, máy móc / xe －だい, vật mỏng dẹt －まい, số lần －かい…; hỏi: なん + trợ số từ (なんにん, なんだい, なんまい…)", ["がいこくじんの がくせいが 2人 います。", "くるまが 2だい あります。", "きってを 3まい ください。", "「この かいしゃに がいこくじんが なんにん いますか。」「5にん います。」"], ["Có hai sinh viên người nước ngoài.", "Có 2 chiếc ô tô.", "Cho tôi 3 con tem.", "“Ở công ty này có mấy người nước ngoài?” “Có 5 người.”"]],
+  ["N を ／ N が + số lượng + V", "Số lượng thường đứng ngay sau “danh từ + trợ từ”, trước động từ (riêng số lượng chỉ thời gian thì không nhất thiết)", ["りんごを 4つ かいました。", "くにで 2かげつ にほんごを べんきょうしました。"], ["Tôi đã mua 4 quả táo.", "Tôi đã học tiếng Nhật 2 tháng ở trong nước."]],
+  ["どのくらい／～ぐらい", "どのくらい: hỏi (độ dài) thời gian, bao lâu; ～ぐらい sau số lượng: khoảng", ["「どのくらい にほんごを べんきょうしましたか。」「3ねん べんきょうしました。」", "「おおさかから とうきょうまで どのくらい かかりますか。」「しんかんせんで 2じかんはん かかります。」", "がっこうに せんせいが 30にんぐらい います。"], ["“Anh/chị đã học tiếng Nhật được bao lâu rồi?” “Tôi đã học được 3 năm.”", "“Từ Osaka đến Tokyo mất bao lâu?” “Mất 2 tiếng rưỡi bằng Shinkansen.”", "Ở trường học có khoảng 30 giáo viên."]],
+  ["Số lượng (thời gian) に －かい V", "Tần suất: bao nhiêu lần trong một khoảng thời gian", ["1かげつに 2かい えいがを みます。"], ["Một tháng tôi xem phim 2 lần."]],
+  ["Số lượng だけ／N だけ", "Chỉ … (không nhiều hơn / ngoài ra không có cái khác)", ["パワーでんきに がいこくじんの しゃいんが ひとりだけ います。", "やすみは にちようびだけです。"], ["Công ty điện Power chỉ có một nhân viên người nước ngoài.", "Ngày nghỉ của tôi chỉ có chủ nhật thôi."]]]],
 12: ["So sánh và quá khứ", null, [
   ["N／A[な] でした／じゃ ありませんでした", "Quá khứ của danh từ, tính từ な", ["きのうは あめでした。", "きのうは ひまでした。", "しけんは かんたんじゃ ありませんでした。"], ["Hôm qua trời mưa.", "Hôm qua tôi rảnh.", "Bài thi đã không dễ."]],
   ["A[い] かったです／A[い] くなかったです", "Quá khứ tính từ い (いい → よかったです／よくなかったです)", ["きのうは さむかったです。", "りょこうは あまり たのしくなかったです。"], ["Hôm qua trời lạnh.", "Chuyến du lịch không vui lắm."]],
@@ -1837,6 +1839,24 @@ const THEORY = {
   ["Khiêm nhường ngữ II", "Nói lịch sự với người nghe về hành vi của mình hoặc người phía mình: もうします, まいります, いたします, ［～て］おります", ["わたくしは ミラーと もうします。", "アメリカから まいりました。"], ["Tên tôi là Miller.", "Tôi đến từ Mỹ."]],
   ["ございます／でございます", "Lịch sự của あります／です", ["トイレは あちらに ございます。", "こちらは かいぎしつで ございます。"], ["Nhà vệ sinh ở đằng kia ạ.", "Đây là phòng họp ạ."]]]],
 };
+NOTES.count = ["Trợ số từ: đếm cái gì thì dùng từ nào", [
+  ["Trợ số từ", "Dùng để đếm", "Cách đọc / ví dụ"],
+  ["ひとつ、ふたつ…", "Đồ vật nói chung, từ 1 đến 10 (quả, cái…)", "ひとつ・ふたつ・みっつ・よっつ・いつつ・むっつ・ななつ・やっつ・ここのつ・とお; hỏi いくつ"],
+  ["－人 (にん)", "Người", "ひとり (1人)・ふたり (2人)・3にん・よにん (4人)…; hỏi なんにん"],
+  ["－台 (だい)", "Máy móc, phương tiện đi lại (ô tô, xe đạp, ti vi, máy tính…)", "くるまが 2だい あります。"],
+  ["－枚 (まい)", "Vật mỏng, dẹt (giấy, tem, áo sơ-mi, đĩa ăn, đĩa CD…)", "きってを 3まい ください。"],
+  ["－回 (かい)", "Số lần", "1かげつに 2かい"],
+  ["－分 (ふん)", "Phút", "1っぷん・2ふん・3ぷん・4ぷん・5ふん・6っぷん・10っぷん"],
+  ["－時間 (じかん)", "Tiếng (độ dài thời gian)", "2じかん; 2じかんはん: 2 tiếng rưỡi"],
+  ["－日 (にち)", "Ngày (độ dài)", "Đọc như ngày tháng (ふつか, みっか…), riêng 1 ngày là いちにち (không phải ついたち)"],
+  ["－週間 (しゅうかん)", "Tuần", "1しゅうかん・2しゅうかん"],
+  ["－か月 (かげつ)", "Tháng (độ dài)", "1かげつ・2かげつ・6かげつ (ろっかげつ)"],
+  ["－年 (ねん)", "Năm", "1ねん・2ねん・はんとし: nửa năm"],
+  ["Thêm: －本 (ほん)", "Vật thon dài (bút, chai, ô, cây…)", "いっぽん・にほん・さんぼん・よんほん…; hỏi なんぼん"],
+  ["Thêm: －冊 (さつ)", "Sách, vở", "いっさつ・にさつ…"],
+  ["Thêm: －個 (こ)", "Vật nhỏ (trứng, kẹo…)", "いっこ・にこ…"],
+  ["Thêm: －杯 (はい)", "Cốc, chén (đồ uống)", "いっぱい・にはい・さんばい…"],
+  ["Thêm: －匹 (ひき)", "Con vật nhỏ (chó, mèo, cá…)", "いっぴき・にひき・さんびき…"]], { head: true }];
 // bảng chia cho các thể N4
 NOTES.ukemi = ["Cách chia thể bị động", [
   ["Nhóm I", "đuôi u → a + れる", "かく → かかれる／よむ → よまれる／いう → いわれる"],
@@ -2825,8 +2845,9 @@ function bindWrite(ks) {
 
 // ---------- theory ----------
 function noteHTML(key) {
-  const [title, rows] = NOTES[key];
-  return `<div class="note"><b>${title}</b><div class="scroll"><table class="rt">${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div></div>`;
+  const [title, rows, opt] = NOTES[key];
+  const cell = (r, i, t) => `<tr>${r.map(x => `<${t}>${x}</${t}>`).join("")}</tr>`;
+  return `<div class="note"><b>${title}</b><div class="scroll"><table class="rt">${rows.map((r, i) => cell(r, i, opt?.head && i === 0 ? "th" : "td")).join("")}</table></div></div>`;
 }
 function renderTheory() {
   // ví dụ có thể là một câu hoặc danh sách (mỗi dạng của mẫu một câu, kèm nghĩa ngay bên dưới)
